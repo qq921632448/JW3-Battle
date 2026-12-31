@@ -1,0 +1,32 @@
+# 本地自定义打法（优先级最高：内置 routes.yaml < 网络自动攻略 < 作者攻略包 < 本文件）
+# 写法与 data/routes.yaml 完全一致；这里只写你要改/要加的 BOSS 即可，没写的 BOSS 继续用内置/攻略包。
+# 界面「生成攻略包」或 python tools/publish_guides.py 会把本文件的内容一起打包分享。
+#
+# 示例（把前面 # 去掉改成你要的）：
+# bosses:
+#   哈桑:
+#     sources:
+#       - type: jx3box
+#         title: 3人百战-哈桑固定轴
+#         url: https://www.jx3box.com/fb/112428
+#     routes:
+#       - id: standard
+#         name: 固定轴·常规队
+#         tag: 普遍打法
+#         default: true
+#         summary: 一句话说明这套打法。
+#         need:
+#           min_chong: 8
+#           skills: {黑煞落贪狼: 8, 引燃: 8}
+#           colors: {红: 8}
+#         team: 谁带什么
+#         recommend: [黑煞落贪狼, 引燃, 飞云回转刀]
+#         steps:
+#           - 起手……
+#           - 出红圈……
+#         mechanics: []          # 可选：引用 mechanics.yaml 里的机制名
+#         source:
+#           type: jx3box
+#           title: 3人百战-哈桑固定轴
+#           url: https://www.jx3box.com/fb/112428
+bosses: {}

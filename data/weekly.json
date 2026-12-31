@@ -1,0 +1,1635 @@
+{
+ "week_start": "2026-12-28",
+ "week_end": "2027-01-03",
+ "updated_at": "2026-12-29T02:44:00.000Z",
+ "fetched_at": "2026-12-31 13:00:05",
+ "source": "JX3BOX 魔盒 · 百战地图",
+ "source_url": "https://www.jx3box.com/fb/baizhan",
+ "bosses": {
+  "雨卓承": {
+   "npc": 140389,
+   "icon": "icons/雨卓承.png",
+   "skills": [
+    46189,
+    46210,
+    46305,
+    46584
+   ],
+   "variant": false
+  },
+  "哈桑": {
+   "npc": 139445,
+   "icon": "icons/哈桑.png",
+   "skills": [
+    46089,
+    46154,
+    46169,
+    46598
+   ],
+   "variant": false
+  },
+  "源明雅": {
+   "npc": 107365,
+   "icon": "icons/源明雅.png",
+   "skills": [
+    29121,
+    29052,
+    28942,
+    28943,
+    29123
+   ],
+   "variant": false
+  },
+  "秦雷": {
+   "npc": 106247,
+   "icon": "icons/秦雷.png",
+   "skills": [
+    28132,
+    28135,
+    28146,
+    28193,
+    28967
+   ],
+   "variant": false
+  },
+  "肖童": {
+   "npc": 106800,
+   "icon": "icons/肖童.png",
+   "skills": [
+    28495,
+    28487,
+    28491,
+    28496
+   ],
+   "variant": false
+  },
+  "钱宗龙": {
+   "npc": 106430,
+   "icon": "icons/钱宗龙.png",
+   "skills": [
+    28304,
+    28306,
+    28321,
+    28303,
+    28337,
+    28302,
+    28330,
+    28324
+   ],
+   "variant": false
+  },
+  "鬼影小次郎": {
+   "npc": 106464,
+   "icon": "icons/鬼影小次郎.png",
+   "skills": [
+    28126,
+    28127,
+    28128,
+    28129
+   ],
+   "variant": false
+  },
+  "韦柔丝": {
+   "npc": 107449,
+   "icon": "icons/韦柔丝.png",
+   "skills": [
+    29343,
+    29344,
+    29347,
+    29460
+   ],
+   "variant": false
+  },
+  "钱南撰": {
+   "npc": 122744,
+   "icon": "icons/钱南撰.png",
+   "skills": [
+    35089,
+    35098,
+    35091,
+    35110,
+    35108
+   ],
+   "variant": false
+  },
+  "公孙二娘": {
+   "npc": 133539,
+   "icon": "icons/公孙二娘.png",
+   "skills": [
+    41013,
+    41014,
+    41015,
+    41016
+   ],
+   "variant": false
+  },
+  "悉达罗摩": {
+   "npc": 124391,
+   "icon": "icons/悉达罗摩.png",
+   "skills": [
+    36626,
+    36678,
+    36683,
+    36702,
+    36704
+   ],
+   "variant": false
+  },
+  "武雪散": {
+   "npc": 131054,
+   "icon": "icons/武雪散.png",
+   "skills": [
+    39254,
+    39309,
+    39310,
+    39311
+   ],
+   "variant": false
+  },
+  "提多罗吒": {
+   "npc": 108003,
+   "icon": "icons/提多罗吒.png",
+   "skills": [
+    29012,
+    29011,
+    32011,
+    32014
+   ],
+   "variant": false
+  },
+  "萧武宗": {
+   "npc": 128898,
+   "icon": "icons/萧武宗.png",
+   "skills": [
+    37459,
+    37460,
+    37464,
+    37675
+   ],
+   "variant": false
+  },
+  "冯度": {
+   "npc": 123132,
+   "icon": "icons/冯度.png",
+   "skills": [
+    28493,
+    28497,
+    28029,
+    28492
+   ],
+   "variant": false
+  },
+  "阿依努尔": {
+   "npc": 130986,
+   "icon": "icons/阿依努尔.png",
+   "skills": [
+    39204,
+    39215,
+    39306,
+    39307,
+    39308
+   ],
+   "variant": false
+  },
+  "华鹤炎": {
+   "npc": 123046,
+   "icon": "icons/华鹤炎.png",
+   "skills": [
+    28105,
+    28607,
+    28176,
+    28959,
+    28940,
+    28941
+   ],
+   "variant": false
+  },
+  "程沐华": {
+   "npc": 123075,
+   "icon": "icons/程沐华.png",
+   "skills": [
+    29648,
+    29639,
+    29633,
+    30100,
+    29954
+   ],
+   "variant": false
+  },
+  "拓跋思南": {
+   "npc": 135915,
+   "icon": "icons/拓跋思南.png",
+   "skills": [
+    40949,
+    40965,
+    40973,
+    40982,
+    0
+   ],
+   "variant": false
+  },
+  "迟驻": {
+   "npc": 127923,
+   "icon": "icons/迟驻.png",
+   "skills": [
+    39258,
+    39303,
+    39304,
+    39305
+   ],
+   "variant": false
+  },
+  "罗伊客": {
+   "npc": 141269,
+   "icon": "icons/罗伊客.png",
+   "skills": [
+    45247,
+    45251,
+    45246,
+    45249,
+    0
+   ],
+   "variant": false
+  },
+  "牡丹": {
+   "npc": 126315,
+   "icon": "icons/牡丹.png",
+   "skills": [
+    28801,
+    28802,
+    33599,
+    28779,
+    28945,
+    28803
+   ],
+   "variant": false
+  },
+  "卫栖梧": {
+   "npc": 141868,
+   "icon": "icons/卫栖梧.png",
+   "skills": [
+    28781,
+    28772,
+    28780,
+    28767
+   ],
+   "variant": false
+  },
+  "程沐华·青年": {
+   "npc": 141881,
+   "icon": "icons/程沐华·青年.png",
+   "skills": [
+    43658,
+    43659,
+    43660
+   ],
+   "variant": true
+  },
+  "恶战日轮山城": {
+   "npc": 142130,
+   "icon": "icons/恶战日轮山城.png",
+   "skills": [
+    33595,
+    33599,
+    35100,
+    35105
+   ],
+   "variant": false
+  },
+  "谢云流·青年": {
+   "npc": 141824,
+   "icon": "icons/谢云流·青年.png",
+   "skills": [
+    41017,
+    41018,
+    41020,
+    41019,
+    0
+   ],
+   "variant": false
+  },
+  "韦柔丝·困境": {
+   "npc": 141879,
+   "icon": "icons/韦柔丝·困境.png",
+   "skills": [
+    43661,
+    43662,
+    43663
+   ],
+   "variant": true
+  },
+  "武逸青": {
+   "npc": 142062,
+   "icon": "icons/武逸青.png",
+   "skills": [
+    32023,
+    32016,
+    28778,
+    29952
+   ],
+   "variant": false
+  }
+ },
+ "floors": [
+  {
+   "level": 1,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 2,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 3,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 4,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 5,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 6,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 7,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 8,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 9,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 10,
+   "boss": "公孙二娘",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 11,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 12,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 13,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 14,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 15,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 16,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 17,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 18,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 19,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 20,
+   "boss": "悉达罗摩",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 21,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 22,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 23,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 24,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 25,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 26,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 27,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 28,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 29,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 30,
+   "boss": "武雪散",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 31,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 32,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 33,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 34,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 35,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 36,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 37,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 38,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 39,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 40,
+   "boss": "提多罗吒",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 41,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 42,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 43,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 44,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 45,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 46,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 47,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 48,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 49,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 50,
+   "boss": "萧武宗",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 51,
+   "boss": "冯度",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 52,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 53,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 54,
+   "boss": "程沐华",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 55,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 56,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 57,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 58,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 59,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 60,
+   "boss": "拓跋思南",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 61,
+   "boss": "程沐华",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 62,
+   "boss": "秦雷",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 63,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 64,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 65,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 66,
+   "boss": "鬼影小次郎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 67,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 68,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 69,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 70,
+   "boss": "公孙二娘",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 71,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 72,
+   "boss": "源明雅",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 73,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 74,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 75,
+   "boss": "肖童",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 76,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 77,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 78,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 79,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 80,
+   "boss": "迟驻",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 81,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 82,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 83,
+   "boss": "哈桑",
+   "effect": "因陀罗的护佑",
+   "tag": "随机前进",
+   "reward": 100,
+   "desc": "获得一个随机前进次数，直接获得100个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 84,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 85,
+   "boss": "程沐华",
+   "effect": "阿修罗的悟性",
+   "tag": "秒杀首领",
+   "reward": 100,
+   "desc": "直接获得100个修罗之印，并在下次与首领的战斗中直接击败首领。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 86,
+   "boss": "冯度",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 87,
+   "boss": "雨卓承",
+   "effect": "阿修罗的愤怒",
+   "tag": "后跃三步",
+   "reward": 120,
+   "desc": "后跃三步，击败首领额外获得120个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 88,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 89,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 90,
+   "boss": "罗伊客",
+   "effect": "阿修罗的幸运",
+   "tag": "稀有提高",
+   "reward": 120,
+   "desc": "本层稀有招式要诀出现率提高，击败首领额外获得120个修罗之印。",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 91,
+   "boss": "阿依努尔",
+   "effect": "阿修罗的本性",
+   "tag": "",
+   "reward": 200,
+   "desc": "击败首领额外获得200个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 92,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 93,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 94,
+   "boss": "韦柔丝",
+   "effect": "因陀罗的护佑",
+   "tag": "随机前进",
+   "reward": 100,
+   "desc": "获得一个随机前进次数，直接获得100个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 95,
+   "boss": "冯度",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 96,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 97,
+   "boss": "钱宗龙",
+   "effect": "因陀罗的胜机",
+   "tag": "",
+   "reward": 500,
+   "desc": "击败首领额外获取500个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 98,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 99,
+   "boss": "程沐华",
+   "effect": "因陀罗的策略",
+   "tag": "后六翻倍",
+   "reward": 50,
+   "desc": "后跃六步，下一次随机前进上限翻倍，直接获得50个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 100,
+   "boss": "牡丹",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 101,
+   "boss": "冯度",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 102,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 103,
+   "boss": "钱宗龙",
+   "effect": "因陀罗的战术",
+   "tag": "前六减半",
+   "reward": 50,
+   "desc": "前跃六步，下一次随机前进上限减半，直接获得50个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 104,
+   "boss": "韦柔丝",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 105,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 106,
+   "boss": "哈桑",
+   "effect": "阿修罗的悟性",
+   "tag": "秒杀首领",
+   "reward": 100,
+   "desc": "直接获得100个修罗之印，并在下次与首领的战斗中直接击败首领。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 107,
+   "boss": "雨卓承",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 108,
+   "boss": "程沐华",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 109,
+   "boss": "华鹤炎",
+   "effect": "阿修罗的幸运",
+   "tag": "稀有提高",
+   "reward": 120,
+   "desc": "本层稀有招式要诀出现率提高，击败首领额外获得120个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 110,
+   "boss": "卫栖梧",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 111,
+   "boss": "程沐华·青年",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": true
+  },
+  {
+   "level": 112,
+   "boss": "韦柔丝",
+   "effect": "因陀罗的胜机",
+   "tag": "",
+   "reward": 500,
+   "desc": "击败首领额外获取500个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 113,
+   "boss": "恶战日轮山城",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 114,
+   "boss": "阿依努尔",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 115,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 116,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 117,
+   "boss": "雨卓承",
+   "effect": "阿修罗的愤怒",
+   "tag": "后跃三步",
+   "reward": 120,
+   "desc": "后跃三步，击败首领额外获得120个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 118,
+   "boss": "钱南撰",
+   "effect": "因陀罗的护佑",
+   "tag": "随机前进",
+   "reward": 100,
+   "desc": "获得一个随机前进次数，直接获得100个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 119,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 120,
+   "boss": "谢云流·青年",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  },
+  {
+   "level": 121,
+   "boss": "阿依努尔",
+   "effect": "阿修罗的本性",
+   "tag": "",
+   "reward": 200,
+   "desc": "击败首领额外获得200个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 122,
+   "boss": "华鹤炎",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 123,
+   "boss": "钱南撰",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 124,
+   "boss": "雨卓承",
+   "effect": "因陀罗的策略",
+   "tag": "后六翻倍",
+   "reward": 50,
+   "desc": "后跃六步，下一次随机前进上限翻倍，直接获得50个修罗之印。",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 125,
+   "boss": "冯度",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 126,
+   "boss": "韦柔丝·困境",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": true
+  },
+  {
+   "level": 127,
+   "boss": "钱宗龙",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 128,
+   "boss": "程沐华",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 129,
+   "boss": "哈桑",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": false,
+   "variant": false
+  },
+  {
+   "level": 130,
+   "boss": "武逸青",
+   "effect": "",
+   "tag": "",
+   "reward": 0,
+   "desc": "",
+   "elite": true,
+   "variant": false
+  }
+ ]
+}

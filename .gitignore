@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+data/ui/_bg_applied.png
+data/ui/bg_*
+# 用户个人数据不入库（更新时也不会被覆盖）
+data/accounts.yaml
+data/favorites.yaml
+state.json
+dist/
+*.tmp
+*.log

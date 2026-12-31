@@ -1,0 +1,88 @@
+profile:
+  # 首次启动会用这里的数据生成 data/accounts.yaml（多账号技能档案）；之后在「技能列表」TAB 里切换/新建账号即可
+  name: 爻一爻      # 你的游戏ID（队友监控 / OCR 匹配用，改成自己的）
+  tier: 9           # 兜底阶层：选了层数后 阶数 = (层数-1)//10+1 自动算，不用这里
+  # 技能名: 重数（不写或 0 表示没有）。名称必须与 data/skills.yaml 一致
+  skills:
+    引燃: 8
+    一闪天诛: 8
+    黑煞落贪狼: 9
+    飞云回转刀: 9
+    阴阳术退散: 9
+    帝骖龙翔: 8
+    花钱消灾: 8
+    斗转金移: 9
+    疯狂疾走: 7
+    七荒黑牙: 9
+    冲炎枪: 9
+    皓莲望月: 8
+    特制金创药: 8
+  carry: [引燃, 黑煞落贪狼, 飞云回转刀]
+  jing: 80000
+  nai: 80000
+
+team:
+  include_self: true          # 把你自己也算进团队规划
+  # 队友拥有的百战技能（技能名: 重数），用于开怪前检查 / 破绽分配 / 携带建议 / 缺口检查
+  # 数据来源优先级：备战窗口「识别屏幕队伍」(OCR 枫影百战信息面板) / 剪贴板导入 / 手动编辑 > 这里的配置
+  # carry = 当前实际携带的 3 个技能（和枫影面板一致）；不写则按“拥有技能”全部参与检查
+  members:
+    - name: 队友A
+      skills: {一闪天诛: 9, 黑煞落贪狼: 9, 阴阳术退散: 9, 帝骖龙翔: 9, 飞云回转刀: 9, 皓莲望月: 8}
+      carry: [一闪天诛, 阴阳术退散, 黑煞落贪狼]
+    - name: 队友B
+      skills: {七荒黑牙: 9, 引燃: 8, 斗转金移: 9, 花钱消灾: 8, 特制金创药: 8, 疯狂疾走: 9}
+      carry: [引燃, 七荒黑牙, 特制金创药]
+
+prep:
+  # 各阶层建议最低重数（阶数由层数自动算出：1-10层=1阶 … 121-130层=13阶）
+  min_chong_by_tier: {13: 9, 12: 9, 11: 8, 10: 8, 9: 8, 8: 7, 7: 6, 6: 5, default: 4}
+  # 打法库在 data/routes.yaml（18 BOSS × 3 套打法，含攻略来源 URL）；推荐/切换无需配置，按 profile.skills 自动评估
+
+detect:
+  enabled: false
+  # [x, y, 宽, 高]：DBM 倒计时条所在屏幕区域，用 `python main.py --calibrate` 框选后填入
+  dbm_region: [40, 380, 340, 130]
+  # 枫影「百战信息」面板区域（队友携带技能/重数/精耐/是否释放）；不需要队友 OCR 就留 null
+  # 标定方法：先改 config 的 dbm_region 为面板区域，再 --calibrate，把输出的 team_region 填回这里
+  team_region: null
+  interval_ms: 700
+
+hotkeys:
+  import_team: f2          # 打开备战窗口并从剪贴板导入队伍（面板可复制文字时用）
+  open_prep: f3            # 打开/置前 备战窗口（开怪前检查 + BOSS 机制动图）
+  confirm_use: f4          # 确认释放首选技能 → 启动CD + 记录自己已用
+  toggle_timer: f5         # 计时开始/暂停
+  reset: f6                # 重置计时/CD/使用记录
+  toggle_clickthrough: f7  # 鼠标穿透
+  next_boss: f8            # 切换BOSS/层数：弹出本周 130 层地图选择
+  toggle_overlay: f9       # 显示/隐藏
+  demo_break: f10          # 手动推进下一个破绽
+
+overlay:
+  # 悬浮窗：左键拖动移动；右键菜单调透明度/置顶/锁住位置/鼠标穿透；Ctrl+滚轮微调；双击快速切半透明
+  # 这里只是初始值，实际位置/透明度/置顶状态会自动记在 state.json
+  opacity: 0.96
+  x: 60
+  y: 120
+  width: 460
+  beep: false              # 新破绽出现时提示音（音效默认关闭，可在 设置 → 音效 里打开）
+
+guides:
+  # 作者攻略包：把作者改好的打法发布成 guide_pack.json，其他人填这个直链就能同步到作者的最新内容
+  # 本地 data/my_routes.yaml 的修改优先级最高，不会被同步覆盖
+  url: ""                    # 例：https://raw.githubusercontent.com/xxx/xxx/main/guide_pack.json
+  auto_check: true           # 启动时若距上次同步超过 check_hours 自动拉取一次
+  check_hours: 24
+
+ui:
+  # 界面皮肤：dark_blue 暗夜蓝 / jade 墨玉青 / sakura 绯樱夜 / amber 鎏金棕 / snow 素雪昼(浅色)
+  #           / crimson 绯红夜 / violet 紫霓夜 / ocean 深海蓝 / mint 薄荷青 / charcoal 玄铁灰 / custom 自定义
+  # 外观全部集中在「设置 → 外观」面板，切换后即时生效并自动写回这里
+  theme: dark_blue
+  theme_mode: dark
+  custom_color: '#6ea8ff'       # 自定义皮肤主色
+  background: ''                # 自定义背景图片路径（空=纯色）
+  bg_blur: 0                    # 背景模糊 0~24
+  bg_dim: 35                    # 背景遮罩 0~80（压暗保证文字可读）
+  auto_check_update: true       # 每次打开自动检测 GitHub 新版本

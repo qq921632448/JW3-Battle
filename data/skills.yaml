@@ -1,0 +1,271 @@
+# 百战技能库（自用种子数据，可自行增删改）
+# color: 红/黄/蓝/紫/绿/白/黑；回复类写 "无"
+# cd: 冷却秒数（10≈1级破绽技能, 30≈2级, 60≈3级）
+# break_level: 该技能能完整吃到的最高破绽等级（低级打高级 = 破绽伤害保底、精耐打击无加成）
+# role: 打精 / 打耐 / 伤害 / 控制 / 回复 / 驱散（可用 / 分隔）
+# cost: 精力 / 耐力 / 无
+# control: 是否带控制（可触发真元连闪）
+# verify: false 表示社区资料待核对，建议按游戏内技能描述修正
+skills:
+  - name: 黑煞落贪狼
+    color: 黄
+    cd: 60
+    break_level: 3
+    role: 打耐
+    cost: 耐力
+    control: true
+    aliases: [黑煞, 贪狼]
+    tags: [瞬发, 群攻, 20尺]
+    note: 空耐3倍伤害并留煞焰；满精释放可眩晕5秒（可进真元）
+  - name: 一闪天诛
+    color: 黄
+    cd: 30
+    break_level: 2
+    role: 打耐
+    cost: 精力
+    control: true
+    aliases: [天诛, 一闪]
+    tags: [读条3秒, 15尺正面]
+    note: 命中破绽4倍伤害；目标耐力<50%时带控5秒（可进真元）
+  - name: 飞云回转刀
+    color: 黄
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 耐力
+    aliases: [飞刀, 飞云]
+    tags: [群攻, 回刀回精]
+    note: 打精主力，可打任意破绽吃精耐加成
+  - name: 冲炎枪
+    color: 黄
+    cd: 10
+    break_level: 1
+    role: 打精
+    cost: 精力
+    aliases: [炎枪]
+    tags: [10秒, 瞬发]
+    note: 10秒黄系打精，9重以上可替代天诛打黄1
+  - name: 三个铜钱
+    color: 黄
+    cd: 10
+    break_level: 1
+    role: 打精
+    cost: 精力
+    aliases: [铜钱]
+    tags: [10秒]
+    note: 10秒黄系打精
+  - name: 帝骖龙翔
+    color: 蓝
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精神
+    control: true
+    aliases: [帝骖]
+    tags: [群攻8尺, 女号限定]
+    note: 低精目标概率控5秒；可进真元；红+蓝可融紫破
+  - name: 阴阳术退散
+    color: 蓝
+    cd: 30
+    break_level: 2
+    role: 打精/驱散
+    cost: 精神
+    aliases: [退散, 阴阳术]
+    tags: [瞬发, 20尺, 单体]
+    note: 驱散BOSS增益并打精
+  - name: 五行术雷震
+    color: 蓝
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [雷震]
+    verify: false
+  - name: 乾坤一掷
+    color: 蓝
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [乾坤]
+    verify: false
+  - name: 花钱消灾
+    color: 红
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [花钱]
+    tags: [瞬发, 20尺]
+    note: 背包20砖时伤害最大化
+  - name: 引燃
+    color: 红
+    cd: 60
+    break_level: 3
+    role: 打耐
+    cost: 精力
+    aliases: [燃]
+    tags: [瞬发, 群攻, 10尺]
+    note: 红破打耐神技，任意破绽都可用来打耐；红+蓝可融紫破
+  - name: 土崩炸弹
+    color: 红
+    cd: 30
+    break_level: 2
+    role: 控制
+    cost: 精力
+    control: true
+    aliases: [土崩]
+    note: 红系控制，可进真元；红+蓝可融紫破
+  - name: 厄毒爆发
+    color: 红
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [厄毒]
+    verify: false
+  - name: 斗转金移
+    color: 紫
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [斗转]
+    tags: [瞬发, 20尺, 单体]
+    note: 背包20砖时伤害最大化
+  - name: 疯狂疾走
+    color: 紫
+    cd: 60
+    break_level: 3
+    role: 打耐
+    cost: 耐力
+    aliases: [疾走]
+    tags: [多段冲撞]
+    note: 只有第一下撞击吃破绽；可+黑煞融黑破
+  - name: 漾剑式
+    color: 紫
+    cd: 10
+    break_level: 1
+    role: 打精/破绽
+    cost: 精力
+    aliases: [漾剑]
+    note: 10秒紫系，常用于拆圈/补破绽
+  - name: 通世金诀
+    color: 紫
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [通世]
+    verify: false
+  - name: 初景白雨
+    color: 紫
+    cd: 30
+    break_level: 2
+    role: 破绽
+    cost: 精力
+    aliases: [白雨]
+    verify: false
+  - name: 空穴来风
+    color: 紫
+    cd: 30
+    break_level: 2
+    role: 破绽/击退
+    cost: 精力
+    aliases: [空穴]
+    verify: false
+  - name: 七荒黑牙
+    color: 绿
+    cd: 10
+    break_level: 1
+    role: 控制/破绽
+    cost: 精力
+    control: true
+    aliases: [七荒, 黑牙]
+    note: 10秒绿系，可打断/眩晕，绿破首选；兼职控场
+  - name: 蚀骨之花
+    color: 绿
+    cd: 30
+    break_level: 2
+    role: 打精
+    cost: 精力
+    aliases: [蚀骨]
+    verify: false
+  - name: 皓莲望月
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 耐力
+    aliases: [皓莲]
+    note: 回耐
+  - name: 短歌垂链
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 精力
+    aliases: [垂链]
+    note: 回精（15尺）
+  - name: 霞月长针
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 精力
+    aliases: [霞月]
+    note: 回精/回耐
+  - name: 特制金创药
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 耐力
+    aliases: [特制]
+    note: 回耐并驱散流血
+  - name: 兔死狐悲
+    color: 蓝
+    cd: 30
+    break_level: 2
+    role: 打耐
+    cost: 精力
+    aliases: [兔死]
+    tags: [持续伤害]
+    note: 蓝系持续掉耐，常用于韦柔丝蓝3破绽
+    verify: false
+  - name: 散阵枪
+    color: 黄
+    cd: 30
+    break_level: 2
+    role: 伤害/打车
+    cost: 精力
+    aliases: [散阵]
+    tags: [群攻]
+    note: 用于拆秦雷叛军马车、上杉勇刀散阵枪；3重以上更稳
+    verify: false
+  - name: 龙象般若功
+    color: 红
+    cd: 60
+    break_level: 3
+    role: 伤害
+    cost: 精力
+    aliases: [龙象]
+    tags: [高重核心, 3格]
+    note: 龙象秒杀流核心，建议 9/10 重；低重不要抄作业
+    verify: false
+  - name: 毓秀灵药
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 精力
+    aliases: [毓秀, 灵药]
+    note: 回精并溅射队友，低配保底流常带
+  - name: 戮身
+    color: 无
+    cd: 60
+    break_level: 3
+    role: 回复
+    cost: 无
+    aliases: [戮身]
+    note: 40秒持续回气血/精/耐，单刷神技

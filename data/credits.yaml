@@ -1,0 +1,32 @@
+# 参考资料来源（data/credits.yaml）
+# 本工具整理机制/精耐/功能时参考了下列公开攻略与开源工具，仅作个人查阅用途；
+# 未取得原作者授权，也不代表其背书，版权与署名均归原作者所有。
+credits:
+  - name: 鸽村村长
+    uid: "24122"
+    role: "魔盒《(3人档)百战异闻录详细机制》实战躲法/处理"
+    url: "https://www.jx3box.com/fb/49421"
+  - name: yunmoer
+    uid: "15"
+    role: "魔盒《百战异闻录·前/后/后后》完整 BOSS 技能机制与改动"
+    url: "https://www.jx3box.com/fb/30159"
+  - name: 碧苍玄
+    uid: "346337"
+    role: "魔盒《130赛季 BOSS 血量、精耐、怒气关联记录》"
+    url: "https://www.jx3box.com/fb/109492"
+  - name: 柳星纯
+    uid: "169514"
+    role: "魔盒《3人百战谋攻篇，关键BOSS笨蛋解法》"
+    url: "https://www.jx3box.com/notice/103161"
+  - name: 少侠3D9163
+    uid: "13228"
+    role: "魔盒《百战技能层数统计工具》参考（精耐估算与收集奖励）"
+    url: "https://www.jx3box.com/fb/112471"
+  - name: cyan77
+    uid: "GitHub"
+    role: "开源工具 baizhan-skill 参考（BOSS 基础精耐/分类数据）"
+    url: "https://github.com/cyan77/baizhan-skill"
+  - name: B站各位UP主
+    uid: "Bilibili"
+    role: "百战各 BOSS 打法视频与简介（攻略来源里已附链接）"
+    url: "https://www.bilibili.com/"

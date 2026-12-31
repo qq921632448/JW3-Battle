@@ -1,0 +1,1026 @@
+# 百战打法库（自用数据，随赛季/版本改动请核对）
+# 每个 BOSS 下：
+#   sources: 攻略来源（type: jx3box / bilibili / bilibili_search / other，url 可直接点开）
+#   routes:  多种打法。没有唯一最优解，按自己/队伍的技能重数选适合的
+#     id / name / tag / default(是否普遍打法) / summary
+#     need:
+#       min_chong: 该打法要求的基础重数
+#       skills: {技能名: 最低重数}      —— 核心技能硬门槛
+#       colors: {颜色: 最低重数}        —— 该颜色至少有一个技能达到重数
+#       high: {chong: 9, count: 4}      —— 可选：至少 N 个技能达到某重数
+#     team: 3 人分工建议
+#     recommend: 推荐携带（用于携带建议排序）
+#     steps: 文字流程（按顺序）
+#     mechanics: 引用 mechanics.yaml 中该 BOSS 的机制名（可只列本打法相关的）；省略=全部
+#     extra_mechanics: 本打法专属内联机制（结构同 mechanics.yaml）
+#     source: 该打法的主要来源
+# 说明：打法是社区经验整理，非官方标准；9/10 阶建议核心技能 8 重以上，低配打法重数门槛低但更慢更吃机制。
+
+bosses:
+  秦雷:
+    sources:
+      - {type: jx3box, title: "3人百战谋攻篇：秦雷 帝骖+黑煞+引燃 真元连闪", url: "https://www.jx3box.com/notice/103161"}
+      - {type: jx3box, title: "百战异闻录3人难度速刷超简单攻略（秦雷马车/抱团）", url: "https://www.jx3box.com/fb/53892"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（秦雷/华鹤炎/源明雅等）", url: "https://www.bilibili.com/read/cv20513098"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 秦雷", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E7%A7%A6%E9%9B%B7"}
+    routes:
+      - id: standard
+        name: 真元连闪·常规队
+        tag: 普遍打法
+        default: true
+        summary: 帝骖+黑煞+引燃为核心，辅助 DPS 负责驱散和飞刀，奶妈用散阵枪拆马车；约 3 轮稳定过，适合精耐不高、核心技能 8 重左右的 3 人队。
+        need:
+          min_chong: 8
+          skills: {帝骖龙翔: 8, 黑煞落贪狼: 8, 引燃: 8}
+          colors: {黄: 8}
+        team: 辅助 DPS：冲炎枪/退散 + 飞刀；核心 DPS：帝骖 + 黑煞 + 引燃；奶：飞刀 + 引燃 + 散阵枪(3重+)
+        recommend: [冲炎枪, 飞云回转刀, 帝骖龙翔, 黑煞落贪狼, 引燃, 散阵枪]
+        steps:
+          - 起手：奶妈飞刀+引燃清小怪，辅助 DPS 用冲炎枪/退散驱散积气法门
+          - 暗狼蚀日+黑煞：被点名提前挂扶摇，DBM 最后 0.9s 后跳免击退，走出红圈后扶摇起
+          - 白 2 破绽：辅助 DPS 飞刀+引燃，核心只打引燃/帝骖+黑煞，别交天诛
+          - 地裂+叛军马车：被点名沿场地边缘溜火圈，奶妈看时机用散阵枪拆马车
+          - 白 3 满怒：进真元连闪，帝骖+黑煞+引燃一轮压血；黑煞面向别朝侠客
+        source: {type: jx3box, title: "3人百战谋攻篇：秦雷 真元连闪解法", url: "https://www.jx3box.com/notice/103161"}
+      - id: high
+        name: 龙象秒杀·高重队
+        tag: 高重速刷
+        summary: 9/10 重龙象般若功 + 破绽期控制链，直接跳过马车和长时间循环；对龙象和黑煞重数要求高，低重不要照抄。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 黑煞落贪狼: 9}
+          high: {chong: 9, count: 4}
+        team: DPS1：飞刀 + 引燃 + 帝骖；DPS2：龙象般若功（9重+）；奶：飞刀 + 黑煞 + 引燃/天诛
+        recommend: [飞云回转刀, 引燃, 帝骖龙翔, 龙象般若功, 黑煞落贪狼]
+        steps:
+          - 起手：DPS1 打精耐，奶妈飞刀+引燃清小怪
+          - 白 2/满怒白 3 破绽期：帝骖/黑煞进真元，接龙象般若功爆发
+          - 马车出之前压进斩杀线；没秒掉就按常规队流程拆车
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·双回磨血
+        tag: 低配保底
+        summary: 核心技能只有 6-7 重时的稳妥打法：带皓莲+驱散，不贪真元，优先保命，按机制一轮轮磨。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 一闪天诛: 6, 阴阳术退散: 6}
+          colors: {黄: 6}
+        team: 每人带一个回耐/驱散；DPS 用天诛+黑煞打黄/白破，奶妈负责散阵枪拆车
+        recommend: [皓莲望月, 一闪天诛, 黑煞落贪狼, 阴阳术退散, 散阵枪]
+        steps:
+          - 起手先清小怪；积气法门读到 3 层用退散驱散，别硬吃增伤
+          - 暗狼蚀日被点名必后跳，宁可少打一轮也不要被击退
+          - 白 2 破绽只交天诛/黑煞，地裂火圈沿场边跑
+          - 马车出就用散阵枪拆，拆不掉就远离 10 尺以上
+          - 耐力低于一半就交皓莲，不要等残血再回
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  源明雅:
+    sources:
+      - {type: jx3box, title: "百战异闻录笔记-(三人五阶源明雅、程沐华)", url: "https://www.jx3box.com/fb/52890"}
+      - {type: bilibili, title: "三人五阶源明雅完美规避龙蛟道符 2输出1奶", url: "https://www.bilibili.com/video/BV1fT411m7wb/"}
+      - {type: bilibili, title: "五级三人源明雅=明教T+俩常规技能dps", url: "https://www.bilibili.com/video/BV17D4y1H7hh/"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（源明雅）", url: "https://www.bilibili.com/read/cv20513098"}
+    routes:
+      - id: standard
+        name: 常规 3 人·打精控一仇
+        tag: 普遍打法
+        default: true
+        summary: 奶妈带回精回耐，DPS 多带打精；蓝 2 交 30 秒打精、红 3 交一分钟技能并强减伤，黑 3 用疾走+黑煞融合。核心是让一仇精神不低于 50%。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 阴阳术退散: 8, 皓莲望月: 8}
+          colors: {蓝: 8, 红: 8}
+        team: 奶：皓莲/回精 + 帝骖/雷震；DPS1：飞刀 + 黑煞 + 疾走；DPS2：退散 + 天诛 + 引燃
+        recommend: [黑煞落贪狼, 疯狂疾走, 阴阳术退散, 帝骖龙翔, 飞云回转刀, 引燃, 皓莲望月]
+        steps:
+          - 一仇保持精神 50% 以上；阴阳术·咒印掉精后奶妈及时回精
+          - 轮入道符：被点名出人群遛符，别往队友身上带
+          - 蓝 2 破绽：交所有 30 秒打精技能（飞刀/退散/帝骖）
+          - 红 3 破绽：交一分钟技能（引燃/黑煞/疾走），开强减伤/无敌扛尸鬼封烬
+          - 黑 3 破绽：疯狂疾走(紫3)+黑煞(黄3) 融合；下 50% 出失魂武者第一时间转火
+          - 龙蛟道符：一仇挂扶摇，读条到点起跳（或二段跳）
+        source: {type: jx3box, title: "百战异闻录笔记-(三人五阶源明雅、程沐华)", url: "https://www.jx3box.com/fb/52890"}
+      - id: high
+        name: 高重速刷·帝骖疾走
+        tag: 高重速刷
+        summary: 帝骖/疾走/黑煞都 9 重以上，蓝破打精、红破爆发、黑破融合一轮压大血；对重数和真元连闪熟练度要求高。
+        need:
+          min_chong: 9
+          skills: {帝骖龙翔: 9, 疯狂疾走: 9, 黑煞落贪狼: 9}
+          high: {chong: 9, count: 4}
+        team: 奶：皓莲/毓秀 + 帝骖；DPS1：飞刀 + 疾走 + 黑煞；DPS2：退散 + 引燃 + 天诛
+        recommend: [帝骖龙翔, 疯狂疾走, 黑煞落贪狼, 飞云回转刀, 引燃, 阴阳术退散]
+        steps:
+          - 起手飞刀+退散打精，蓝 2 破绽把 BOSS 精神压下去
+          - 红 3 破绽：帝骖/引燃/黑煞+疾走进真元，接龙象或高重爆发
+          - 黑 3 破绽：疾走+黑煞融合，一轮打满 6 次破绽伤害
+          - 龙蛟道符用无敌/减伤硬吃或扶摇跳，争取输出时间
+        source: {type: bilibili, title: "三人五阶源明雅完美规避龙蛟道符", url: "https://www.bilibili.com/video/BV1fT411m7wb/"}
+      - id: low
+        name: 低配保底·双回磨血
+        tag: 低配保底
+        summary: 技能重数不足时带双回（回精+回耐），不追求黑 3 融合，蓝 2 慢慢打精，红 3 开减伤硬扛，靠时间磨。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 毓秀灵药: 6}
+          colors: {蓝: 6}
+        team: 奶：皓莲 + 毓秀 + 退散；DPS：飞刀/雷震 + 天诛 + 黑煞
+        recommend: [皓莲望月, 毓秀灵药, 阴阳术退散, 飞云回转刀, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 起手先回满精耐，一仇精神低于 50% 立刻交回精
+          - 轮入道符出人群遛，失魂武者转火，别贪 BOSS 本体
+          - 蓝 2 破绽只交 30 秒打精；红 3 破绽开减伤+无敌，不强行交爆发
+          - 龙蛟道符必跳；中了尸鬼封烬·绝命可以进阳炎火圈消掉
+        source: {type: bilibili, title: "【剑网3】百战异闻录单刷笔记", url: "https://www.bilibili.com/read/cv20513098"}
+
+  钱宗龙:
+    sources:
+      - {type: jx3box, title: "三人百战 6阶 备忘录（钱宗龙/杜姬欣）", url: "https://www.jx3box.com/fb/63600"}
+      - {type: jx3box, title: "百战异闻录3人难度速刷超简单攻略", url: "https://www.jx3box.com/fb/53892"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 钱宗龙", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E9%92%B1%E5%AE%97%E9%BE%99"}
+    routes:
+      - id: standard
+        name: 常规·控巨猿劈山
+        tag: 普遍打法
+        default: true
+        summary: 打断女人帝骖，男人破裂重击后退 6 尺；核心是盯着巨猿劈山的破绽集中交技能，控制状态下男人不会假死。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 一闪天诛: 8, 阴阳术退散: 8}
+          colors: {黄: 8}
+        team: DPS：天诛 + 黑煞 + 飞刀；副 DPS：天诛 + 黑煞 + 退散/花钱；奶：飞刀 + 帝骖 + 回耐
+        recommend: [黑煞落贪狼, 一闪天诛, 飞云回转刀, 阴阳术退散, 帝骖龙翔, 皓莲望月]
+        steps:
+          - 女人读条帝骖：用控制/打断技能在读条结束前打断，否则全队掉精
+          - 男人破裂重击：读条时后退 6 尺或绕背，别站面向里
+          - 巨猿劈山：读条结束后的破绽是主要输出窗口，三人集中交天诛+黑煞
+          - 血量压到 5% 前留控制，假死起身用帝骖/黑煞控住一波带走
+          - 6-7 阶低于 5% 会假死，先杀男人或假死时杀女人
+        source: {type: jx3box, title: "三人百战 6阶 备忘录", url: "https://www.jx3box.com/fb/63600"}
+      - id: high
+        name: 红破秒杀·天诛引燃厄毒
+        tag: 高重速刷
+        summary: 起手白破天诛+黑煞，红破预读厄毒接引燃直接炸死；需要天诛/引燃/厄毒都接近 9 重。
+        need:
+          min_chong: 9
+          skills: {一闪天诛: 9, 引燃: 9, 厄毒爆发: 8}
+          high: {chong: 9, count: 4}
+        team: 三人统一：天诛 + 引燃 + 厄毒（或黑煞），起手白破交天诛黑煞
+        recommend: [一闪天诛, 引燃, 厄毒爆发, 黑煞落贪狼]
+        steps:
+          - 起手白破：天诛+黑煞打耐
+          - 红破：预读厄毒接引燃，三人同步爆发直接炸死
+          - 没秒掉就补黑煞/天诛，注意别让男人假死回血
+        source: {type: jx3box, title: "自用3百·连松鼠都看得懂的百战打法集", url: "https://www.jx3box.com/notice/102420"}
+      - id: low
+        name: 低配保底·帝骖控假死
+        tag: 低配保底
+        summary: 重数不够时用帝骖控制+皓莲回耐，靠巨猿劈山破绽两波打死；慢但稳，重点是别让男人假死回血。
+        need:
+          min_chong: 6
+          skills: {帝骖龙翔: 6, 皓莲望月: 6}
+          colors: {黄: 6}
+        team: 每人带一个控制/打断；奶带皓莲；DPS 用天诛/黑煞打巨猿劈山
+        recommend: [帝骖龙翔, 皓莲望月, 一闪天诛, 黑煞落贪狼, 阴阳术退散]
+        steps:
+          - 女人帝骖必打断，男人破裂重击后退 6 尺
+          - 巨猿劈山破绽：天诛+黑煞，帝骖留着控假死
+          - 男人假死起身立刻帝骖控住，再集火
+          - 耐力低了交皓莲，别省
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  华鹤炎:
+    sources:
+      - {type: jx3box, title: "【一五岳一】百战3人攻略（华鹤炎/上杉勇刀等含视频）", url: "https://www.jx3box.com/bbs/50313"}
+      - {type: bilibili, title: "三个没技能的白板号，硬刚五级华鹤炎", url: "https://www.bilibili.com/video/BV1eM411b74g/"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（华鹤炎）", url: "https://www.bilibili.com/read/cv20513098"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+    routes:
+      - id: standard
+        name: 常规·黄破驱散
+        tag: 普遍打法
+        default: true
+        summary: 黄 2 破绽打天诛+黑煞，白破注意反伤；50% 下 P 必须百战驱散减伤，20% 左右留技能等逃跑白破秒掉。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 黑煞落贪狼: 8, 阴阳术退散: 8}
+          colors: {黄: 8}
+        team: DPS1：飞刀 + 黑煞 + 退散/冲炎枪；DPS2：天诛 + 黑煞 + 飞刀；奶：回耐 + 退散 + 天诛
+        recommend: [一闪天诛, 黑煞落贪狼, 飞云回转刀, 阴阳术退散, 冲炎枪, 皓莲望月]
+        steps:
+          - 震雷黄 2 破绽：预读天诛+黑煞，绕背或后跳躲推
+          - 白破反伤：目标切自己/停手，别让煞焰烫自己
+          - 50% 下 P：BOSS 100% 减伤，必须用阴阳术退散/冲炎枪驱散后再打
+          - 月燕沟壑：定身结束立刻走出去，别被推回沟壑
+          - 20-25% 留技能，BOSS 逃跑后追着打白破，黑煞+天诛一波秒
+        source: {type: jx3box, title: "【一五岳一】百战3人攻略", url: "https://www.jx3box.com/bbs/50313"}
+      - id: high
+        name: 高重速刷·天诛黄破秒
+        tag: 高重速刷
+        summary: 天诛+飞刀+黑煞都 9 重左右，起手黄破直接压到 50% 下 P，驱散后第二个黄破带走；对天诛重数要求高。
+        need:
+          min_chong: 9
+          skills: {一闪天诛: 9, 飞云回转刀: 9, 黑煞落贪狼: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：天诛 + 飞刀 + 黑煞/退散；奶带驱散+回耐
+        recommend: [一闪天诛, 飞云回转刀, 黑煞落贪狼, 阴阳术退散]
+        steps:
+          - 12 尺外 3s 丢飞刀，2.8s 接天诛打黄破，紧接黑煞
+          - 50% 下 P 第一时间驱散减伤，白破反伤停手
+          - 20% 留天诛/黑煞，逃跑白破直接秒
+        source: {type: jx3box, title: "【一五岳一】百战3人攻略（五阶视频）", url: "https://www.jx3box.com/bbs/50313"}
+      - id: low
+        name: 低配保底·回耐硬磨
+        tag: 低配保底
+        summary: 技能 6-7 重时的稳妥打法：带皓莲/特制回耐，黄破只交天诛，白破不贪，靠驱散+回耐磨过下 P。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6, 阴阳术退散: 6}
+        team: 每人带一个回耐/驱散；DPS 用天诛+黑煞，别带太多 60 秒技能
+        recommend: [皓莲望月, 特制金创药, 阴阳术退散, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 黄 2 破绽只交天诛，打不完不勉强
+          - 白破反伤立刻停手，目标选自己
+          - 下 P 先驱散再输出；耐力低于一半就回
+          - 逃跑阶段追着打白破，别让 BOSS 回满
+        source: {type: bilibili, title: "三个没技能的白板号，硬刚五级华鹤炎", url: "https://www.bilibili.com/video/BV1eM411b74g/"}
+
+  陆寻:
+    sources:
+      - {type: jx3box, title: "3人百战谋攻篇：陆寻", url: "https://www.jx3box.com/notice/103161"}
+      - {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略（陆寻）", url: "https://www.jx3box.com/fb/102641"}
+      - {type: jx3box, title: "自用3百·连松鼠都看得懂的百战打法集（陆寻速刷/常规）", url: "https://www.jx3box.com/notice/102420"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+    routes:
+      - id: standard
+        name: 常规·蓝破打精
+        tag: 普遍打法
+        default: true
+        summary: 起手黑煞，蓝 2 破绽交精神打击+引燃，黄 1 枪断晴川预读天诛；横戈平潮别站正面，奔狼踏月出圈二段跳。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 飞云回转刀: 8, 一闪天诛: 8}
+          colors: {蓝: 8}
+        team: DPS1：天诛 + 黑煞 + 引燃；DPS2：天诛 + 黑煞 + 斗转/退散；奶：天诛 + 黑煞 + 回耐
+        recommend: [一闪天诛, 黑煞落贪狼, 飞云回转刀, 阴阳术退散, 引燃, 斗转金移]
+        steps:
+          - 起手裸交黑煞；蓝 2 横戈平潮读条时离开 BOSS 正面
+          - 蓝破交精神打击（飞刀/退散/斗转），最后一秒打引燃
+          - 黄 1 枪断晴川 DBM 0.5s 时三人预读天诛
+          - 奔狼踏月：先出圈，读条过半二段跳；冥府滑行离开路径
+          - 影骑阶段按团队流程消影，6-7 阶多一只影骑
+        source: {type: jx3box, title: "自用3百·百战打法集（陆寻）", url: "https://www.jx3box.com/notice/102420"}
+      - id: high
+        name: 龙象秒杀·高重队
+        tag: 高重速刷
+        summary: 起手黑煞，蓝破给飞刀+引燃，补天诛控制，接龙象般若功秒杀；需要龙象 9 重以上，飞刀/引燃高重。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 飞云回转刀: 9, 引燃: 9}
+          high: {chong: 9, count: 4}
+        team: DPS1：飞刀 + 黑煞 + 引燃；奶：飞刀 + 黑煞 + 天诛；DPS2：龙象般若功
+        recommend: [飞云回转刀, 黑煞落贪狼, 引燃, 一闪天诛, 龙象般若功]
+        steps:
+          - 起手黑煞；蓝破飞刀+引燃打精耐
+          - 补天诛控制，接龙象般若功强杀
+          - 横戈平潮/奔狼踏月照常躲，别在爆发期减员
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·双回消影
+        tag: 低配保底
+        summary: 技能重数不足时带皓莲+退散，稳扎稳打处理横戈/奔狼/滑行/影骑，不追求速杀。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 阴阳术退散: 6}
+          colors: {蓝: 6}
+        team: 奶：皓莲 + 退散 + 天诛；DPS：天诛 + 黑煞 + 飞刀/雷震
+        recommend: [皓莲望月, 阴阳术退散, 一闪天诛, 黑煞落贪狼, 飞云回转刀]
+        steps:
+          - 蓝破读条离开正面，奔狼踏月出圈二段跳，滑行让开路径
+          - 影骑阶段严格按团队流程消影，别乱打本体
+          - 耐力低于一半交皓莲；黄 1 能预读天诛就预读，预读不到不勉强
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  冯度:
+    sources:
+      - {type: bilibili, title: "剑网三百战五级三人冯杜=木桩", url: "https://www.bilibili.com/video/BV1yg411W78X/"}
+      - {type: jx3box, title: "【一五岳一】百战3人攻略（冯杜/冯度）", url: "https://www.jx3box.com/bbs/50313"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（冯度）", url: "https://www.bilibili.com/read/cv20513098"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+    routes:
+      - id: standard
+        name: 常规·还钱前补耐
+        tag: 普遍打法
+        default: true
+        summary: 基本是木桩：白破/黄破按顺序交技能，还钱前补满耐、落无敌；烟雾弹黑雾别踩，钱袋看金币特效再互动。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 一闪天诛: 8, 飞云回转刀: 8}
+          colors: {黄: 8}
+        team: DPS：天诛 + 飞刀 + 黑煞；奶/辅助：斗转/通世 + 皓莲 + 毓秀
+        recommend: [一闪天诛, 飞云回转刀, 黑煞落贪狼, 疯狂疾走, 皓莲望月, 毓秀灵药]
+        steps:
+          - 白 2 欠债：天诛/飞刀 + 黑煞；90% 出小游戏时别打太快
+          - 骰子博弈：按喊话反向猜，猜对给白 3 破绽
+          - 黄 1 还钱：提前补满耐，落无敌/减伤规避扣耐；身无分文时给债主回精
+          - 烟雾弹黑雾立刻离开；钱袋看金币特效再互动
+          - 50% 下 P 别卡在烟雾弹白破上
+        source: {type: jx3box, title: "【一五岳一】百战3人攻略", url: "https://www.jx3box.com/bbs/50313"}
+      - id: high
+        name: 龙象秒杀·高重队
+        tag: 高重速刷
+        summary: 黑煞+天诛+飞刀修骰子血量，破绽期接龙象强杀；8 阶起 BOSS 很肉，需要 9 重以上技能。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 黑煞落贪狼: 9, 飞云回转刀: 9}
+          high: {chong: 9, count: 4}
+        team: DPS：飞刀 + 黑煞 + 天诛；DPS2：龙象般若功；奶：回耐 + 飞刀 + 黑煞
+        recommend: [飞云回转刀, 黑煞落贪狼, 一闪天诛, 龙象般若功]
+        steps:
+          - 起手修骰子血量，按 DBM 打白破/黄破
+          - 白 3 骰子破绽/黄破期开龙象，一轮压进斩杀线
+          - 还钱前仍然要补耐，别在爆发期被沉默
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·双回慢慢磨
+        tag: 低配保底
+        summary: 重数低时带皓莲+毓秀双回，慢慢打骰子和钱袋，不贪输出；4 阶以上单刷不推荐，3 人配合更稳。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 毓秀灵药: 6}
+        team: 奶：皓莲 + 毓秀 + 回耐；DPS：天诛 + 飞刀 + 黑煞
+        recommend: [皓莲望月, 毓秀灵药, 一闪天诛, 飞云回转刀, 黑煞落贪狼]
+        steps:
+          - 还钱前补满耐，身无分文给债主回精
+          - 骰子博弈猜不中就稳着打，别硬抢白 3
+          - 烟雾弹/千金散尽盒子看清再走
+        source: {type: bilibili, title: "剑网三百战五级三人冯杜=木桩", url: "https://www.bilibili.com/video/BV1yg411W78X/"}
+
+  方宇谦:
+    sources:
+      - {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略（方宇谦）", url: "https://www.jx3box.com/fb/102641"}
+      - {type: jx3box, title: "三人百战 6阶 备忘录（方宇谦）", url: "https://www.jx3box.com/fb/63600"}
+      - {type: jx3box, title: "百战异闻录3人难度速刷超简单攻略", url: "https://www.jx3box.com/fb/53892"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+    routes:
+      - id: standard
+        name: 紫 3 真元·飞刀流
+        tag: 普遍打法
+        default: true
+        summary: 紫 3 真元是核心：飞刀卡紫破倒计时 1 秒丢，下 30% 前打空精神；一般不带天诛，除非团长要求。
+        need:
+          min_chong: 8
+          skills: {飞云回转刀: 8, 黑煞落贪狼: 8, 帝骖龙翔: 8}
+          colors: {紫: 8}
+        team: DPS：飞刀 + 通世/斗转 + 黑煞；奶：飞刀 + 初景白雨/空穴 + 驱散/回耐
+        recommend: [飞云回转刀, 通世金诀, 初景白雨, 空穴来风, 黑煞落贪狼, 帝骖龙翔]
+        steps:
+          - 紫 2 流云剑：绕背输出，别站正面
+          - 紫 3 真元：飞刀卡紫破倒计时 1 秒丢，接黑煞/通世打满
+          - 下 30% 前把 BOSS 精神打空，剑流痕读条结束瞬间丢飞刀
+          - 定波式读条停手，等结束再交爆发
+          - 飞剑用控制打断读条，或带进剑圈炸掉
+        source: {type: jx3box, title: "百战异闻录3人难度速刷超简单攻略", url: "https://www.jx3box.com/fb/53892"}
+      - id: high
+        name: 龙象秒杀·开场强杀
+        tag: 高重速刷
+        summary: 开场把技能砸完接龙象般若功强杀，只处理一个黄破；要求龙象/飞刀/引燃 9 重左右。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 飞云回转刀: 9, 引燃: 9}
+          high: {chong: 9, count: 4}
+        team: DPS1：飞刀 + 引燃 + 帝骖；奶：飞刀 + 引燃 + 天诛；DPS2：龙象般若功
+        recommend: [飞云回转刀, 引燃, 帝骖龙翔, 龙象般若功, 一闪天诛]
+        steps:
+          - 开场直接砸完飞刀/引燃/帝骖
+          - 接龙象般若功强杀；注意规避流云剑/定波式伤害
+          - 没秒掉就转常规紫 3 真元流程
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·控飞剑磨血
+        tag: 低配保底
+        summary: 重数不够时用帝骖/控制打断飞剑，带皓莲回耐，紫破能打就打，不强行真元。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 阴阳术退散: 6, 帝骖龙翔: 6}
+        team: 奶：皓莲 + 退散；DPS：飞刀 + 黑煞 + 帝骖/控制
+        recommend: [皓莲望月, 阴阳术退散, 帝骖龙翔, 飞云回转刀, 黑煞落贪狼]
+        steps:
+          - 流云剑绕背，剑流痕点名出人群
+          - 飞剑读条用帝骖/控制打断，别让它撞人
+          - 定波式停手，紫破只交飞刀/黑煞
+          - 耐力低了交皓莲
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  肖童:
+    sources:
+      - {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略（肖童）", url: "https://www.jx3box.com/fb/102641"}
+      - {type: jx3box, title: "三人百战 6阶 备忘录（肖童）", url: "https://www.jx3box.com/fb/63600"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 肖童", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E8%82%96%E7%AB%A5"}
+    routes:
+      - id: standard
+        name: 常规·绿破天诛清蛇
+        tag: 普遍打法
+        default: true
+        summary: 第一个绿 2 交天诛等群攻清蛇，满怒绿 3 进真元直接消蛇；下 30% 点名从 1 人变 3 人，注意出人群溜。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 七荒黑牙: 8, 黑煞落贪狼: 8}
+          colors: {绿: 8}
+        team: DPS1：天诛 + 黑煞 + 蓝系(帝骖/退散)；DPS2：七荒 + 黑煞 + 飞刀；奶：回耐 + 天诛 + 退散
+        recommend: [七荒黑牙, 一闪天诛, 黑煞落贪狼, 帝骖龙翔, 飞云回转刀, 皓莲望月]
+        steps:
+          - 第一个绿 2 蝮蛇召唤：交天诛等群攻，打爆所有蛇
+          - 满怒绿 3：进真元连闪，可直接消掉召唤的蛇
+          - 黄 1/黄 2 破绽：天诛+黑煞，别乱控 BOSS
+          - 下 30% 点名变 3 人，被点名出人群溜，别把技能带进人群
+          - 炼蛇花出之前留黑煞/群攻
+        source: {type: jx3box, title: "三人百战 6阶 备忘录（肖童）", url: "https://www.jx3box.com/fb/63600"}
+      - id: high
+        name: 龙象秒杀·绿破一波
+        tag: 高重速刷
+        summary: 绿破前给黑煞，出点名开龙象，卡绿破飞刀+帝骖晕住，绿破交剩余技能；龙象 9 重以上才建议。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 飞云回转刀: 9, 帝骖龙翔: 9}
+          high: {chong: 9, count: 4}
+        team: D1：飞刀 + 引燃 + 帝骖；奶：飞刀 + 黑煞 + 引燃；D2：龙象般若功
+        recommend: [飞云回转刀, 引燃, 帝骖龙翔, 龙象般若功, 黑煞落贪狼]
+        steps:
+          - 绿破前先给黑煞
+          - 出点名开龙象，卡绿破飞刀+帝骖晕住
+          - 绿破交剩余所有技能，一轮压死
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·七荒真元消蛇
+        tag: 低配保底
+        summary: 重数不足时用七荒黑牙打绿破进真元消蛇，飞刀打绿破，带皓莲回耐；慢但安全。
+        need:
+          min_chong: 6
+          skills: {七荒黑牙: 6, 皓莲望月: 6, 飞云回转刀: 6}
+        team: 奶：皓莲 + 退散；DPS：七荒 + 天诛 + 黑煞/飞刀
+        recommend: [七荒黑牙, 皓莲望月, 飞云回转刀, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 出蛇用七荒/飞刀打绿破，进真元消蛇
+          - 没进真元就转火清蛇，别让蛇叠毒
+          - 下 30% 被点名出人群；耐力低了交皓莲
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  提多罗吒:
+    sources:
+      - {type: jx3box, title: "3人百战谋攻篇：提多罗吒", url: "https://www.jx3box.com/notice/103161"}
+      - {type: jx3box, title: "自用3百·连松鼠都看得懂的百战打法集（提多罗吒）", url: "https://www.jx3box.com/notice/102420"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 提多罗吒", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E6%8F%90%E5%A4%9A%E7%BD%97%E5%90%92"}
+    routes:
+      - id: standard
+        name: 常规·白 1 削耐+刚震黄 2
+        tag: 普遍打法
+        default: true
+        summary: 白 1 是永久破绽，多打白 1 削耐；60% 以上打破浪，以下铁甲木人无破绽；站乐器旁消 debuff，进水池回血。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 一闪天诛: 8, 七荒黑牙: 8}
+          colors: {黄: 8}
+        team: DPS1：天诛 + 黑煞 + 退散；DPS2：天诛 + 黑煞 + 打精；奶：回耐 + 退散 + 群回
+        recommend: [黑煞落贪狼, 一闪天诛, 七荒黑牙, 帝骖龙翔, 阴阳术退散, 皓莲望月]
+        steps:
+          - 白 1 九音陀罗曲：每 10 秒一次，多打白 1 削耐
+          - 刚震黄 2：天诛+黑煞打黄破
+          - 破镜读条：打断/控制，别让层数叠高
+          - 跳台子：提前挂扶摇起跳；下台后第 5 波白破可进真元
+          - 铁甲木人：打空精神后控住，别让它打治疗
+        source: {type: jx3box, title: "自用3百·百战打法集（提多罗吒）", url: "https://www.jx3box.com/notice/102420"}
+      - id: high
+        name: 高重速刷·白 3 真元一波
+        tag: 高重速刷
+        summary: 9 重黑煞/天诛/飞刀，控好破镜层数，跳台子后白 3 破浪进真元一波带走；需要 9 重以上核心技能。
+        need:
+          min_chong: 9
+          skills: {黑煞落贪狼: 9, 一闪天诛: 9, 飞云回转刀: 9}
+          high: {chong: 9, count: 4}
+        team: DPS：天诛 + 黑煞 + 飞刀；奶：回耐 + 退散 + 群打精
+        recommend: [黑煞落贪狼, 一闪天诛, 飞云回转刀, 七荒黑牙]
+        steps:
+          - 跳台子前按破镜→刚震→破镜节奏处理
+          - 下台后第 5 波白 3 破浪进真元，天诛+黑煞+飞刀一轮
+          - 铁甲木人用 10 秒打精控住，别抢破绽
+        source: {type: jx3box, title: "自用3百·百战打法集（提多罗吒 910 阶真元）", url: "https://www.jx3box.com/notice/102420"}
+      - id: low
+        name: 低配保底·10 秒打精控木人
+        tag: 低配保底
+        summary: 重数不够时多带 10 秒打精/控制技能，白 1 慢慢削，木人打空精神再控，不强行真元。
+        need:
+          min_chong: 6
+          skills: {七荒黑牙: 6, 皓莲望月: 6, 阴阳术退散: 6}
+        team: 奶：皓莲 + 退散；DPS：七荒 + 天诛 + 黑煞
+        recommend: [七荒黑牙, 皓莲望月, 阴阳术退散, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 白 1 多打削耐，镇魂曲开减伤
+          - 破镜打断，跳台子挂扶摇
+          - 铁甲木人用 10 秒技能打空精神后七荒控住
+          - 站乐器旁消 debuff，血/精耐低进水池
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  武雪散:
+    sources:
+      - {type: jx3box, title: "自用3百·连松鼠都看得懂的百战打法集（武雪散）", url: "https://www.jx3box.com/notice/102420"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: other, title: "17173：百战异闻录 8阶武雪散攻略（来源 B站 煎鸡翅JJC）", url: "https://jx3.17173.com/content/08152025/195347348.shtml"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 武雪散", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E6%AD%A6%E9%9B%AA%E6%95%A3"}
+    routes:
+      - id: standard
+        name: 常规·黄 1/蓝 2 破绽
+        tag: 普遍打法
+        default: true
+        summary: 只有黄 1 和蓝 2 破绽，无驱散；跑圈阶段白霜落炸耐，注意回耐，蓝破持续 3 秒、黄破 2 秒变 3 秒。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 黑煞落贪狼: 8, 阴阳术退散: 8}
+          colors: {黄: 8, 蓝: 8}
+        team: DPS1：天诛 + 黑煞 + 退散；DPS2：天诛 + 黑煞 + 退散；奶：回耐 + 退散 + 皓莲/特制
+        recommend: [一闪天诛, 黑煞落贪狼, 阴阳术退散, 飞云回转刀, 皓莲望月, 特制金创药]
+        steps:
+          - 起手黑煞打冰魄针，倒计时 0.5 秒出手；蓝破持续 3 秒
+          - 黄 1 白霜落：天诛打黄破，跑圈阶段注意回耐
+          - 戮身状态：开减伤/回耐，BOSS 出现 3 秒黄色大破绽，集中交天诛/黑煞
+          - 鬼门针抱团出现，用黑煞/群攻一起清
+          - 耐力压力大时把黑煞换成天诛/坠龙/阴阳
+        source: {type: jx3box, title: "自用3百·百战打法集（武雪散 89 阶常规）", url: "https://www.jx3box.com/notice/102420"}
+      - id: high
+        name: 高重速刷·黑煞冰魄针
+        tag: 高重速刷
+        summary: 黑煞/天诛/飞刀都 9 重左右，冰魄针倒计时 0.5 秒黑煞，戮身黄 3 大破绽一波压死；需要高重和熟练度。
+        need:
+          min_chong: 9
+          skills: {黑煞落贪狼: 9, 一闪天诛: 9, 飞云回转刀: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：天诛 + 黑煞 + 飞刀/退散；奶带皓莲或特制回耐
+        recommend: [黑煞落贪狼, 一闪天诛, 飞云回转刀, 阴阳术退散]
+        steps:
+          - 冰魄针倒计时 0.5 秒黑煞，接天诛/飞刀
+          - 戮身黄 3 大破绽：天诛+黑煞集中爆发
+          - 跑圈阶段别减员，耐力低于一半就回
+        source: {type: other, title: "17173：8阶武雪散攻略", url: "https://jx3.17173.com/content/08152025/195347348.shtml"}
+      - id: low
+        name: 低配保底·双回耐跑圈
+        tag: 低配保底
+        summary: 输出 8 重左右打得慢就双回耐：皓莲/特制，跑圈阶段白霜落炸耐后要抬得起来，容错优先。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6, 阴阳术退散: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：天诛 + 黑煞 + 退散
+        recommend: [皓莲望月, 特制金创药, 阴阳术退散, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 白霜落被点名出人群跑圈，别让圈重叠
+          - 跑圈结束立刻回耐，耐力低会被戮身秒
+          - 蓝破只交天诛/黑煞，不贪飞刀
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  阿基修斯:
+    sources:
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: jx3box, title: "【百战异闻录】10人难度打法汇总及技能推荐（阿基修斯）", url: "https://www.jx3box.com/fb/52216"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 阿基修斯", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E9%98%BF%E5%9F%BA%E4%BF%AE%E6%96%AF"}
+    routes:
+      - id: standard
+        name: 常规·黄 2/白 2/蓝 2/红 2
+        tag: 普遍打法
+        default: true
+        summary: 海魂波动读条 1 秒内开天诛可控断；面向红 2 用花钱+厄毒/引燃；鲨鱼水面引导不掉耐，别在水里游。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 阴阳术退散: 8, 黑煞落贪狼: 8, 引燃: 8}
+          colors: {红: 8, 蓝: 8}
+        team: DPS1：天诛 + 退散 + 黑煞；DPS2：引燃 + 花钱 + 飞刀；奶：皓莲 + 退散 + 回耐
+        recommend: [一闪天诛, 阴阳术退散, 黑煞落贪狼, 引燃, 花钱消灾, 皓莲望月]
+        steps:
+          - 推人：绕背或侧移，别被推向水边
+          - 海魂波动：读条 1 秒内开天诛/控制打断
+          - 深海之门/水圈：离开水圈，别在水里游泳
+          - 红 2 面向：花钱+厄毒/引燃；蓝 2 海蛇投枪可进真元
+          - 下 P 先转火精魄，再处理本体；点名下水的人出人群引导
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - id: high
+        name: 高重速刷·黄 3 真元
+        tag: 高重速刷
+        summary: 天诛/黑煞/引燃 9 重左右，黄 3 破绽进真元一轮压血；需要熟练躲推人和下水。
+        need:
+          min_chong: 9
+          skills: {一闪天诛: 9, 黑煞落贪狼: 9, 引燃: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：天诛 + 黑煞 + 引燃；奶带皓莲 + 退散
+        recommend: [一闪天诛, 黑煞落贪狼, 引燃, 飞云回转刀]
+        steps:
+          - 海魂波动天诛打断，黄 2/黄 3 破绽天诛+黑煞
+          - 黄 3 满怒进真元，引燃+黑煞一轮
+          - 下 P 转火精魄要快，别让 BOSS 强化
+        source: {type: jx3box, title: "【百战异闻录】10人难度打法汇总", url: "https://www.jx3box.com/fb/52216"}
+      - id: low
+        name: 低配保底·带回耐
+        tag: 低配保底
+        summary: 重数不够时带皓莲/特制回耐，稳躲推人/水圈，蓝破和红破能打就打，不强行真元。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6}
+          colors: {蓝: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：天诛 + 黑煞 + 引燃/花钱
+        recommend: [皓莲望月, 特制金创药, 一闪天诛, 黑煞落贪狼, 引燃]
+        steps:
+          - 推人绕背，水圈立刻离开
+          - 海魂波动用天诛/控制打断，断不到就开减伤
+          - 下 P 转火精魄，耐力低了交皓莲
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  韦柔丝:
+    sources:
+      - {type: jx3box, title: "三人百战 6阶 备忘录（韦柔丝）", url: "https://www.jx3box.com/fb/63600"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（韦柔丝）", url: "https://www.bilibili.com/read/cv20513098"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 韦柔丝", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E9%9F%A6%E6%9F%94%E4%B8%9D"}
+    routes:
+      - id: standard
+        name: 常规·蓝 3 打断+黑 3 融合
+        tag: 普遍打法
+        default: true
+        summary: 葬魂钉蓝 3 破绽要打断，帝骖/退散打蓝 3，引燃打耐；奶妈带特制金创药回耐驱流血；黑 3 用疾走+黑煞融合。
+        need:
+          min_chong: 8
+          skills: {帝骖龙翔: 8, 阴阳术退散: 8, 黑煞落贪狼: 8}
+          colors: {蓝: 8}
+        team: DPS1：帝骖 + 飞刀 + 引燃；DPS2：退散 + 兔死 + 黑煞；奶：特制金创药 + 退散 + 回耐
+        recommend: [帝骖龙翔, 阴阳术退散, 飞云回转刀, 引燃, 黑煞落贪狼, 特制金创药, 兔死狐悲]
+        steps:
+          - 葬魂钉读条：用帝骖/控制打断，否则挂流血持续掉耐
+          - 蓝 3 破绽：飞刀+阴阳+兔死/帝骖，70% 前打空精耐
+          - 黄紫融黑 3：疯狂疾走(紫)+黑煞(黄) 融合，一轮打满
+          - 血龙甩尾：远程 15 尺外引导，近战别追；后跳瞬间交聂云
+          - 血量下 30% 停手等蓝 3/黑 3 一波压死，或开减伤/真元盾硬吃龙象
+        source: {type: jx3box, title: "三人百战 6阶 备忘录（韦柔丝）", url: "https://www.jx3box.com/fb/63600"}
+      - id: high
+        name: 高重速刷·真元套盾
+        tag: 高重速刷
+        summary: 帝骖/疾走/黑煞都 9 重以上，真元连闪套盾防血龙甩尾，每波都有帝骖；对重数和真元节奏要求高。
+        need:
+          min_chong: 9
+          skills: {帝骖龙翔: 9, 疯狂疾走: 9, 黑煞落贪狼: 9}
+          high: {chong: 9, count: 4}
+        team: DPS1：破裂 + 帝骖 + 火魅/引燃；DPS2：飞刀 + 蓝系 + 帝骖；奶：回精 + 回耐 + 蓝系
+        recommend: [帝骖龙翔, 疯狂疾走, 黑煞落贪狼, 飞云回转刀, 引燃]
+        steps:
+          - 帝骖慢一拍（读条过半）释放触发真元，接回精/回耐叠盾
+          - 蓝 3 破绽真元套盾防血龙甩尾
+          - 30% 血停手抱团，单 T 黑煞砸下去处理龙象
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄（韦柔丝真元）", url: "https://www.jx3box.com/fb/110225"}
+      - id: low
+        name: 低配保底·特制回耐驱流血
+        tag: 低配保底
+        summary: 重数不足时带特制金创药回耐驱流血，双回+慢打蓝 3，血龙甩尾用聂云/减伤躲，不强行黑 3 融合。
+        need:
+          min_chong: 6
+          skills: {特制金创药: 6, 阴阳术退散: 6}
+          colors: {蓝: 6}
+        team: 奶：特制金创药 + 退散 + 回精；DPS：帝骖/退散 + 天诛 + 黑煞
+        recommend: [特制金创药, 阴阳术退散, 帝骖龙翔, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 葬魂钉必打断，中了流血立刻特制金创药
+          - 蓝 3 只交帝骖/退散，打空精耐再打耐
+          - 血龙甩尾后跳瞬间聂云，远程 15 尺外引导
+          - 30% 血停手，等蓝 3 破绽再压
+        source: {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（韦柔丝）", url: "https://www.bilibili.com/read/cv20513098"}
+
+  程沐华:
+    sources:
+      - {type: jx3box, title: "3人百战谋攻篇：程沐华", url: "https://www.jx3box.com/notice/103161"}
+      - {type: jx3box, title: "百战异闻录笔记-(三人五阶源明雅、程沐华)", url: "https://www.jx3box.com/fb/52890"}
+      - {type: jx3box, title: "【百战异闻录】萌新入门 基础打法详解（程沐华详细流程）", url: "https://www.jx3box.com/fb/106561"}
+      - {type: bilibili, title: "百战异闻录三人五阶程沐华", url: "https://www.bilibili.com/video/BV1kd4y1V7xQ/"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（程沐华）", url: "https://www.bilibili.com/read/cv20513098"}
+    routes:
+      - id: standard
+        name: 常规·绿破七荒+驱散打断
+        tag: 普遍打法
+        default: true
+        summary: 多带打精，不打空精 BOSS 会一直回血；红 2 用花钱+厄毒，绿破用七荒/蚀骨；骊山黄泉停手，伤寒刺骨针后回中间抱团。
+        need:
+          min_chong: 8
+          skills: {七荒黑牙: 8, 阴阳术退散: 8, 引燃: 8}
+          colors: {红: 8, 绿: 8}
+        team: DPS1：花钱 + 厄毒 + 引燃；DPS2：七荒 + 蚀骨 + 退散；奶：回耐 + 退散 + 回精
+        recommend: [花钱消灾, 厄毒爆发, 黑煞落贪狼, 七荒黑牙, 蚀骨之花, 一闪天诛, 引燃]
+        steps:
+          - 起手丢花钱打精，一仇拉走 BOSS，二仇远离 20 尺
+          - 伤寒刺骨针：一仇小轻功远离 20 尺或不停移动；结束后回中间抱团
+          - 绿破：七荒/蚀骨打绿破；红 2：花钱+厄毒/引燃
+          - 骊山黄泉：全员停手，等 BOSS 读条用七荒/天养生息法打断并驱散
+          - 花朵：被点名的人靠近花让花吸（最多 6 次），精/耐损耗 >60% 立刻远离
+          - 血量打下 70% 进骊山黄泉，停手等黑破
+        source: {type: jx3box, title: "【百战异闻录】萌新入门 基础打法详解（程沐华）", url: "https://www.jx3box.com/fb/106561"}
+      - id: high
+        name: 高重速刷·力大砖飞
+        tag: 高重速刷
+        summary: 七荒/黑煞/飞刀/引燃都 9 重左右，绿破和黑破直接压血，跳过长时间磨精耐；需要高重和熟练处理花。
+        need:
+          min_chong: 9
+          skills: {七荒黑牙: 9, 黑煞落贪狼: 9, 飞云回转刀: 9, 引燃: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：七荒 + 黑煞 + 飞刀/引燃；奶带退散 + 回耐
+        recommend: [七荒黑牙, 黑煞落贪狼, 飞云回转刀, 引燃, 阴阳术退散]
+        steps:
+          - 起手飞刀+引燃打精耐，绿破七荒+蚀骨
+          - 骊山黄泉停手，七荒打断天养生息法
+          - 黑破用疾走/七荒+黑煞融合，70% 后一波压血
+        source: {type: jx3box, title: "3人百战谋攻篇：程沐华", url: "https://www.jx3box.com/notice/103161"}
+      - id: low
+        name: 低配保底·双回+花
+        tag: 低配保底
+        summary: 重数不够时带皓莲/特制双回，花和骊山黄泉严格按机制走，靠磨精耐过关。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6, 七荒黑牙: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：七荒 + 花钱 + 黑煞
+        recommend: [皓莲望月, 特制金创药, 七荒黑牙, 阴阳术退散, 黑煞落贪狼, 花钱消灾]
+        steps:
+          - 多带打精，优先把 BOSS 精神打空，否则一直回血
+          - 骊山黄泉停手，七荒打断天养生息法
+          - 花阶段精/耐损耗 >60% 立刻远离，别被吸满秒杀
+          - 伤寒刺骨针后回中间抱团，耐力低了交皓莲
+        source: {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（程沐华）", url: "https://www.bilibili.com/read/cv20513098"}
+
+  阿依努尔:
+    sources:
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: jx3box, title: "自用3百·连松鼠都看得懂的百战打法集", url: "https://www.jx3box.com/notice/102420"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 阿依努尔", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E9%98%BF%E4%BE%9D%E5%8A%AA%E5%B0%94"}
+    routes:
+      - id: standard
+        name: 常规·红 2/白 2
+        tag: 普遍打法
+        default: true
+        summary: 火焰之种点名出人群排火，火焰吞吐面向跟踪要带着转；红破用引燃/花钱，白破用高重技能；罐子扔队友后硬吃或二段跳灌篮。
+        need:
+          min_chong: 8
+          skills: {引燃: 8, 黑煞落贪狼: 8, 阴阳术退散: 8, 皓莲望月: 8}
+          colors: {红: 8}
+        team: DPS1：引燃 + 花钱 + 飞刀；DPS2：天诛 + 黑煞 + 退散；奶：皓莲 + 回耐 + 退散
+        recommend: [一闪天诛, 阴阳术退散, 黑煞落贪狼, 引燃, 花钱消灾, 皓莲望月]
+        steps:
+          - 火焰之种：被点名出人群排火，排完再回
+          - 火焰吞吐：被跟踪的人带着面向绕场，别扫到队友
+          - 红 2 破绽：引燃/花钱；白 2 破绽：天诛/黑煞
+          - 罐子扔队友后硬吃或二段跳灌篮，别让它落地炸团
+          - 排火种别排到队友脚下，耐力低了交皓莲
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - id: high
+        name: 高重速刷·双飞刀打精
+        tag: 高重速刷
+        summary: 9 阶经验：黑煞/万花/皓莲 + 双飞刀削精 + 抢手打耐，罐子接好、火种排好；需要飞刀/黑煞/引燃高重。
+        need:
+          min_chong: 9
+          skills: {飞云回转刀: 9, 黑煞落贪狼: 9, 引燃: 9}
+          high: {chong: 9, count: 4}
+        team: DPS1：飞刀 + 引燃 + 花钱；DPS2：飞刀 + 黑煞 + 天诛；奶：皓莲 + 万花/特制 + 退散
+        recommend: [飞云回转刀, 黑煞落贪狼, 引燃, 一闪天诛, 皓莲望月]
+        steps:
+          - 双飞刀削精，黑煞/引燃打耐
+          - 火焰之种排火，火焰吞吐带面向
+          - 罐子扔队友后二段跳灌篮，接好再打输出
+        source: {type: jx3box, title: "自用3百·百战打法集（阿依努尔 9 阶）", url: "https://www.jx3box.com/notice/102420"}
+      - id: low
+        name: 低配保底·带奶排火
+        tag: 低配保底
+        summary: 重数不够时带皓莲/特制双回，火种排好、罐子接好，红破/白破能打就打，慢慢磨。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6}
+          colors: {红: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：引燃 + 天诛 + 黑煞
+        recommend: [皓莲望月, 特制金创药, 引燃, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 火焰之种出人群排火，火焰吞吐带面向绕场
+          - 罐子硬吃/灌篮，耐力低了交皓莲
+          - 红破只交引燃/花钱，白破交天诛/黑煞
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  钱南撰:
+    sources:
+      - {type: jx3box, title: "三人百战 6阶 备忘录（钱南撰）", url: "https://www.jx3box.com/fb/63600"}
+      - {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略（钱难赚）", url: "https://www.jx3box.com/fb/102641"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 钱南撰", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E9%92%B1%E5%8D%97%E6%92%B0"}
+    routes:
+      - id: standard
+        name: 常规·黄 3 只打黑煞
+        tag: 普遍打法
+        default: true
+        summary: 流星抛投黄 3 只打黑煞，别浪费天诛；白破用黑煞，黄破用天诛+飞刀；流星抛投前给黑煞队友回满精。
+        need:
+          min_chong: 8
+          skills: {黑煞落贪狼: 8, 一闪天诛: 8, 飞云回转刀: 8}
+          colors: {黄: 8}
+        team: DPS1：天诛 + 黑煞 + 飞刀；DPS2：天诛 + 黑煞 + 飞刀；奶：回耐 + 退散 + 天诛
+        recommend: [黑煞落贪狼, 一闪天诛, 飞云回转刀, 阴阳术退散, 引燃]
+        steps:
+          - 三个铜钱白 1：点名主 T + 随机一人，白破打黑煞
+          - 探囊窃箧黄 2：对穿后交天诛+飞刀，把 BOSS 精神压到 40 层以上
+          - 物超所值箱子建议不开，保证下一个黄破天诛能赶上
+          - 流星抛投黄 3：只打黑煞，别用天诛；提前给黑煞队友回满精
+          - 猫猫拳：主 T 出圈后向人群聂云
+        source: {type: jx3box, title: "三人百战 6阶 备忘录（钱南撰）", url: "https://www.jx3box.com/fb/63600"}
+      - id: high
+        name: 龙象秒杀·双黑煞
+        tag: 高重速刷
+        summary: 着急就起手双黑煞，飞刀+天诛，接龙象秒；不急就等白破和黄破丢完再开龙。需要龙象 9 重以上。
+        need:
+          min_chong: 9
+          skills: {龙象般若功: 9, 黑煞落贪狼: 9, 一闪天诛: 9}
+          high: {chong: 9, count: 4}
+        team: D1：飞刀 + 黑煞 + 天诛；奶：飞刀 + 黑煞 + 天诛；D2：龙象般若功
+        recommend: [飞云回转刀, 黑煞落贪狼, 一闪天诛, 龙象般若功]
+        steps:
+          - 起手双黑煞，飞刀+天诛打白/黄破
+          - 破绽期接龙象般若功强杀
+          - 没秒掉就等白破/黄破继续打
+        source: {type: jx3box, title: "【百战异闻录】龙象秒杀流攻略", url: "https://www.jx3box.com/fb/102641"}
+      - id: low
+        name: 低配保底·三黑煞飞刀天诛
+        tag: 低配保底
+        summary: 技能等级不高时三黑煞+三飞刀+三天诛，白破黑煞，黄破天诛+飞刀，不抢箱子，慢慢打。
+        need:
+          min_chong: 6
+          skills: {黑煞落贪狼: 6, 飞云回转刀: 6, 一闪天诛: 6}
+        team: 三人：黑煞 + 飞刀 + 天诛；奶多带一个回耐
+        recommend: [黑煞落贪狼, 飞云回转刀, 一闪天诛, 皓莲望月]
+        steps:
+          - 白破只交黑煞，黄破天诛+飞刀
+          - 箱子不开，保证天诛能赶上黄破
+          - 流星抛投黄 3 只打黑煞，提前回满精
+        source: {type: jx3box, title: "三人百战 6阶 备忘录（钱南撰 低配）", url: "https://www.jx3box.com/fb/63600"}
+
+  卫栖梧:
+    sources:
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: jx3box, title: "【百战异闻录】10人难度打法汇总及技能推荐（卫栖梧）", url: "https://www.jx3box.com/fb/52216"}
+      - {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（卫栖梧）", url: "https://www.bilibili.com/read/cv20513098"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 卫栖梧", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E5%8D%AB%E6%A0%96%E6%A2%A7"}
+    routes:
+      - id: standard
+        name: 常规·红 2 飞刀
+        tag: 普遍打法
+        default: true
+        summary: 红 2 飞刀锁人后跳时丢飞刀；白 3 用高重技能别空放；回转刀拉开 10 尺，返首刀往侧面跑，百步缠丝手后跳两次。
+        need:
+          min_chong: 8
+          skills: {飞云回转刀: 8, 一闪天诛: 8, 黑煞落贪狼: 8}
+          colors: {红: 8}
+        team: DPS1：飞刀 + 天诛 + 黑煞；DPS2：引燃 + 花钱 + 退散；奶：回耐 + 退散 + 飞刀
+        recommend: [飞云回转刀, 一闪天诛, 引燃, 花钱消灾, 帝骖龙翔, 黑煞落贪狼]
+        steps:
+          - 红 2 飞刀锁人：被锁的人后跳/出人群，队友在锁人后跳时丢飞刀
+          - 白 3 破绽：高重技能集中交，别空放
+          - 回转刀：读条时拉开 10 尺，等刀转完再上
+          - 返首刀：看到面向往侧面跑；百步缠丝手读条到点后跳两次
+          - 傲然刀势：用控制/打断技能打断读条
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - id: high
+        name: 高重速刷·9 重以上
+        tag: 高重速刷
+        summary: 飞刀/天诛/黑煞 9 重左右，红 2 飞刀+白 3 一波压血；需要熟练躲回转刀和返首刀。
+        need:
+          min_chong: 9
+          skills: {飞云回转刀: 9, 一闪天诛: 9, 黑煞落贪狼: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：飞刀 + 天诛 + 黑煞；奶带退散 + 回耐
+        recommend: [飞云回转刀, 一闪天诛, 黑煞落贪狼, 引燃]
+        steps:
+          - 红 2 飞刀锁人后跳时飞刀+引燃
+          - 白 3 破绽天诛+黑煞一轮
+          - 回转刀/返首刀/百步缠丝手照常躲
+        source: {type: jx3box, title: "【百战异闻录】10人难度打法汇总", url: "https://www.jx3box.com/fb/52216"}
+      - id: low
+        name: 低配保底·回耐磨血
+        tag: 低配保底
+        summary: 重数不够时带皓莲/特制回耐，红 2 只交飞刀，白 3 交天诛，慢慢磨；重点是躲回转刀和打断傲然刀势。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6, 阴阳术退散: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：飞刀 + 天诛 + 黑煞
+        recommend: [皓莲望月, 特制金创药, 阴阳术退散, 飞云回转刀, 一闪天诛]
+        steps:
+          - 回转刀拉开 10 尺，返首刀侧面跑，百步缠丝手后跳
+          - 傲然刀势读条打断，红 2 飞刀锁人后跳时丢飞刀
+          - 白 3 只交天诛/黑煞，耐力低了交皓莲
+        source: {type: bilibili, title: "【剑网3】百战异闻录单刷笔记（卫栖梧）", url: "https://www.bilibili.com/read/cv20513098"}
+
+  迟驻:
+    sources:
+      - {type: jx3box, title: "3人百战谋攻篇：迟驻", url: "https://www.jx3box.com/notice/103161"}
+      - {type: other, title: "17173：百战异闻录 9阶迟驻攻略", url: "https://jx3.17173.com/content/08042025/170328739.shtml"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 迟驻", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E8%BF%9F%E9%A9%BB"}
+    routes:
+      - id: standard
+        name: 常规·黄 1/黄 2/白 2
+        tag: 普遍打法
+        default: true
+        summary: 起手天诛或躲第一个面向后毒天诛；黄 2 配合黑煞，黄破在第二次面向瞬间固定出现；引导位置分三个不同点，别重复。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 黑煞落贪狼: 8, 阴阳术退散: 8}
+          colors: {黄: 8}
+        team: DPS1：天诛 + 黑煞 + 飞刀；DPS2：天诛 + 黑煞 + 退散；奶：回耐 + 退散 + 天诛
+        recommend: [一闪天诛, 黑煞落贪狼, 引燃, 阴阳术退散, 七荒黑牙, 皓莲望月]
+        steps:
+          - 起手天诛，或躲第一个面向后毒天诛；黄 2 配合黑煞
+          - 黄破在第二次面向瞬间固定出现；满怒后黄破变 3 级随机
+          - 毒天诛：被点名出人群，两个天诛球没秒掉立刻转火
+          - 引导阶段：去三个不同位置引导，别重复同一位置
+          - 躲好矩形/半圆，结束后远离 BOSS 20 尺躲小球
+        source: {type: jx3box, title: "3人百战谋攻篇：迟驻", url: "https://www.jx3box.com/notice/103161"}
+      - id: high
+        name: 高重速刷·天诛黑煞
+        tag: 高重速刷
+        summary: 天诛/黑煞/飞刀 9 重左右，起手天诛黄 1，黄 2 天诛+黑煞，引导阶段快速压血；需要高重和熟练引导。
+        need:
+          min_chong: 9
+          skills: {一闪天诛: 9, 黑煞落贪狼: 9, 飞云回转刀: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：天诛 + 黑煞 + 飞刀/退散；奶带回耐
+        recommend: [一闪天诛, 黑煞落贪狼, 飞云回转刀, 引燃]
+        steps:
+          - 起手天诛黄 1，黄 2 天诛+黑煞
+          - 引导阶段按分配走位，矩形出现前贴近准备对穿
+          - 毒天诛球第一时间转火，别让它继续出
+        source: {type: other, title: "17173：9阶迟驻攻略", url: "https://jx3.17173.com/content/08042025/170328739.shtml"}
+      - id: low
+        name: 低配保底·回耐+毒天诛转火
+        tag: 低配保底
+        summary: 重数不够时带皓莲/特制回耐，黄 1 只交天诛，毒天诛球必转火，引导求稳不贪输出。
+        need:
+          min_chong: 6
+          skills: {皓莲望月: 6, 特制金创药: 6, 一闪天诛: 6}
+        team: 奶：皓莲 + 特制 + 退散；DPS：天诛 + 黑煞 + 飞刀
+        recommend: [皓莲望月, 特制金创药, 一闪天诛, 黑煞落贪狼, 飞云回转刀]
+        steps:
+          - 起手别读早天诛，等引导结束再交
+          - 毒天诛球第一时间转火，结束后远离 BOSS 20 尺
+          - 引导去三个不同位置，躲好矩形；耐力低了交皓莲
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+
+  上杉勇刀:
+    sources:
+      - {type: jx3box, title: "【一五岳一】百战3人攻略（上杉勇刀含视频）", url: "https://www.jx3box.com/bbs/50313"}
+      - {type: bilibili, title: "剑网三百战五阶三人上杉勇刀人形木桩", url: "https://www.bilibili.com/video/BV1W84y1h7GL/"}
+      - {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}
+      - {type: bilibili_search, title: "B站搜索：百战异闻录 上杉勇刀", url: "https://search.bilibili.com/all?keyword=%E7%99%BE%E6%88%98%E5%BC%82%E9%97%BB%E5%BD%95%20%E4%B8%8A%E6%9D%89%E5%8B%87%E5%88%80"}
+    routes:
+      - id: standard
+        name: 常规·黄 1/黄 3+白 2
+        tag: 普遍打法
+        default: true
+        summary: 多带天诛打黄 1，下 P 前留黑煞砸黄 3；打精不够下 P 叠反弹，打耐不够叠减伤；小怪多用群控清。
+        need:
+          min_chong: 8
+          skills: {一闪天诛: 8, 黑煞落贪狼: 8, 阴阳术退散: 8}
+          colors: {黄: 8}
+        team: DPS1：天诛 + 黑煞 + 退散；DPS2：天诛 + 黑煞 + 飞刀；奶：回耐 + 七荒 + 退散
+        recommend: [一闪天诛, 黑煞落贪狼, 阴阳术退散, 飞云回转刀, 七荒黑牙]
+        steps:
+          - 一刀锤柄：读条时背对/停手，等反击结束再打
+          - 黄 1 破绽：天诛打黄破；小怪多用七荒/群控清
+          - 下 P 前留黑煞，下 P 黄 3 破绽直接砸
+          - 枪法铁林/散阵枪：躲开正面矩形，别贪读条
+          - 下 P 后不会再有减耐技能，回耐慢慢回
+        source: {type: jx3box, title: "【一五岳一】百战3人攻略（上杉勇刀）", url: "https://www.jx3box.com/bbs/50313"}
+      - id: high
+        name: 高重速刷·下 P 前留黑煞砸黄 3
+        tag: 高重速刷
+        summary: 黑煞/天诛/飞刀 9 重左右，下 P 前留黑煞，黄 3 破绽一波带走；需要控制下 P 血量。
+        need:
+          min_chong: 9
+          skills: {黑煞落贪狼: 9, 一闪天诛: 9, 飞云回转刀: 9}
+          high: {chong: 9, count: 4}
+        team: 三人：天诛 + 黑煞 + 飞刀；奶带七荒/退散
+        recommend: [黑煞落贪狼, 一闪天诛, 飞云回转刀, 七荒黑牙]
+        steps:
+          - 黄 1 天诛，小怪群控清
+          - 下 P 前留黑煞，黄 3 破绽黑煞+天诛一波
+          - 躲好枪法铁林矩形
+        source: {type: bilibili, title: "剑网三百战五阶三人上杉勇刀人形木桩", url: "https://www.bilibili.com/video/BV1W84y1h7GL/"}
+      - id: low
+        name: 低配保底·止血钳/特制回耐
+        tag: 低配保底
+        summary: 重数不够时用特制金创药/止血钳处理减疗，带皓莲回耐，黄 1 天诛、黄 3 黑煞，躲好矩形慢慢磨。
+        need:
+          min_chong: 6
+          skills: {特制金创药: 6, 皓莲望月: 6, 七荒黑牙: 6}
+        team: 奶：特制 + 皓莲 + 七荒；DPS：天诛 + 黑煞 + 退散
+        recommend: [特制金创药, 皓莲望月, 七荒黑牙, 一闪天诛, 黑煞落贪狼]
+        steps:
+          - 一刀锤柄背对/停手，黄 1 只交天诛
+          - 小怪用七荒/群控，下 P 黄 3 交黑煞
+          - 枪法铁林矩形必躲；减疗用特制/止血钳
+        source: {type: jx3box, title: "【毒蘑菇】自用百战攻略小抄", url: "https://www.jx3box.com/fb/110225"}

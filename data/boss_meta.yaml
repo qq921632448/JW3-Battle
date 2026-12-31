@@ -1,0 +1,772 @@
+# BOSS 分类 / 基础精耐 / 精耐计算技能表 / 打法要点（tools/build_boss_meta.py 生成，勿手改）
+source: 精耐/分类参考 cyan77/baizhan-skill（data/baizhan-bosses.json，部分为推算值）；要点/顺序来自魔盒 49421
+max_rank: 13
+rules:
+  rank_multipliers:
+    1: 1.0
+    2: 2.0
+    3: 3.0
+    4: 4.0
+    5: 5.0
+    6: 7.0
+    7: 10.0
+    8: 15.0
+    9: 22.5
+    10: 33.75
+    11: 56.25
+    12: 80.0
+    13: 125.0
+  three_skill_bonuses:
+    1: 100.0
+    2: 150.0
+    3: 200.0
+    4: 250.0
+    5: 300.0
+    6: 350.0
+    7: 400.0
+    8: 500.0
+    9: 800.0
+    10: 1000.0
+    11: 1200.0
+    12: 1400.0
+    13: 1600.0
+  ten_skill_bonuses:
+    1: 120.0
+    2: 180.0
+    3: 240.0
+    4: 300.0
+    5: 360.0
+    6: 420.0
+    7: 480.0
+    8: 600.0
+    9: 960.0
+    10: 1200.0
+    11: 1440.0
+    12: 1680.0
+    13: 1920.0
+  twenty_skill_bonuses:
+    1: 180.0
+    2: 270.0
+    3: 360.0
+    4: 450.0
+    5: 540.0
+    6: 630.0
+    7: 720.0
+    8: 900.0
+    9: 1440.0
+    10: 1800.0
+    11: 2160.0
+    12: 2520.0
+    13: 2880.0
+  base_stat: 10000
+bosses:
+  华鹤炎:
+    category: 普通
+    spirit: 24.0
+    stamina: 56.0
+    icon: icons/华鹤炎.png
+    skills:
+    - name: 枪法炎罗
+      tradable: false
+    - name: 特制金创药
+      tradable: false
+    - name: 万花金创药
+      tradable: false
+    - name: 五行术雷震
+      tradable: true
+    - name: 五行术土遁
+      tradable: false
+    tips:
+    - 治疗：【回耐】+飞刀+五行术雷震（九重以上【清耐很快】） 1仇:飞刀+黑煞+阴阳术/冲炎枪 2仇：飞刀+黑煞+天珠/引燃/打精
+    - 思考：boss第一波黄破必须清空精力，以此为基准，第一波黄破保证3飞刀击中，同时用黑煞要晕住boss，则当飞刀击中破绽时立刻一人落黑煞。【带阴阳术之人可黄破飞刀+阴阳术，优先清精力】
+    - 打法：起手1仇拉背对，第一波推人后跳，随后黄破DBM剩余1秒丢飞刀，黄破黑煞，后续注意每30秒左右用飞刀/阴阳术清精力，接近20%留好技能。
+  源明雅:
+    category: 普通
+    spirit: 80.0
+    stamina: 0.0
+    icon: icons/源明雅.png
+    skills:
+    - name: 阴阳术退散
+      tradable: false
+    - name: 土灵道符
+      tradable: false
+    - name: 武傀召来
+      tradable: false
+    - name: 尸鬼封烬
+      tradable: false
+    - name: 五灵加护
+      tradable: true
+    tips:
+    - 治疗：漾剑式+土崩炸弹+黑煞 1仇:飞刀+引燃+恶毒爆发 2仇：高打精+黑煞+引燃
+    - 思考：红破最优的打法是土崩炸弹真元（不行则帝骖控住【换技能】），同时第一波红破精力尽可能低，保证真元连闪，然后下40%的黑破需要漾剑式+飞刀/黑煞叠
+    - 起手一仇去角落，白破打黑煞+漾剑式，蓝破打30秒技能，红破打剩下所有技能【提前飞刀，然后厄毒，再引燃】，排好龙娇道符，第二波红破打下40%，黑破打死
+    - 【漾剑式融出来的黑破伤害和疾走融出来的伤害是一样的】【红破打1分钟技能，30秒打精选择蓝破，打在红破上没加成】
+  程沐华:
+    category: 普通
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/程沐华.png
+    skills:
+    - name: 特制止血钳
+      tradable: false
+    - name: 伤寒刺骨针
+      tradable: false
+    - name: 麻沸散
+      tradable: false
+    - name: 玄珠花蜜
+      tradable: true
+    - name: 天养生息法
+      tradable: true
+    tips:
+    - 治疗：花钱+黑煞+高打精【飞刀/阴阳术/斗转...】 1仇:花钱+黑煞+高打精【飞刀/阴阳术/斗转...】 2仇：花钱+黑煞+七荒黑牙
+    - 思考：第一波扁鹊推手时，保证七荒能控住，所以第一波红破保证足够的清精力即可，后续如果能叠黑破，可以试试，黑煞好了落，红破打破绽即可
+    - 起手黑煞+30秒技能全落，除一仇其他人远离boss，第一波红破打好打精技能，扁鹊剩余3秒七荒控即可，后续正常打。
+  肖童:
+    category: 普通
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/肖童.png
+    skills:
+    - name: 七荒黑牙
+      tradable: false
+    - name: 万蛇骨
+      tradable: false
+    - name: 蝮蛇召唤
+      tradable: false
+    - name: 炼蛇花召唤
+      tradable: true
+    tips:
+    - 治疗：回耐+回精/打精/天珠+黑煞/阴阳术/飞刀 1仇:天珠+阴阳术/飞刀+黑煞 2仇：天珠+黑煞/飞刀+七荒黑牙
+    - 思考：保证清精技能足够，保证出蛇能真元，同时蓝+黄能叠出绿破，留好技能组即可
+    - 起手约6秒左右落黑煞，第一波绿破打技能，第二波黄破打有的技能，第二波黄破后是满怒绿破，看情况留技能，优先清精力，下30黑煞可落给中间花
+  上杉勇刀:
+    category: 普通
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/上杉勇刀.png
+    skills:
+    - name: 一刀柄锤
+      tradable: false
+    - name: 一刀浮尘
+      tradable: false
+    - name: 枪法散阵
+      tradable: false
+    - name: 枪法铁林
+      tradable: true
+    tips:
+    - 治疗：特制精创药+回精+黑煞/飞刀 1仇:天珠+打精/飞刀+黑煞 2仇：天珠+打精/飞刀+黑煞
+    - 思考：蝎闪尾击飞一仇并扣除大量精力，需要一仇提前扶摇跳或者远离十尺，带一定请精能力，基本能打到的就是1级破绽，飞刀不是最优的，可以换其他30秒或10秒的。
+    - 起手柄锤远离boss10尺，蝎闪尾后回来，随后观看DBM打技能和扶摇跳即可。
+  钱宗龙:
+    category: 普通
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/钱宗龙.png
+    skills:
+    - name: 麝鹿续命丸
+      tradable: false
+    - name: 毓秀灵药
+      tradable: false
+    - name: 凶刃乱舞
+      tradable: false
+    - name: 杀红眼
+      tradable: false
+    - name: 剑心通明
+      tradable: false
+    - name: 帝骖龙翔
+      tradable: true
+    tips:
+    - 治疗：天珠+飞刀+黑煞 1仇:天珠+飞刀+黑煞 2仇：天珠+飞刀+黑煞
+    - 思考：需要在一波白破时秒了钱宗龙，所以保证破绽全部打到，或者留一定血量，巨猿劈山白坡时黑煞秒掉。
+    - 九阶：起手黄1飞刀，巨猿劈山白破天珠+黑煞（通常男的直接倒地），然后提示第一波杜姬欣黄3时剩余2秒天珠+飞刀【同时打到两个boss】，正常此时男的能打死。
+    - 十阶：起手靠近boss开boss秒读天珠，除一仇其他人远离，正常黄1飞刀，巨猿劈山白破天珠+黑煞，然后提示第一波杜姬欣黄3时飞刀【同时打到两个boss】，再男号提示巨猿劈山dbm结束后下一个面向技能时读条天珠（战斗时间约1分55秒），看到白破+黑煞砸死。【可在门口输出，不会被剑破扣精力，以及杜姬欣50%召唤小怪后不会进入战斗】
+  韦柔丝:
+    category: 普通
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/韦柔丝.png
+    skills:
+    - name: 三阳穿心掌
+      tradable: false
+    - name: 血龙甩尾
+      tradable: false
+    - name: 兔死狐悲
+      tradable: false
+    - name: 逆心转脉
+      tradable: true
+    tips:
+    - 治疗：特制金疮药+回精/蓝破+回耐/黑煞/阴阳术/帝骖 1仇:帝骖/蓝破/斗转+阴阳术+黑煞/引燃 2仇：天珠/帝骖/蓝破+阴阳术+黑煞/引燃
+    - 思考：
+    - 最快清精耐，黑破可紫+黄或者红+黄+蓝融合。【治疗可不带回精，清精力足够快的情况下，不踩血雾可以】
+  秦雷:
+    category: 普通
+    spirit: 24.0
+    stamina: 56.0
+    icon: icons/秦雷.png
+    skills:
+    - name: 积气法门
+      tradable: false
+    - name: 霞月长针
+      tradable: false
+    - name: 暗狼袭爪
+      tradable: false
+    - name: 黑煞落贪狼
+      tradable: false
+    - name: 皓莲望月
+      tradable: true
+    tips:
+    - 九阶：治疗：散阵枪+飞刀/群打精 +引燃 1仇:天珠+阴阳术+引燃 2仇：天珠+斗转/30秒打精+引燃
+    - 十阶：治疗：散阵枪+飞刀/群打精+回精 1仇:天珠+阴阳术+引燃 2仇：天珠+斗转/30秒打精+引燃
+    - 思考：起手保证小怪精耐清空，不秒玩家即可【黑煞这里不如引燃】。
+    - 起手黄1飞刀+1引燃，推人天珠+打精+引燃。不中技能不掉耐，技能都是耗精。
+  冯度:
+    category: 普通
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/冯度.png
+    skills:
+    - name: 空穴来风
+      tradable: false
+    - name: 通世金诀
+      tradable: true
+    - name: 花钱消灾
+      tradable: false
+    - name: 斗转金移
+      tradable: false
+    tips:
+    - 治疗：斗转+黑煞+天珠 1仇:引燃+飞刀+黑煞/疾走 2仇：天珠+黑煞+疾走
+    - 思考：技能可换人，优先等级高，斗转需要有20z。【骰子赢，结算时会给玩家回复精耐】
+    - 需要利用骰子后白三把boss打死，所以需要对技能等级以及伤害有所要求。
+    - 起手白破让boss下90%，尽可能打7个破绽【每个人打两个破绽，治疗：天珠+斗转，斗转稍微慢一点，等另外两个打完再放。1仇：引燃+黑煞2仇，2仇天珠+黑煞】
+    - 骰子白3：剩下1分钟技能，结束原地天珠（出圈的白破）+斗转带走【打下50%或者接近50%，若未下，则下一个技能是黄破，一仇贴boss，其他人远离，尽快打下50%】
+    - 第二波骰子：打足1分钟技能。打下30%
+  鬼影小次郎:
+    category: 普通
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/鬼影小次郎.png
+    skills:
+    - name: 一闪天诛
+      tradable: false
+    - name: 一闪无痕
+      tradable: false
+    - name: 初景白雨
+      tradable: false
+    - name: 破竹返
+      tradable: true
+    tips:
+    - 治疗：回耐+回耐/30秒紫+回精/疾走 1仇:30秒紫+黑煞+疾走 2仇：30秒紫+黑煞+疾走
+    - 思考：保证一闪天珠时一仇剩余耐高于50%即可，治疗技能酌情更换。
+    - 起手白破+景风后一仇拉场边，一闪天珠打疾走，回好耐即可。
+  陆寻:
+    category: 普通
+    spirit: 8.0
+    stamina: 72.0
+    icon: icons/陆寻.png
+    skills:
+    - name: 奔狼踏月式
+      tradable: false
+    - name: 踏月式掠途
+      tradable: false
+    - name: 枪断晴川
+      tradable: false
+    - name: 冥府滑行
+      tradable: true
+    tips:
+    - 治疗：天珠+黑煞+打精 1仇:天珠+打精+黑煞 2仇：天珠+黑煞+斗转/阴阳术
+    - 思考：枪断横穿会秒一仇，出之前扶摇跳，第一波黄圈DBM下3秒立刻读天珠，滑行结束下3秒读天珠，交其他技能。
+    - 第一波枪断晴川时扶摇跳，尽快清耐。
+  罗毅:
+    category: 普通
+    spirit: 0.0
+    stamina: 0.0
+    icon: icons/罗毅.png
+    skills: []
+    tips:
+    - 治疗：天珠+恶毒爆发+黑煞 1仇:天珠+引燃+黑煞 2仇：天珠+引燃+黑煞
+    - 思考：一人带厄毒爆发清精力，增加天珠黑煞伤害。
+    - 起手红破DBM小于1秒立刻读厄毒爆发，黄破小于2秒天珠，出黄破黑煞，随后扶摇+技能好了用。
+  方宇谦:
+    category: 普通
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/方宇谦.png
+    skills:
+    - name: 漾剑式
+      tradable: false
+    - name: 九阴封脉指
+      tradable: false
+    - name: 归潮长生法
+      tradable: true
+    - name: 定波式
+      tradable: false
+    tips:
+    - 治疗：特制金疮药+飞刀【高打精】+疾走/回精（10阶） 1仇:五行术土遁+黑煞+疾走 2仇：【高打精】 +黑煞+疾走
+    - 思考：尽快情况精耐，紫3疾走打死。带飞刀尽可能打到紫破，或者9重以上30秒打精，可以打黄破【1.8倍打精】
+    - 黄破一仇五行术土遁，按成功后按出来打黑煞，第二波黄破出现后飞刀，打到紫破上+疾走，出剑不被追的dps剑后普攻并且打死，或者后续落黑煞，后续飞刀好了用，第三波紫破打下50%，白破飞刀/黑煞打下30%，剩下技能打死【定波归岚前停手即可】。
+  钱南撰:
+    category: 普通
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/钱南撰.png
+    skills:
+    - name: 角抵技巧
+      tradable: false
+    - name: 三个铜钱
+      tradable: false
+    - name: 乾坤一掷
+      tradable: false
+    - name: 物超所值
+      tradable: false
+    - name: 疯狂疾走
+      tradable: true
+    tips:
+    - 治疗：特制金疮药+9阶黑煞/10阶回精神+飞刀 1仇:天珠+飞刀/乾坤一掷+黑煞/五行术雷震 2仇：天珠+飞刀/乾坤一掷 +黑煞/五行术雷震
+    - 思考：1仇耐力不能超过50层，否则下一次普攻命中将会无限背摔，所以dps超过30层就放耗耐技能一定要计算好层数，同时破财损友后前后玩家耐力层数尽可能低【因为绊倒技能会换仇，所以二仇在绊倒前后，层数同样不能高于50层】。
+    - 黄起手白破天珠，面向躲后飞刀+黑煞，绊倒后天珠+有cd技能，破财损友前留一次特制，结算立刻回，抛投二仇天珠晕【奶提前飞刀】，后续黄破留给面向后，乾坤一掷后跳/天珠晕。
+  司徒一一:
+    category: 普通
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/司徒一一.png
+    skills:
+    - name: 铁炉机甲
+      tradable: false
+    - name: 天工机甲龙
+      tradable: false
+    - name: 天工机甲人
+      tradable: false
+    - name: 机铠原型机
+      tradable: true
+    tips:
+    - 9阶：
+    - 治疗：回耐+回精+黑煞 1仇:天珠+黑煞+花钱消灾 2仇：打断+黑煞 +花钱消灾
+    - 思考：要处理掉小怪，小怪死亡boss会扣除10%血量。
+    - 二仇打断好霸王钳和修理机甲，小怪出现，天珠清空耐，红破打花钱消灾，情况精力+打伤害，空精耐再落黑煞【此时黑煞3倍伤害，靠黑煞处理掉小怪】【人形机甲第二波面向黄1落黑煞（注意清精耐）】
+    - 9阶+10阶（真元）：
+    - 治疗：打断+高打精+高打耐 1仇:打精+花钱+引燃 2仇（真元）：漾剑式+黑煞 +土崩炸弹/ 土崩+火焰之种+阴雷之种【哪个高用哪个】
+  阿依努尔:
+    category: 普通
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/阿依努尔.png
+    skills:
+    - name: 火焰吞吐
+      tradable: false
+    - name: 引燃
+      tradable: false
+    - name: 火焰之种
+      tradable: false
+    - name: 火云
+      tradable: true
+    tips:
+    - 治疗：回耐+回耐+回精 1仇:花钱+恶毒爆发+引燃 2仇：花钱+恶毒爆发+引燃
+    - 思考：引燃前，玩家耐力不能少于50%，即可慢慢打死。
+    - 起手技能全交，第一波面向交花钱，红三引燃DBM下1秒立刻读厄毒，放花钱，引燃，可打3红破。给一仇回耐，可以第二波绞首后回。
+    - 【通常必带皓连望月，开场引燃前，都给一仇回，爆炸后，可选择一仇用皓连，后续皓连都在第二波绞首后，红3前给一仇用，另外的回耐给其他人用。】
+  哈桑:
+    category: 普通
+    spirit: 24.0
+    stamina: 56.0
+    icon: icons/哈桑.png
+    skills:
+    - name: 毒刃重击
+      tradable: false
+    - name: 巨刃碾压
+      tradable: false
+    - name: 狂尸怒嚎
+      tradable: false
+    - name: 紫蔓安神
+      tradable: true
+    tips:
+    - 治疗：回耐+回耐+回精 1仇:天珠+黑煞+蚀骨之花 2仇：天珠+黑煞+蚀骨之花
+    - 思考：处理好藤蔓需要处理的技能即可，打绿2，和黄2，绿可以用黄蓝组合，看自己技能情况。
+    - 绿破抱团回耐，看DBM处理技能即可，。
+  雨卓承:
+    category: 普通
+    spirit: 48.0
+    stamina: 32.0
+    icon: icons/雨卓承.png
+    skills:
+    - name: 雪暴
+      tradable: false
+    - name: 凝霜断脉
+      tradable: false
+    - name: 凝雪剑气
+      tradable: false
+    - name: 风雪狂袭
+      tradable: true
+    tips:
+    - 治疗：驱散+回耐+回精 1仇:两蓝+引燃 2仇：3蓝【保证有两个打耐即可】
+    - 思考：保证冰圈不要重叠，优先排场边，留出足够多的空地即可。
+    - 正常等破绽打破绽，驱散好，引导好面向以及圈即可
+  罗翼:
+    category: 普通
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/罗翼.png
+    skills:
+    - name: 兵犬丸
+      tradable: true
+    - name: 破裂
+      tradable: false
+    - name: 散阵枪
+      tradable: false
+    - name: 仇恨咆哮
+      tradable: false
+  无精耐提升技能:
+    category: 普通
+    spirit: 0.0
+    stamina: 0.0
+    icon: icons/无精耐提升技能.png
+    skills:
+    - name: 毒指功
+      tradable: false
+    - name: 枪法蝮蛇
+      tradable: false
+    - name: 冲炎枪
+      tradable: false
+    - name: 水遁水流闪
+      tradable: false
+    - name: 阴雷之种
+      tradable: false
+    - name: 蛮熊碎颅击
+      tradable: false
+  程沐华·青年:
+    category: 异象
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/程沐华·青年.png
+    skills:
+    - name: 灼脉逆血针
+      tradable: true
+    - name: 扁鹊推手
+      tradable: false
+    - name: 九转归元诀
+      tradable: false
+    tips:
+    - 9阶：
+    - 治疗：蚀骨之花+黑煞/引燃+高打精/高打耐 1仇:蚀骨之花 +黑煞/引燃+驱散 2仇：蚀骨之花 +黑煞+打断
+    - 思考：如果技能好，能在骊山黄泉前击杀，则可将驱散打断换成清精耐/1分钟技能，否则就带驱散打断
+    - 起手先交30秒打精技能+1分钟技能，10秒双针白破看情况，保证血量90%以上，2次推人后绿2打30秒打精耐技能，后续红破看情况打。接着下90处理扁鹊推手，结束时白3共6个破绽，优先交清精耐技能，再交黑煞【优先1分钟技能，再优先清精耐，保证6层破绽收益最大化】--出麻沸散带出圈，后续如果要打断，则驱散打断好即可
+    - 10阶：
+    - 血量250亿，精耐很高，所以具体打法看玩家技能
+  韦柔丝·困境:
+    category: 异象
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/韦柔丝·困境.png
+    skills:
+    - name: 灵狐截刃
+      tradable: true
+    - name: 血狱隐杀
+      tradable: false
+    - name: 赤龙瞪目
+      tradable: false
+    tips:
+    - 治疗：特制金疮药+回精+回耐/清精耐 1仇:10秒打精耐+30秒打精耐+阴阳术 2仇：引燃/黑煞+阴阳术+10秒打精耐技能
+    - 技能携带：该boss相当于100层首领，所以精耐压力存在，如果没有特质10，基本上得两回耐，对于是否要分配dps带回精耐，看团队技能。
+    - 蓝破30秒循环基本上能卡主，所以阴阳术只留给蓝破，白破有两个技能触发，时间较近，最好各带一个高的10秒的清精耐技能。【破裂，漾剑式这些都可以，具体看自己等级以及技能清精耐效果】
+    - 思考：该boss为固定时间轴，难度并不是很高，机制较为清晰。
+    - 起手先打阴阳术，其他技能可以等白破，另外两人全程去boss背后：
+    - 循环：起手秒阴阳术---10秒时180°面向（白破【天珠+10秒技能】）---血龙甩尾--约30秒时葬魂钉（蓝破【阴阳术】）----三阳穿心掌（1仇减伤）----血雾（白1）【1仇打即可【10秒+天珠】】---白破【10秒技能】---赤龙瞪目（蓝破【阴阳术】）---回到循环
+  肖红:
+    category: 异象
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/肖红.png
+    skills:
+    - name: 八擒
+      tradable: false
+    - name: 含笑半步颠
+      tradable: false
+    - name: 竹菱镖
+      tradable: true
+    tips:
+    - 治疗：霞月长针+回耐+10秒远距离技能 1仇:天珠+阴阳术+黑煞/引燃 2仇：天珠+阴阳术+10秒高打精【可带绿2，也可黄+蓝叠绿】
+    - 思考：该boss为固定时间轴，难度并不是很高，机制较为清晰。
+    - 循环为：循环【七荒+面向4连（黄2）+白1】+万蛇骨+循环+迷心醉+循环+万毒+万菱镖+蛊毒召唤
+    - 两个dps提前安排好蛊毒时谁接哪个毒，机智dps自己卡时间叠毒，再解毒，其他没有难点
+    - 天珠阴阳术 基本上，好了就等下一个黄破或者绿破，第二波毒可穿插在白破
+  雨卓承·隐居:
+    category: 异象
+    spirit: 48.0
+    stamina: 32.0
+    icon: icons/雨卓承·隐居.png
+    skills:
+    - name: 两仪四象剑
+      tradable: false
+    - name: 凝霜寒珠
+      tradable: true
+    - name: 千幻破灭
+      tradable: false
+  提多罗吒:
+    category: 精英
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/提多罗吒.png
+    skills:
+    - name: 陀罗曲静壁
+      tradable: false
+    - name: 陀罗曲波纹
+      tradable: false
+    - name: 华散曲黑洞
+      tradable: true
+    - name: 陀罗曲破镜
+      tradable: false
+    tips:
+    - 治疗：回耐+回精/黑煞+帝骖（八重） 1仇:天珠+黑煞+七荒 2仇：打断+黑煞【高伤害也行】+七荒
+    - 思考：因为维修木人的原因，需要一个群打精，同时需要控制木人，所以帝骖是最优的，若没人能带帝骖，则带一个群打精，同时用七荒来控制。【治疗最好带个回精，有容错率，具体看团员技能以及配合】可以适当带清精力技能，共20w精力，不会很快没，可以加快输出进度
+    - 白破打七荒，刚震落黑煞打其他黄破，下60%处理好【铁甲木人----点名----维修木人】这个连续技能即可
+  武逸青:
+    category: 精英
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/武逸青.png
+    skills:
+    - name: 土崩炸弹
+      tradable: false
+    - name: 龙象般若功
+      tradable: true
+    - name: 红蝠掠影
+      tradable: false
+    - name: 暗龙火冲
+      tradable: false
+    tips:
+    - 治疗：回耐+天珠+飞刀/打精 1仇:天珠+黑煞/引燃/打精+七荒/10秒绿 2仇：天珠+黑煞/引燃+疾走
+    - 【技能优先1分钟，高重数，能保证boss不出土崩和扇翼风，且1仇精力不要低于50%，则治疗也可不带回复】
+    - 思考：在玩家精耐不高于50层时，打掉胡鞑武逸青，萧沙打一波技能，溜掉阶段，再一波技能打死
+    - 难点【想办法压血量，不出土崩】
+    - 起手：黑鲨+天珠全打，绿破前一仇远离，有打精调整位置绿破释放，携带绿破者看到绿破一瞬间打，然后溜，第四次绿破狂按，天珠出老鼠时用，随后落黑鲨【观察血量，保证下50%时boss一定不要在死亡小怪产生的绿圈中，一仇酌情带位置。】通常都可以打下去【只要2次绿破伤害打到。】
+    - 正常打，胡鞑死，激活武逸青，一仇溜风，观察扇翼风，提前远离20尺即可，其他和6阶一样，一仇精力不要超过50%即可。
+  谢云流:
+    category: 精英
+    spirit: 40.0
+    stamina: 40.0
+    icon: icons/谢云流.png
+    skills:
+    - name: 渐影凝视
+      tradable: false
+    - name: 居合贯诚
+      tradable: false
+    - name: 凌云步
+      tradable: true
+    - name: 气刃法
+      tradable: false
+    - name: 画影飞赴
+      tradable: true
+    tips:
+    - 治疗：回精+回耐+回耐/打精 1仇:天珠+黑煞+高打精 2仇：打精+黑煞+打精
+    - 思考：尽快清空精力，保证纵断结束能有紫破就行
+    - 没事不要去一仇面向，纵断提前找好位置，尽可能保证出紫破【用来清精都好】，其他技能躲好即可，以曾经的区别不大。
+    - 注：斗转打精神和技能伤害，受包里金钱影响，当20z时满伤害和打精效果，钱不多最好不要带，换其他清精力即可。【破绽伤害需要包里至少1z才能打出来，破绽伤害值与金钱无关】
+  卫栖梧:
+    category: 精英
+    spirit: 24.0
+    stamina: 56.0
+    icon: icons/卫栖梧.png
+    skills:
+    - name: 梁上君子
+      tradable: true
+    - name: 百步缠丝手
+      tradable: false
+    - name: 傲然刀势
+      tradable: false
+    - name: 飞云回转刀
+      tradable: false
+    tips:
+    - 治疗：特制+回精/黑煞+飞刀 1仇:天珠+飞刀+黑煞 2仇：天珠+阴阳术+黑煞
+    - 思考：尽快清空精耐，打好真假身，躲好返首刀即可。
+    - 起手开怪天珠+黑煞，红破飞刀，破剑阴阳术驱散，气势八刀治疗挡在boss和一仇之间【若点了一仇一定要去溜，很可能两下普攻暴毙】，退至抱团点天珠，溜飞刀，收刀后真假身。【假身一定要打掉一个机关，否则后续没位置站】，后续每个反首刀中间穿插着小技能。
+  牡丹:
+    category: 精英
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/牡丹.png
+    skills:
+    - name: 气血蚕食法
+      tradable: false
+    - name: 幽冥指
+      tradable: false
+    - name: 火魅指
+      tradable: false
+    - name: 血涂风暴
+      tradable: true
+    - name: 内力潮汐
+      tradable: false
+    tips:
+    - 治疗：回耐+回精+剑心/回耐 1仇:花钱消灾+阴阳术+黑煞/引燃 2仇：花钱消灾+阴阳术+黑煞
+    - 思考：难点下P分身需要尽快清空精力，保证玩家扣除精耐速度变慢。
+    - 起手黑煞，红破打花钱+阴阳术，即将满怒的红破后面会接痛血指，可使用剑心打断，防止一仇耐力过高时，炸残血+腐尸毒结算没奶起来暴毙。下P先中间抱团处理小怪，然后清中间分身精力。反弹可撩阴指注意停手即可。
+  阿基修斯:
+    category: 精英
+    spirit: 40.0
+    stamina: 40.0
+    icon: icons/阿基修斯.png
+    skills:
+    - name: 孤傲战鳍
+      tradable: false
+    - name: 鲨之息
+      tradable: true
+    - name: 夺命突
+      tradable: false
+    - name: 海蛇投枪
+      tradable: false
+    - name: 夜叉探海诀
+      tradable: false
+    tips:
+    - 治疗：回耐+回精+阴阳术 1仇:天珠+阴阳术+黑煞 2仇：天珠+阴阳术+黑煞
+    - 思考：尽可能在boss第一波海蛇投枪前压低精耐，保证出技能时能真元，这样木板阶段能到40%，减少水下时间。
+    - 起手入口墙壁开，等黄2推人下3秒时读天珠，接阴阳术，接黑煞。吃满煞焰，阴阳术天珠好了用一次，拉到场中，黑煞好了落，深海之门聂云去角落。白破看血量，优先打阴阳术。黄2击退，治疗打阴阳术。海蛇投掷，技能全的提前天珠，另外一个稍微等一秒。
+    - 下70%：打球---选择鲨鱼，一dps引导鲨鱼，3次鲨鱼死亡后，互动水下机关，另外一人尽可能压到40%【治疗不能下水】
+    - 40%：观察dbm，阴阳术被咬的人给鲨鱼，天珠+黑煞给黄2击退，躲好深海之门时气泡。
+  悉达罗摩:
+    category: 精英
+    spirit: 56.0
+    stamina: 24.0
+    icon: icons/悉达罗摩.png
+    skills:
+    - name: 灵虫召唤
+      tradable: false
+    - name: 厄毒爆发
+      tradable: false
+    - name: 厄毒掌法
+      tradable: false
+    - name: 噬血夺魂
+      tradable: false
+    - name: 蚀骨之花
+      tradable: true
+    tips:
+    - 治疗：回耐+回耐+陀罗曲静璧 1仇:高打精+天珠+引燃 2仇：天珠+高打精+引燃
+    - 思考：难点在于精耐压力以及灵虫蛊处理。【红3技能只打在恶毒爆发上】【静璧再恶毒爆发前一定要开】
+    - 技能携带，优先清精耐，红3和百2压伤害，除了起手，其他红3全打红3破绽，白破考虑出种子和恶毒之雨两个上，其他时刻用来清精耐【尽可能打在破绽上】
+  萧武宗:
+    category: 精英
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/萧武宗.png
+    skills:
+    - name: 坠龙惊鸿
+      tradable: false
+    - name: 临空夺珠
+      tradable: false
+    - name: 霸山式
+      tradable: false
+    - name: 修罗问剑
+      tradable: true
+    tips:
+    - 治疗：回精+回耐+飞刀/五行术雷震 1仇:打精+天珠+黑煞 2仇：打精+天珠+黑煞【看手感酌情跟换，打精30秒以上高打精优先】【尽快清精耐才是关键】
+    - 躲好所有技能，削好精耐，基本上两波空蓝就可以打死
+  迟驻:
+    category: 精英
+    spirit: 48.0
+    stamina: 32.0
+    icon: icons/迟驻.png
+    skills:
+    - name: 短歌一觞
+      tradable: false
+    - name: 短歌垂链
+      tradable: true
+    - name: 短歌万劫
+      tradable: false
+    - name: 泉映幻歌
+      tradable: false
+    tips:
+    - 治疗：回耐+回精+打精 1仇:天珠/五行术雷震 +飞刀/打精+黑煞/高伤害/高打耐 2仇：天珠/五行术雷震+飞刀/打精+黑煞/高伤害/高打耐
+    - 思考：引导不出错，破绽打好即可。
+    - 起手面向躲完，看DBM提示打天珠/飞刀/黑煞【能打多少打多少】，尽可能压下70%精，引导第一波背后圈内，第二波引导背后圈外，结束靠近boss，DBM提示月落剩余2秒天珠，出黄破打其他技能，点名跑月落，靠近boss准备下波引导。第三波引导正面圈内，靠近boss，DBM提示技能剩余1秒飞刀，黄破打其他技能，随后四连面向，引导倚剑而歌，四连面向，重复
+    - 100层：注意引导弹铗作歌时，需要预读条的一定要考虑清楚，瞬发黄打不了，可以四连面向时打黄破。
+  武雪散:
+    category: 精英
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/武雪散.png
+    skills:
+    - name: 挽花
+      tradable: false
+    - name: 戮身
+      tradable: true
+    - name: 悬命线
+      tradable: false
+    - name: 冰魄针
+      tradable: false
+    tips:
+    - 治疗：回耐+回精+回耐 1仇:天珠 +阴阳术/高打精+帝骖/其他能真元技能（具体看团员机智程度与奶能够战复） 2仇：天珠+阴阳术/高打精+黑煞/高伤害/高打耐
+    - 难点只有一个，那就是50%跳线能活着，同时结束后玩家尽量都能拉起来。
+    - 技能携带并非一成不变，优先自己高打精，高打耐，高伤害
+    - 10龙象：50%以前清空精耐，释放龙象后，接近50%眩晕，后保持眩晕，保证龙象结束炸死boss前，不要让他脱离眩晕。
+  拓跋思南:
+    category: 精英
+    spirit: 16.0
+    stamina: 64.0
+    icon: icons/拓跋思南.png
+    skills:
+    - name: 立剑势
+      tradable: true
+    - name: 电挈昆吾
+      tradable: false
+    - name: 退山凝
+      tradable: false
+    - name: 震岳势
+      tradable: false
+    tips:
+    - 治疗：回耐+回精+黄破/回耐 输出：带1打断，其他都是黄色技能，优先短时间，高伤害，高等级
+    - 思考：尽快引导满，且不要中技能。
+  谢云流·青年:
+    category: 精英
+    spirit: 40.0
+    stamina: 40.0
+    icon: icons/谢云流·青年.png
+    skills:
+    - name: 无我无剑式
+      tradable: false
+    - name: 剑飞惊天
+      tradable: true
+    - name: 三环套月式
+      tradable: false
+    - name: 月流斩
+      tradable: false
+    tips:
+    - 治疗：回精+回耐+斗转/清耐 dps1：漾剑式/10秒紫+斗转/疾走/高伤害 dps2：通世/斗转/疾走/高伤害【优先紫清精耐，具体携带，看打法。】
+    - 思考：打法有一直引导白3，因为会换1仇，需要队友熟练。| 也可以空蓝后不引导白3，坐忘控制回复蓝量，引导紫2，或不回蓝，用伤害技能磨（未测试），这样一直一个人引导，容错率高。
+    - 当boss为朝玩家前进时，朝角落走，卡20-21尺，技能结束还是前进，则往下一个角落走就行，再卡20-21尺。
+    - 当boss左右移动时，卡10尺，当第一个是三环套月，则在释放第三下时，聂云。若起手是其他技能，可直接左右绕圈，走到boss身后。【目的都是规避第二个强化技能出的是面向超远距离，但也可能出其他技能】
+    - 空蓝后，根据团队选择进行操作。可选择引导白3，也可以选择不引导白3，而是让他在场中绕圈，打紫2。
+  公孙二娘:
+    category: 精英
+    spirit: 64.0
+    stamina: 16.0
+    icon: icons/公孙二娘.png
+    skills:
+    - name: 霞袖回春
+      tradable: false
+    - name: 云海听弦
+      tradable: false
+    - name: 流霞点绛
+      tradable: false
+    - name: 玉魄惊鸾
+      tradable: true
+    tips:
+    - 治疗：回精+回精/伤害技能/10秒高等级技能+云海听弦 dps1：10s9重蓝+打精+1分钟打耐【引燃/疾走/黑煞】 dps2：10s打断）+打精+1分钟打耐
+    - 思考：循环简单，主要是处理好白破后剑破 以及 分身后剑破，即可不会死人。
+    - 小怪阶段：1人负责按顺序击杀，1人负责打断，同时该人负责记住初始点位（可发聊天频道），治疗负责踩黄圈承伤【跟着boss走，是黄圈就进，不是就跟着走，不要原地呆着】，击杀后，观察技能cd，决定是否要卡秒进白圈。
+    - 分身阶段：观察治疗cd，转好之后，再击杀分身。
+    - 剑破虚空：看队伍配置决定如何处理即可。
+  罗伊客:
+    category: 精英
+    spirit: 32.0
+    stamina: 48.0
+    icon: icons/罗伊客.png
+    skills:
+    - name: 狂澜摧城
+      tradable: false
+    - name: 横绝八荒
+      tradable: false
+    - name: 凝锋斩
+      tradable: false
+    - name: 截影推山
+      tradable: true
+    tips:
+    - 治疗：看情况带伤害和回复【带1个10秒/30秒打精】 dps1：10s+打精+【引燃/疾走/黑煞】 dps2：10s+打精+黑煞
+    - 思考：想快速打，就不要中技能，用黑煞打出白破，快速击杀。
+    - 难点在于不中技能 和 罡气buff与一仇玩家同时移动。只要能躲好技能，压力就不大。

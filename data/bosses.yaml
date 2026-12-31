@@ -1,0 +1,235 @@
+# 百战BOSS破绽表（自用种子数据）
+# breaks: 该BOSS会出现的破绽（name=触发技能名, color=破绽颜色, level=破绽等级 1/2/3, zhenyuan=是否可进真元连闪, note=备注）
+# recommend: 社区推荐携带的技能（用于"本场建议携带"与替代建议）
+# tips: 一句话要点（悬浮窗显示前 3 条）
+# 数据来源：17173/魔盒社区攻略整理，随版本变化，请按当前赛季核对后修改
+bosses:
+  - name: 秦雷
+    aliases: [秦雷]
+    # t = 开怪后秒数（示例节奏，按实际 DBM 改）；window = 破绽持续秒数（默认 8）
+    breaks:
+      - {name: 积气法门, color: 黄, level: 1, t: 6, note: DBM到3再读天诛+驱散}
+      - {name: 黑煞落贪狼, color: 白, level: 2, t: 20}
+      - {name: 黑煞落贪狼, color: 白, level: 3, t: 42, zhenyuan: true, note: 满怒白3，进真元可消地上伤害圈}
+      - {name: 虚体, color: 白, level: 3, t: 75, note: 耐力打干后出现}
+    recommend: [一闪天诛, 黑煞落贪狼, 飞云回转刀, 阴阳术退散, 冲炎枪, 疯狂疾走]
+    tips:
+      - 黑煞落贪狼会推人，面向别朝侠客
+      - 5阶马车爆炸可秒侠客，保持10尺以上
+      - 起手飞刀同时刮BOSS和小怪
+
+  - name: 源明雅
+    aliases: [源明雅]
+    breaks:
+      - {name: 尸鬼封烬, color: 白, level: 1}
+      - {name: 轮入道符, color: 蓝, level: 2, note: 交30秒打精}
+      - {name: 尸鬼封烬, color: 红, level: 3, zhenyuan: true, note: 交一分钟技能；需强减伤/无敌}
+      - {name: 龙蛟道符, color: 黑, level: 3, note: 黑破=紫+黄/绿+红/红+蓝+黄}
+    recommend: [黑煞落贪狼, 疯狂疾走, 厄毒爆发, 阴阳术退散, 帝骖龙翔, 一闪天诛, 初景白雨]
+    tips:
+      - 蓝2交所有30秒打精，红3交所有一分钟技能
+      - 白破用黑煞/疾走；尸鬼封烬红破要强减伤或无敌
+      - 轮入道符点名出人群溜，龙蛟一仇挂扶摇跳
+
+  - name: 钱宗龙
+    aliases: [钱宗龙, 钱宗龙·杜姬欣]
+    breaks:
+      - {name: 乱斧连舞, color: 黄, level: 1}
+      - {name: 破裂重击, color: 红, level: 1}
+      - {name: 乱舞大刀, color: 白, level: 1}
+      - {name: 乱舞大刀, color: 白, level: 2}
+      - {name: 金疮药, color: 黄, level: 3}
+      - {name: 复活, color: 白, level: 3}
+    recommend: [黑煞落贪狼, 一闪天诛, 斗转金移, 飞云回转刀]
+    tips:
+      - 女人读条帝骖要打断，不打断群体掉精
+      - 男人破裂重击面向随一仇移动，读条后退6尺
+      - 6-7阶低于5%假死，先杀男人或假死时杀女人
+
+  - name: 华鹤炎
+    aliases: [华鹤炎]
+    breaks:
+      - {name: 震雷, color: 黄, level: 2, t: 5}
+      - {name: 惠土, color: 白, level: 2, t: 25, note: 50%下P，100%减伤需百战驱散}
+      - {name: 惠土, color: 白, level: 3, t: 55, zhenyuan: true, note: 满怒白3，有反伤}
+    recommend: [一闪天诛, 黑煞落贪狼, 飞云回转刀, 阴阳术退散, 冲炎枪]
+    tips:
+      - 白破有反伤，目标选自己，别让煞焰烫自己
+      - 50%下P白破必须百战驱散；黄破低阶可后跳躲推
+      - BOSS有1尺距离补偿，退到9尺也能打到
+
+  - name: 陆寻
+    aliases: [陆寻]
+    breaks:
+      - {name: 枪断晴川, color: 黄, level: 1}
+      - {name: 横戈平潮, color: 蓝, level: 2}
+      - {name: 奔狼踏月, color: 白, level: 1}
+      - {name: 九渊寒刺, color: 白, level: 2}
+      - {name: 冥府滑行, color: 黑, level: 2}
+    recommend: [一闪天诛, 黑煞落贪狼, 阴阳术退散, 斗转金移, 蚀骨之花]
+    tips:
+      - 蓝破读条不要站BOSS面向，会被秒
+      - 奔狼踏月出圈二段跳；滑行离开路径
+      - 消影骑时不要打影骑；6-7阶多一个影骑
+
+  - name: 冯度
+    aliases: [冯度]
+    breaks:
+      - {name: 欠债, color: 白, level: 2}
+      - {name: 骰子, color: 白, level: 3}
+      - {name: 还钱, color: 黄, level: 1, note: 黄1前落无敌规避扣耐}
+      - {name: 找钱袋, color: 白, level: 2}
+    recommend: [一闪天诛, 飞云回转刀, 黑煞落贪狼, 疯狂疾走]
+    tips:
+      - 烟雾弹黑雾别踩，踩到直接杀
+      - 还钱前补满耐；下P别卡在烟雾弹白破上
+      - 钱袋看金币特效再互动
+
+  - name: 方宇谦
+    aliases: [方宇谦]
+    breaks:
+      - {name: 流云剑, color: 紫, level: 2}
+      - {name: 紫破真元, color: 紫, level: 3, zhenyuan: true}
+      - {name: 下P白破, color: 白, level: 2, note: 30%血以下}
+    recommend: [飞云回转刀, 通世金诀, 初景白雨, 空穴来风, 一闪天诛]
+    tips:
+      - 紫3真元是核心；飞刀卡紫破倒计时1秒丢
+      - 除非团长要求，否则不要带天诛
+      - 下30%血前打空精神；剑流痕读条结束瞬间丢飞刀
+
+  - name: 肖童
+    aliases: [肖童]
+    breaks:
+      - {name: 蝮蛇召唤, color: 绿, level: 2}
+      - {name: 蝮蛇召唤, color: 绿, level: 3, zhenyuan: true, note: 满怒绿3，进真元消蛇}
+    recommend: [七荒黑牙, 一闪天诛, 黑煞落贪狼, 帝骖龙翔]
+    tips:
+      - 第一个绿2交天诛等群攻，打爆所有蛇
+      - 满怒绿3进真元可直接消掉召唤的蛇
+      - 下30%血点名从1人变3人，注意溜
+
+  - name: 提多罗吒
+    aliases: [提多罗吒, 提多]
+    breaks:
+      - {name: 九音陀罗曲, color: 白, level: 1, note: 永久破绽，每10秒一次}
+      - {name: 刚震, color: 黄, level: 2}
+      - {name: 破浪, color: 白, level: 3}
+      - {name: 镇魂曲, color: 红, level: 3}
+    recommend: [黑煞落贪狼, 一闪天诛, 七荒黑牙, 帝骖龙翔, 土崩炸弹]
+    tips:
+      - 白1永久破绽，多打白1削耐
+      - 60%血以上破浪，以下铁甲木人无破绽
+      - 站乐器旁消debuff，进水池回血
+
+  - name: 武雪散
+    aliases: [武雪散]
+    breaks:
+      - {name: 白霜落, color: 黄, level: 1}
+      - {name: 冰魄针, color: 蓝, level: 2}
+      - {name: 戮身, color: 黄, level: 3}
+    recommend: [一闪天诛, 黑煞落贪狼, 阴阳术退散, 飞云回转刀, 皓莲望月, 特制金创药]
+    tips:
+      - 跑圈阶段白霜落炸耐，注意回耐
+      - 蓝破持续3秒；黄破2秒变3秒
+      - 只有黄1和蓝2破绽，无驱散
+
+  - name: 阿基修斯
+    aliases: [阿基修斯]
+    breaks:
+      - {name: 推人, color: 黄, level: 2}
+      - {name: 深海之门, color: 白, level: 2}
+      - {name: 海蛇投枪, color: 蓝, level: 2, zhenyuan: true}
+      - {name: 面向, color: 红, level: 2}
+    recommend: [一闪天诛, 阴阳术退散, 黑煞落贪狼, 引燃, 花钱消灾, 皓莲望月]
+    tips:
+      - 海魂波动读条1秒内开天诛可控断
+      - 面向红2用花钱+厄毒/引燃
+      - 鲨鱼水面引导不掉耐，别在水里游
+
+  - name: 韦柔丝
+    aliases: [韦柔丝]
+    breaks:
+      - {name: 葬魂钉, color: 蓝, level: 3}
+      - {name: 白破, color: 白, level: 2}
+    recommend: [帝骖龙翔, 阴阳术退散, 飞云回转刀, 引燃, 特制金创药, 兔死狐悲]
+    tips:
+      - 葬魂钉是蓝3破绽，记得打断
+      - 帝骖/退散打蓝3，引燃打耐
+      - 奶妈带特制回耐驱流血
+
+  # ---------------- 以下为待补全破绽轴（partial），按当前赛季 DBM 核对后完善 ----------------
+  - name: 程沐华
+    aliases: [程沐华]
+    partial: true
+    breaks:
+      - {name: 红破, color: 红, level: 2}
+      - {name: 黄破, color: 黄, level: 1}
+      - {name: 绿破, color: 绿, level: 2}
+    recommend: [花钱消灾, 厄毒爆发, 黑煞落贪狼, 七荒黑牙, 蚀骨之花, 一闪天诛]
+    tips:
+      - 多带打精，不打空精会一直回血
+      - 红2用花钱+厄毒，绿破用七荒/蚀骨
+      - 扁鹊推手可用冰心雷霆或主T自己控耐
+
+  - name: 阿依努尔
+    aliases: [阿依努尔]
+    partial: true
+    breaks:
+      - {name: 火焰之种, color: 红, level: 2}
+      - {name: 火焰吞吐, color: 白, level: 2}
+    recommend: [一闪天诛, 阴阳术退散, 黑煞落贪狼, 引燃, 花钱消灾, 皓莲望月]
+    tips:
+      - 火焰之种点名出人群，炸完再回
+      - 火焰吞吐面向跟踪，罐子扔队友后硬吃
+      - 红破用引燃/花钱，白破高重技能
+
+  - name: 钱南撰
+    aliases: [钱南撰]
+    partial: true
+    breaks:
+      - {name: 流星抛投, color: 黄, level: 3, note: 黄3只打黑煞，别浪费天诛}
+      - {name: 白破, color: 白, level: 2}
+      - {name: 红破, color: 红, level: 2}
+    recommend: [黑煞落贪狼, 一闪天诛, 引燃, 飞云回转刀, 阴阳术退散]
+    tips:
+      - 流星抛投黄3只打黑煞，不要用天诛
+      - 纯看打精打耐与天诛等级
+      - 流星抛投前给黑煞队友回满精
+
+  - name: 卫栖梧
+    aliases: [卫栖梧]
+    partial: true
+    breaks:
+      - {name: 飞刀, color: 红, level: 2}
+      - {name: 白破, color: 白, level: 3}
+    recommend: [飞云回转刀, 一闪天诛, 引燃, 花钱消灾, 帝骖龙翔]
+    tips:
+      - 红2飞刀：锁人后跳时丢飞刀
+      - 白3用高重技能，别空放
+      - 注意驱散/打断读条
+
+  - name: 迟驻
+    aliases: [迟驻]
+    partial: true
+    breaks:
+      - {name: 起手黄破, color: 黄, level: 1}
+      - {name: 引导后黄破, color: 黄, level: 2}
+      - {name: 下P白破, color: 白, level: 2}
+    recommend: [一闪天诛, 黑煞落贪狼, 引燃, 阴阳术退散, 七荒黑牙]
+    tips:
+      - 起手黄1，引导后黄2，别读早天诛
+      - 下P白破留高重技能
+      - 破绽轴待按当前赛季DBM补全
+
+  - name: 上杉勇刀
+    aliases: [上杉勇刀]
+    partial: true
+    breaks:
+      - {name: 黄破, color: 黄, level: 1}
+      - {name: 黄破下P, color: 黄, level: 3, note: 下P前留黑煞砸黄3}
+      - {name: 白破, color: 白, level: 2}
+    recommend: [一闪天诛, 黑煞落贪狼, 阴阳术退散, 飞云回转刀]
+    tips:
+      - 多带天诛打黄1，下P前留黑煞砸黄3
+      - 打精不够下P叠反弹，打耐不够叠减伤
+      - 小怪多，用七秀帝骖/苍云撼地/气纯五方群控
