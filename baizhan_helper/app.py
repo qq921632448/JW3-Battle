@@ -195,6 +195,9 @@ class App(QObject):
         self._updating = False
         self._checker = updater.UpdateChecker(self)
         self._checker.done.connect(self._on_update_checked)
+        qapp = QApplication.instance()
+        if qapp is not None:
+            qapp.aboutToQuit.connect(self._cleanup)
 
         self.boss_idx = 0
         start_floor = None
@@ -1175,6 +1178,21 @@ class App(QObject):
                                 bg_dim=ui_style.BG_DIM)
 
     # ---------- 检查更新 ----------
+    def _cleanup(self):
+        """退出时释放全局热键钩子，避免 keyboard 后台线程在解释器退出阶段崩溃。"""
+        try:
+            kb = getattr(self, "_keyboard", None)
+            if kb is not None:
+                kb.unhook_all()
+        except Exception:
+            pass
+        try:
+            g = getattr(getattr(self, "prep", None), "gallery_tab", None)
+            if g is not None:
+                g.shutdown()
+        except Exception:
+            pass
+
     def status(self, text: str):
         """向备战窗口状态栏输出提示（若未打开则只打印）。"""
         print("[status]", text)
