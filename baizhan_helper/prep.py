@@ -206,7 +206,7 @@ class PrepWindow(QWidget):
         self._loading = False
         self.setWindowTitle("百战助手 · 开怪前检查与机制图解")
         self.setObjectName("prepRoot")
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         scr = QApplication.primaryScreen()
         avail = scr.availableGeometry() if scr is not None else None
         w0 = min(1180, (avail.width() - 40) if avail else 1180)
@@ -235,7 +235,7 @@ class PrepWindow(QWidget):
         title = QLabel("百战助手")
         title.setObjectName("title")
         tbox.addWidget(title)
-        sub = QLabel("v0.14.0 · 只读屏提示 · 不发送按键 · 开怪前检查与机制图解")
+        sub = QLabel("v0.14.1 · 只读屏提示 · 不发送按键 · 开怪前检查与机制图解")
         sub.setObjectName("subTitle")
         tbox.addWidget(sub)
         hl.addLayout(tbox)
@@ -596,7 +596,7 @@ class PrepWindow(QWidget):
             opts = a.tier_options()
             self.g_tier.set_items([(t, lab) for t, lab, _ex in opts], current=tier)
             self.lbl_tier_mode.setText("手调" if manual else "自动")
-            self.lbl_tier_mode.setStyleSheet("color:#ffd166;font-size:12px;font-weight:700;" if manual else "color:#8b95a5;font-size:12px;")
+            ui_style.set_qss(self.lbl_tier_mode, "color:#ffd166;font-size:12px;font-weight:700;" if manual else "color:#8b95a5;font-size:12px;")
             self.lbl_tier_hint.setText(a.tier_delta_text(tier))
             self._render_tier_changes(tier)
             self.lbl_guide.setText(a.guide_status_text() if hasattr(a, "guide_status_text") else "")
@@ -873,10 +873,10 @@ class PrepWindow(QWidget):
         extra_names = {str(e.get("name")) for e in extras}
         cat = a.boss_category()
         if not changes:
-            self.lbl_tier_changes.setText(
+            self.lbl_tier_changes.setText(ui_style.html_css(
                 f'<span style="color:#ffd166;font-weight:700;">{cat} BOSS · {tier} 阶</span>'
                 '<span style="color:#8b98ad;">　本阶暂无明确阶数差异记录，技能沿用低阶。</span>'
-            )
+            ))
             return
         rows = [
             f'<div><span style="color:#ffd166;font-weight:800;">{cat} BOSS · {tier} 阶技能变化</span>'
@@ -894,7 +894,7 @@ class PrepWindow(QWidget):
                 f'<span style="color:{"#ffffff" if hi else "#d6dbe3"};font-weight:{"800" if hi else "600"};">{nm}</span>'
                 f'<span style="color:#8b98ad;font-size:11px;">　{detail[:110]}</span></div>'
             )
-        self.lbl_tier_changes.setText("".join(rows))
+        self.lbl_tier_changes.setText(ui_style.html_css("".join(rows)))
 
     def _render_phases(self):
         """BOSS 阶段：每个阶段有哪些技能、什么条件进入下阶段（点技能名可定位到机制卡片）。"""
@@ -905,9 +905,9 @@ class PrepWindow(QWidget):
         except Exception as e:
             print("[prep] phases:", e)
         if not phases:
-            self.lbl_phases.setText(
+            self.lbl_phases.setText(ui_style.html_css(
                 '<span style="color:#8b98ad;font-size:12px;">该 BOSS 暂无阶段数据（多为单阶段循环 BOSS，按破绽/技能循环处理）。</span>'
-            )
+            ))
             return
         rows = ['<span style="color:#9fc4ff;font-weight:700;">BOSS 阶段：</span>']
         for i, ph in enumerate(phases):
@@ -937,7 +937,7 @@ class PrepWindow(QWidget):
                 + (f'　<span style="color:#8b98ad;">（{note}）</span>' if note else "")
                 + "</div>"
             )
-        self.lbl_phases.setText("".join(rows))
+        self.lbl_phases.setText(ui_style.html_css("".join(rows)))
 
     def _on_phase_link(self, url: str):
         if not url or not url.startswith("skill:"):
@@ -999,7 +999,7 @@ class PrepWindow(QWidget):
             '<div style="margin-top:4px;color:#8b98ad;font-size:11px;">'
             '以上内容仅作个人查阅与整理参考，未取得原作者授权，也不代表其背书；版权归原作者所有。</div>'
         )
-        self.lbl_credits.setText("".join(parts))
+        self.lbl_credits.setText(ui_style.html_css("".join(parts)))
 
     def _render_check(self):
         a = self.app
@@ -1136,12 +1136,12 @@ class PrepWindow(QWidget):
             self._show_mech(idx)
         else:
             self.canvas.set_mechanic(None)
-            self.lbl_mech.setText(
+            self.lbl_mech.setText(ui_style.html_css(
                 '<div style="color:#8b95a5;">该 BOSS 暂无机制数据。可在 <b>data/mechanics.yaml</b> 的 '
                 f'{html.escape(b["name"] if b else "")} 下添加，type 支持 cone/circle/rect/donut/spread/stack/'
                 'raid/jump/solo_jump/interrupt/dispel/reflect/adds/heal/cart/leap/chase；'
                 '也可运行 <b>tools/build_mechanics.py</b> 从魔盒攻略原文重新生成。</div>'
-            )
+            ))
 
     def _show_mech(self, idx: int):
         a = self.app
@@ -1149,21 +1149,27 @@ class PrepWindow(QWidget):
         mechs = a.route_mechanics() if b else []
         if not (0 <= idx < len(mechs)):
             return
-        mc = mechs[idx]
+        mc = dict(mechs[idx])
+        if not mc.get("stance") and hasattr(a, "boss_stance"):
+            mc["stance"] = a.boss_stance()
         self.canvas.set_mechanic(mc)
         type_label = TYPE_INFO.get(mc["type"], {}).get("label", mc["type"])
         cast = f'<span style="color:#ffd166;">读条 {float(mc["cast"]):g}s</span>　' if mc.get("cast") else ""
         warn = ('<div style="color:#ff9f6b;font-size:12px;margin-top:3px;">'
                 '⚠ 该机制/参数来自社区资料整理，请按当前版本核对</div>') if mc.get("verify") else ""
-        self.lbl_mech.setText(
+        st = mc.get("stance") or (a.boss_stance() if hasattr(a, "boss_stance") else "")
+        stance = ('<div style="color:#7ee787;font-weight:700;margin-top:3px;">'
+                  f'站位：{html.escape(str(st))}</div>') if st else ""
+        self.lbl_mech.setText(ui_style.html_css(
             f'<div style="font-size:15px;font-weight:700;color:#ffffff;">{html.escape(mc["name"])}'
             f'<span style="font-size:12px;font-weight:400;color:#7fd1ff;">　[{type_label}]</span>　{cast}</div>'
             f'<div style="color:#d6dbe3;margin-top:3px;">机制：{html.escape(mc["text"])}</div>'
             + (f'<div style="color:#9fb3d1;margin-top:2px;font-size:12px;">另一版攻略补充：{html.escape(mc["extra"])}</div>'
                if mc.get("extra") else "")
+            + stance
             + f'<div style="color:#7ee787;margin-top:3px;">躲避：{html.escape(mc["dodge"])}</div>'
             f'{warn}'
-        )
+        ))
 
     def _render_breaks(self):
         a = self.app
@@ -1182,7 +1188,7 @@ class PrepWindow(QWidget):
                 f'<span style="background-color:{bg};color:{fg};font-weight:700;">&nbsp;{x["color"]}{x["level"]}&nbsp;</span>'
                 f' {html.escape(x.get("name", ""))}{zy}'
             )
-        self.lbl_breaks.setText('<span style="color:#8b95a5;">破绽轴：</span>' + "　".join(parts))
+        self.lbl_breaks.setText(ui_style.html_css('<span style="color:#8b95a5;">破绽轴：</span>' + "　".join(parts)))
 
     # ---------- 交互 ----------
     def _run_with_loading(self, text: str, work=None, after=None, sub: str = "", close_sheet: bool = True):

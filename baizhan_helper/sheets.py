@@ -145,7 +145,7 @@ class Sheet(QWidget):
         super().__init__(parent)
         self._card = QFrame(self)
         self._card.setObjectName("sheetCard")
-        self._card.setStyleSheet(
+        ui_style.set_qss(self._card, 
             "QFrame#sheetCard { background:#0f1623; border:1px solid #2c3f60; border-radius:16px; }"
             "QLabel#sheetTitle { color:#ffffff; font-size:16px; font-weight:800; }"
             "QPushButton#sheetClose { background:#1b2436; border:1px solid #32425f; border-radius:9px;"

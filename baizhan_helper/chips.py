@@ -2,6 +2,7 @@
 """胶囊按钮控件（与技能页筛选胶囊同一套 UI）：可换行 FlowLayout + 互斥 ChipBar。"""
 from __future__ import annotations
 
+from . import ui_style
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtWidgets import (
     QGridLayout, QLabel, QLayout, QLayoutItem, QPushButton, QSizePolicy, QVBoxLayout, QWidget,
@@ -196,7 +197,7 @@ class ChipBar(QWidget):
                         bg, fg, txt, border = (list(st) + [txt, border])[:4]
                 except Exception:
                     pass
-            b.setStyleSheet(chip_qss(checked, bg, fg, txt, border))
+            ui_style.set_qss(b, chip_qss(checked, bg, fg, txt, border))
 
 
 class MechGrid(QWidget):
@@ -265,13 +266,13 @@ class MechGrid(QWidget):
             sel = (idx == self._cur)
             b.setChecked(sel)
             if sel:
-                b.setStyleSheet(
+                ui_style.set_qss(b, 
                     "QPushButton{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #22365a,stop:1 #1a2a44);"
                     "border:1px solid #6ea8ff;border-radius:9px;padding:6px 10px;text-align:left;"
                     "color:#ffffff;font-size:12px;font-weight:700;}"
                 )
             else:
-                b.setStyleSheet(
+                ui_style.set_qss(b, 
                     "QPushButton{background:#161d2b;border:1px solid #263248;border-radius:9px;"
                     "padding:6px 10px;text-align:left;color:#c3cedf;font-size:12px;}"
                     "QPushButton:hover{border-color:#4c7dff;background:#1b2536;color:#ffffff;}"

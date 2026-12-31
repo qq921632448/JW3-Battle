@@ -140,7 +140,7 @@ class SettingsDialog(QDialog):
         self.setWindowTitle("设置 · 百战助手")
         self.setModal(True)
         self.resize(720, 690)
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         root = QVBoxLayout(self)
         root.setContentsMargins(14, 12, 14, 10)
         root.setSpacing(8)
@@ -219,6 +219,11 @@ class SettingsDialog(QDialog):
             b.setObjectName("skin")
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             b.setToolTip(f"{label}（点击即时切换）")
+            ui_style.set_qss(b, 
+                f"QPushButton#skin{{background:#171d28;border:1px solid #33405a;color:{swatch};}}"
+                "QPushButton#skin:hover{border-color:#6ea8ff;}"
+                'QPushButton#skin[cur="true"]{border:2px solid #ffffff;color:#ffffff;background:#22304a;}'
+            )
             b.clicked.connect(lambda _=False, k=key: self._on_skin(k))
             gl.addWidget(b, i // ncol, i % ncol)
             self._skin_btns[key] = b
@@ -226,6 +231,11 @@ class SettingsDialog(QDialog):
         b.setObjectName("skin")
         b.setCursor(Qt.CursorShape.PointingHandCursor)
         b.setToolTip("自选主色调生成整套配色")
+        ui_style.set_qss(b, 
+            f"QPushButton#skin{{background:#171d28;border:1px solid #33405a;color:{ui_style.CUSTOM_COLOR};}}"
+            "QPushButton#skin:hover{border-color:#6ea8ff;}"
+            'QPushButton#skin[cur="true"]{border:2px solid #ffffff;color:#ffffff;background:#22304a;}'
+        )
         b.clicked.connect(self._on_custom_color)
         gl.addWidget(b, len(themes) // ncol, len(themes) % ncol)
         self._skin_btns["custom"] = b

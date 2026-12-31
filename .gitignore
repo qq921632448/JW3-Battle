@@ -7,6 +7,8 @@ data/ui/bg_*
 # 用户个人数据不入库（更新时也不会被覆盖）
 data/accounts.yaml
 data/favorites.yaml
+data/gallery_favorites.yaml
+data/gallery_cache.json
 state.json
 dist/
 *.tmp

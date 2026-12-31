@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import jingnai
+from . import ui_style
 
 ROOT_ICONS = None
 CATS = [
@@ -36,7 +37,7 @@ class BossTab(QWidget):
         super().__init__(parent)
         self.app = app
         self.setObjectName("bossRoot")
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         self._cards: dict[str, QPushButton] = {}
         self._meta = jingnai.load_meta()
         self._build()
@@ -66,7 +67,7 @@ class BossTab(QWidget):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         host = QWidget()
-        host.setStyleSheet("background:transparent;")
+        ui_style.set_qss(host, "background:transparent;")
         v = QVBoxLayout(host)
         v.setContentsMargins(2, 2, 2, 12)
         v.setSpacing(10)
@@ -82,7 +83,7 @@ class BossTab(QWidget):
                 continue
             head = QLabel(f"{title}　·　{len(names)} 个")
             head.setObjectName("secTitle")
-            head.setStyleSheet(f"QLabel#secTitle{{color:{fg};background:{bg};}}")
+            ui_style.set_qss(head, f"QLabel#secTitle{{color:{fg};background:{bg};}}")
             v.addWidget(head)
             grid = QGridLayout()
             grid.setHorizontalSpacing(8)
@@ -143,7 +144,7 @@ class BossPickerDialog(QDialog):
         self.picked: str | None = None
         self.setWindowTitle("BOSS 图鉴 · 选择 BOSS")
         self.setModal(True)
-        self.setStyleSheet("QDialog { background:#12151c; }")
+        ui_style.set_qss(self, "QDialog { background:#12151c; }")
         scr = QApplication.primaryScreen() if "QApplication" in globals() else None
         self.resize(1040, 740)
         lay = QVBoxLayout(self)

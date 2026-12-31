@@ -81,6 +81,7 @@ ui:
   # 外观全部集中在「设置 → 外观」面板，切换后即时生效并自动写回这里
   theme: dark_blue
   theme_mode: dark
+  last_dark_theme: dark_blue
   custom_color: '#6ea8ff'       # 自定义皮肤主色
   background: ''                # 自定义背景图片路径（空=纯色）
   bg_blur: 0                    # 背景模糊 0~24

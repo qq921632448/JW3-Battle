@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 
 from . import jingnai, ui_style
 from .chips import ChipBar, FlowLayout
+from . import ui_style
 
 _CSS = """
 QWidget#charRoot { background:#0d1118; }
@@ -55,7 +56,7 @@ class CharacterTab(QWidget):
         super().__init__(parent)
         self.app = app
         self.setObjectName("charRoot")
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         self._target_label = "110层"
         self._target_need = 36000
         self._weekly = set()
@@ -181,7 +182,7 @@ class CharacterTab(QWidget):
         if btn is not None:
             col = ui_style.SCHOOL_COLORS.get(school, "#ffd166")
             btn.setText((f"{school}  ▾" if school else "选择门派  ▾"))
-            btn.setStyleSheet(
+            ui_style.set_qss(btn, 
                 f"QPushButton#cSchoolBtn{{background:#221c0e;border:1px solid #6b5520;color:{col};"
                 "border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;}"
                 "QPushButton#cSchoolBtn:hover{border-color:#ffd166;color:#ffffff;}"
@@ -201,7 +202,7 @@ class CharacterTab(QWidget):
         v.setContentsMargins(12, 10, 12, 10)
         v.setSpacing(8)
         t = QLabel("新建角色")
-        t.setStyleSheet("color:#ffffff;font-weight:700;font-size:13px;")
+        ui_style.set_qss(t, "color:#ffffff;font-weight:700;font-size:13px;")
         v.addWidget(t)
         row = QHBoxLayout()
         row.setSpacing(8)
@@ -227,7 +228,7 @@ class CharacterTab(QWidget):
         v.addLayout(row)
         if self._new_err:
             e = QLabel(self._new_err)
-            e.setStyleSheet("color:#ff9f6b;font-size:12px;")
+            ui_style.set_qss(e, "color:#ff9f6b;font-size:12px;")
             v.addWidget(e)
         return card
 
@@ -240,7 +241,7 @@ class CharacterTab(QWidget):
         v.setSpacing(8)
         head = QHBoxLayout()
         t = QLabel("选择门派（与游戏门派图标一致）")
-        t.setStyleSheet("color:#ffffff;font-weight:700;font-size:13px;")
+        ui_style.set_qss(t, "color:#ffffff;font-weight:700;font-size:13px;")
         head.addWidget(t)
         head.addStretch(1)
         btn_close = QPushButton("收起")
@@ -265,7 +266,7 @@ class CharacterTab(QWidget):
             b.setMinimumHeight(58)
             b.setSizePolicy(b.sizePolicy().horizontalPolicy(), b.sizePolicy().verticalPolicy())
             col = ui_style.SCHOOL_COLORS.get(sc, "#9aa4b2")
-            b.setStyleSheet(
+            ui_style.set_qss(b, 
                 "QPushButton#schoolCard{background:#161f30;border:1px solid #263248;border-radius:10px;"
                 f"color:{col};padding:6px 4px;font-size:12px;}}"
                 "QPushButton#schoolCard:hover{border-color:#6ea8ff;background:#1c2940;color:#ffffff;}"
@@ -312,7 +313,7 @@ class CharacterTab(QWidget):
         row.setSpacing(6)
         bar = QLabel("")
         bar.setFixedSize(3, 15)
-        bar.setStyleSheet("background:#6ea8ff;border-radius:1px;")
+        ui_style.set_qss(bar, "background:#6ea8ff;border-radius:1px;")
         row.addWidget(bar)
         lb = QLabel(text)
         lb.setObjectName("cSec")
@@ -334,7 +335,7 @@ class CharacterTab(QWidget):
         t.setObjectName("cSmall")
         l.addWidget(t)
         v = QLabel(value)
-        v.setStyleSheet(f"color:{color};font-size:22px;font-weight:800;")
+        ui_style.set_qss(v, f"color:{color};font-size:22px;font-weight:800;")
         l.addWidget(v)
         s = QLabel(sub)
         s.setObjectName("cSmall")
@@ -352,13 +353,13 @@ class CharacterTab(QWidget):
         pb.setValue(have)
         pb.setTextVisible(False)
         pb.setFixedHeight(8)
-        pb.setStyleSheet(f"QProgressBar{{background:#1a2233;border:0;border-radius:4px;}}"
+        ui_style.set_qss(pb, f"QProgressBar{{background:#1a2233;border:0;border-radius:4px;}}"
                          f"QProgressBar::chunk{{background:{color};border-radius:4px;}}")
         row.addWidget(pb, 1)
         val = QLabel(f"{have} / {total}")
         val.setFixedWidth(84)
         val.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        val.setStyleSheet("color:#e8edf5;font-weight:700;")
+        ui_style.set_qss(val, "color:#e8edf5;font-weight:700;")
         row.addWidget(val)
         btn = QPushButton("查看 ▸")
         btn.setObjectName("cLink")
@@ -422,7 +423,7 @@ class CharacterTab(QWidget):
                                                      Qt.TransformationMode.SmoothTransformation))
         else:
             self.lbl_school_icon.setText("门")
-            self.lbl_school_icon.setStyleSheet(
+            ui_style.set_qss(self.lbl_school_icon, 
                 "color:#8b98ad;font-size:18px;font-weight:800;background:#1a2436;border:1px dashed #3a4a66;border-radius:10px;")
         name_row.addWidget(self.lbl_school_icon)
         nm = QLabel(acc.name)
@@ -433,7 +434,7 @@ class CharacterTab(QWidget):
             (f"{school}  ▾" if school else "选择门派  ▾") + ("　（点击切换）" if self._school_panel_open else "")
         )
         self.btn_school.setObjectName("cSchoolBtn")
-        self.btn_school.setStyleSheet(
+        ui_style.set_qss(self.btn_school, 
             f"QPushButton#cSchoolBtn{{background:#221c0e;border:1px solid #6b5520;color:{sc_col};"
             "border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;}"
             "QPushButton#cSchoolBtn:hover{border-color:#ffd166;color:#ffffff;}")
@@ -562,7 +563,7 @@ class CharacterTab(QWidget):
 
         if target_ok:
             okb = QLabel("当前精神/耐力已满足该目标，无需再提升。")
-            okb.setStyleSheet("color:#7ee787;")
+            ui_style.set_qss(okb, "color:#7ee787;")
             v.addWidget(okb)
         else:
             plans = [
@@ -587,15 +588,15 @@ class CharacterTab(QWidget):
         head = QHBoxLayout()
         head.setSpacing(6)
         badge = QLabel(tag)
-        badge.setStyleSheet("background:#22304a;color:#9fd0ff;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px;")
+        ui_style.set_qss(badge, "background:#22304a;color:#9fd0ff;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px;")
         head.addWidget(badge)
         st = QLabel(subtitle)
-        st.setStyleSheet("color:#ffffff;font-weight:700;")
+        ui_style.set_qss(st, "color:#ffffff;font-weight:700;")
         head.addWidget(st)
         head.addStretch(1)
         if pl["ok"]:
             ok = QLabel("✓ 双项达标")
-            ok.setStyleSheet("color:#7ee787;font-weight:700;")
+            ui_style.set_qss(ok, "color:#7ee787;font-weight:700;")
             head.addWidget(ok)
         l.addLayout(head)
         if not pl["actions"]:
@@ -634,7 +635,7 @@ class CharacterTab(QWidget):
             kind = m["kind"]
             kcol = "#c08cff" if kind == "紫书" else ("#7ee787" if kind == "本周首领" else "#8b98ad")
             dot = QLabel("●")
-            dot.setStyleSheet(f"color:{kcol};font-size:10px;")
+            ui_style.set_qss(dot, f"color:{kcol};font-size:10px;")
             rl.addWidget(dot, 0, Qt.AlignmentFlag.AlignTop)
             txt = QVBoxLayout()
             txt.setSpacing(0)
@@ -650,11 +651,11 @@ class CharacterTab(QWidget):
             rgt.setSpacing(0)
             a1 = QLabel(f"{m['cur']} → {m['to']} 重")
             a1.setAlignment(Qt.AlignmentFlag.AlignRight)
-            a1.setStyleSheet("color:#ffd166;font-weight:700;")
+            ui_style.set_qss(a1, "color:#ffd166;font-weight:700;")
             rgt.addWidget(a1)
             a2 = QLabel(f"+精 {m['gain_spirit']:,.0f} / +耐 {m['gain_stamina']:,.0f}")
             a2.setAlignment(Qt.AlignmentFlag.AlignRight)
-            a2.setStyleSheet("color:#7ee787;font-size:12px;")
+            ui_style.set_qss(a2, "color:#7ee787;font-size:12px;")
             rgt.addWidget(a2)
             rl.addLayout(rgt)
             l.addWidget(rowf)
@@ -688,7 +689,7 @@ class CharacterTab(QWidget):
         row.setContentsMargins(12, 8, 12, 8)
         row.setSpacing(8)
         lb = QLabel("自定义目标：精神 / 耐力各")
-        lb.setStyleSheet("color:#d6dbe3;font-size:13px;")
+        ui_style.set_qss(lb, "color:#d6dbe3;font-size:13px;")
         row.addWidget(lb)
         sp = QSpinBox()
         sp.setRange(10000, 200000)

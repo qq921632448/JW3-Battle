@@ -106,10 +106,10 @@ THEMES = {
                  "orange": 0.07, "red": 0.01, "purple": 0.74},
     },
     "jade": {
-        "label": "墨玉青", "swatch": "#2fb89a", "light": False,
-        "neutral_h": 0.47, "neutral_s": 0.18,
-        "hues": {"blue": 0.47, "cyan": 0.49, "gold": 0.13, "green": 0.40,
-                 "orange": 0.08, "red": 0.02, "purple": 0.71},
+        "label": "墨玉青", "swatch": "#1f7a6e", "light": False,
+        "neutral_h": 0.48, "neutral_s": 0.22,
+        "hues": {"blue": 0.48, "cyan": 0.47, "gold": 0.12, "green": 0.44,
+                 "orange": 0.08, "red": 0.01, "purple": 0.72},
     },
     "sakura": {
         "label": "绯樱夜", "swatch": "#e86fa8", "light": False,
@@ -148,10 +148,10 @@ THEMES = {
                  "orange": 0.07, "red": 0.01, "purple": 0.74},
     },
     "mint": {
-        "label": "薄荷青", "swatch": "#34d399", "light": False,
-        "neutral_h": 0.44, "neutral_s": 0.16,
-        "hues": {"blue": 0.48, "cyan": 0.46, "gold": 0.12, "green": 0.42,
-                 "orange": 0.07, "red": 0.01, "purple": 0.72},
+        "label": "薄荷青", "swatch": "#7ef0c8", "light": False,
+        "neutral_h": 0.39, "neutral_s": 0.20,
+        "hues": {"blue": 0.40, "cyan": 0.42, "gold": 0.14, "green": 0.36,
+                 "orange": 0.09, "red": 0.02, "purple": 0.69},
     },
     "charcoal": {
         "label": "玄铁灰", "swatch": "#6b7280", "light": False,
@@ -163,6 +163,7 @@ THEMES = {
 
 # 外观设置内存态（由 App 从 config.yaml 初始化）
 THEME_MODE = "dark"       # dark / light / system
+LAST_DARK_THEME = "dark_blue"
 CUSTOM_COLOR = "#6ea8ff"
 BG_IMAGE = ""
 BG_BLUR = 0
@@ -201,11 +202,12 @@ def _remap(hex_color: str, th: dict) -> str:
     hx = hex_color[1:]
     r, g, b = int(hx[0:2], 16) / 255.0, int(hx[2:4], 16) / 255.0, int(hx[4:6], 16) / 255.0
     h, l, s = colorsys.rgb_to_hls(r, g, b)
-    # 暗色背景在 HLS 下饱和度天然偏高，用绝对色度差判断中性色更准确
-    if (max(r, g, b) - min(r, g, b)) < 0.13:
+    # 深色底在 HLS 下饱和度天然虚高（如 #182640），用绝对色度差判断中性色更准确
+    chroma = max(r, g, b) - min(r, g, b)
+    if chroma < 0.20:
         # 中性色（背景/卡片/边框/文字）：按原亮度映射到主题亮度梯度
         if th["light"]:
-            nl = max(0.05, min(0.98, 1.0 - l))
+            nl = max(0.06, min(0.98, 1.0 - l))
             ns = th["neutral_s"] * (1.0 - abs(nl - 0.5) * 1.2)
         else:
             nl = max(0.035, min(0.97, l * 0.96 + 0.012))
@@ -214,13 +216,25 @@ def _remap(hex_color: str, th: dict) -> str:
     else:
         # 彩色：按语义色相分组映射，避免金色/绿色/红色串色
         nh = th["hues"][_hue_group(h)]
-        ns = min(0.92, s * (0.95 if th["light"] else 1.0))
+        ns = min(0.88, s * (0.85 if th["light"] else 1.0))
         if th["light"]:
-            nl = max(0.26, min(0.62, l * 0.76))
+            # 浅色底上的彩色文字必须压暗，否则荧光绿/亮黄完全看不清
+            nl = max(0.20, min(0.43, l * 0.56))
         else:
             nl = max(0.24, min(0.92, l))
     rr, gg, bb = colorsys.hls_to_rgb(nh, nl, ns)
     return f"#{int(round(rr * 255)):02x}{int(round(gg * 255)):02x}{int(round(bb * 255)):02x}"
+
+
+# 浅色主题下按钮/选中态需要白字深底，不能靠简单颜色反演
+_LIGHT_OVERRIDE = """
+QPushButton#primary, QPushButton#gRefresh, QPushButton#seg[cur="true"] { background:#1f5fd0; color:#ffffff; border-color:#3b7ae8; }
+QPushButton#cPrimary, QPushButton#mini[cPrimary="true"] { background:#1f5fd0; color:#ffffff; }
+QFrame#heroBar { background:qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #dce8f7, stop:1 #eef3fa); border:1px solid #c4d4e8; }
+QFrame#phaseBox { background:#f6f8fc; border:1px solid #d7e0ee; }
+QFrame#canvasBox { background:#f2f5fa; border:1px solid #d7e0ee; }
+QLabel#subTitle { color:#4c5a70; }
+"""
 
 
 def css(qs: str) -> str:
@@ -228,45 +242,59 @@ def css(qs: str) -> str:
     if not qs or _THEME == "dark_blue" or _THEME not in THEMES:
         return qs
     th = THEMES[_THEME]
-    return _HEX_RE.sub(lambda m: _remap(m.group(0), th), qs)
+    out = _HEX_RE.sub(lambda m: _remap(m.group(0), th), qs)
+    # 仅对完整 QSS 追加覆盖规则；单色值（如 "color:#7ee787"）直接返回映射色
+    if th["light"] and "{" in qs and "}" in qs:
+        out += _LIGHT_OVERRIDE
+    return out
 
 
-_ORIG_SET_QSS = QWidget.setStyleSheet
+def html_css(text: str) -> str:
+    """富文本（QLabel RichText / QTextBrowser）里的内联颜色同样跟随主题。"""
+    if not text or _THEME == "dark_blue" or _THEME not in THEMES:
+        return text
+    th = THEMES[_THEME]
+    return _HEX_RE.sub(lambda m: _remap(m.group(0), th), text)
 
 
-def _themed_set_qss(self, sheet: str):
-    self._ui_orig_qss = sheet
-    return _ORIG_SET_QSS(self, css(sheet))
+# 主题 QSS 注册表：不使用全局 QWidget.setStyleSheet 猴子补丁
+# （PySide6 下全局方法替身会在批量创建子控件时偶发 access violation）
+import weakref
+
+_QSS_REGISTRY: list[tuple] = []   # [(weakref.ref(widget), 原始QSS), ...]
+_APP_ORIG_QSS = ""
 
 
-# 全局钩子：所有页面的静态 QSS 与动态内联样式都自动套用当前主题
-# 诊断开关 BAIZHAN_NO_QSS_PATCH=1 可关闭钩子（用于排查旧版 PySide6 兼容问题）
-if os.environ.get("BAIZHAN_NO_QSS_PATCH") != "1":
-    QWidget.setStyleSheet = _themed_set_qss  # type: ignore[method-assign]
+def set_qss(widget, sheet: str):
+    """设置样式表并登记原始 QSS，主题切换时可无损重新着色。"""
+    if widget is None:
+        return
+    try:
+        _QSS_REGISTRY.append((weakref.ref(widget), sheet))
+        # 控制注册表长度，清理已销毁控件
+        if len(_QSS_REGISTRY) > 1200:
+            _QSS_REGISTRY[:] = [(r, s) for r, s in _QSS_REGISTRY if r() is not None][-600:]
+    except TypeError:
+        pass
+    widget.setStyleSheet(css(sheet))
 
 
 def apply_theme(qapp, name: str):
-    """切换主题并即时刷新当前所有已存在的窗口/控件。"""
-    global _THEME
+    """切换主题并即时刷新所有已登记窗口/控件的样式表。"""
+    global _THEME, LAST_DARK_THEME
     if name not in THEMES:
         name = "dark_blue"
     _THEME = name
-    for w in qapp.allWidgets():
-        try:
-            orig = getattr(w, "_ui_orig_qss", None)
-            if orig:
-                _ORIG_SET_QSS(w, css(orig))
-        except RuntimeError:
+    if not THEMES[name].get("light"):
+        LAST_DARK_THEME = name
+    for ref, orig in list(_QSS_REGISTRY):
+        w = ref()
+        if w is None:
             continue
-    try:
-        orig_app = getattr(qapp, "_ui_orig_app_qss", None)
-        if orig_app is None:
-            orig_app = qapp.styleSheet() or ""
-            qapp._ui_orig_app_qss = orig_app
-        if orig_app:
-            qapp.setStyleSheet(css(orig_app))
-    except Exception:
-        pass
+        try:
+            w.setStyleSheet(css(orig))
+        except RuntimeError:
+            pass
     apply_background(qapp)
 
 
@@ -282,17 +310,20 @@ def system_is_light() -> bool:
 
 
 def resolve_theme(mode: str = None, base: str = None) -> str:
-    """按配色模式解析实际皮肤：浅色模式用素雪昼；跟随系统按系统应用模式。"""
-    global THEME_MODE
+    """按配色模式解析实际皮肤：浅色模式用素雪昼；深色/系统深色必须回到深色皮肤。"""
+    global THEME_MODE, LAST_DARK_THEME
     if mode:
         THEME_MODE = mode
     m = THEME_MODE or "dark"
-    base = base or (_THEME if _THEME in THEMES and not THEMES[_THEME].get("light") else "dark_blue")
+    # 记住最近一次深色皮肤，浅色→深色切换时恢复，避免卡在雪白皮肤
+    if base in THEMES and not THEMES[base].get("light"):
+        LAST_DARK_THEME = base
+    dark_base = LAST_DARK_THEME if LAST_DARK_THEME in THEMES else "dark_blue"
     if m == "light":
         return "snow"
     if m == "system":
-        return "snow" if system_is_light() else base
-    return base
+        return "snow" if system_is_light() else dark_base
+    return dark_base
 
 
 def register_custom_color(hex_color: str) -> str:
@@ -327,12 +358,11 @@ def apply_background(qapp, path: str = None, blur: int = None, dim: int = None):
         BG_DIM = max(0, min(85, int(dim)))
     if qapp is None:
         return
+    global _APP_ORIG_QSS
     try:
-        orig = getattr(qapp, "_ui_orig_app_qss", None)
-        if orig is None:
-            orig = qapp.styleSheet() or ""
-            qapp._ui_orig_app_qss = orig
-        base = css(orig)
+        if not _APP_ORIG_QSS:
+            _APP_ORIG_QSS = qapp.styleSheet() or ""
+        base = css(_APP_ORIG_QSS)
         bg_rule = ""
         if BG_IMAGE and Path(BG_IMAGE).exists():
             from PySide6.QtCore import Qt, QSize

@@ -75,6 +75,7 @@ QFrame#detailBox { background:#141924; border:1px solid #2a3040; border-radius:8
 QScrollArea { background:transparent; border:0; }
 QLabel#tierInfo { color:#9fb3d1; font-size:12px; }
 """
+from . import ui_style
 from . import ui_style as _ui_style
 _CSS = _CSS + _ui_style.COMMON_QSS + """
 QWidget { background:#0d1118; }
@@ -169,13 +170,13 @@ class ChipGroup:
         b = self.buttons[val]
         if checked:
             bg, fg = self.palette.get(val, self.plain)
-            b.setStyleSheet(
+            ui_style.set_qss(b, 
                 f"QPushButton#chip{{background:{bg};border:1px solid {bg};border-radius:12px;"
                 f"padding:3px 8px;color:{fg};font-weight:700;font-size:12px;min-height:18px;}}"
             )
         else:
             txt = self.text_palette.get(val, "#c3cad6")
-            b.setStyleSheet(
+            ui_style.set_qss(b, 
                 f"QPushButton#chip{{background:#1b2029;border:1px solid #2a3342;border-radius:12px;"
                 f"padding:3px 8px;color:{txt};font-size:12px;min-height:18px;}}"
                 "QPushButton#chip:hover{border-color:#4c7dff;}"
@@ -203,7 +204,7 @@ class SkillsTab(QWidget):
         self._icons: dict[int, QIcon] = {}
         self._cur_name: str | None = None
 
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         root = QVBoxLayout(self)
         root.setContentsMargins(6, 8, 6, 6)
         root.setSpacing(8)
@@ -414,7 +415,7 @@ class SkillsTab(QWidget):
         self.detail.setWordWrap(True)
         self.detail.setTextFormat(Qt.TextFormat.RichText)
         self.detail.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
-        self.detail.setStyleSheet("color:#d6dbe3; background:transparent;")
+        ui_style.set_qss(self.detail, "color:#d6dbe3; background:transparent;")
         self.detail.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.scroll.setWidget(self.detail)
         dl.addWidget(self.scroll, 1)
@@ -1062,7 +1063,7 @@ class SkillsTab(QWidget):
     def _apply_import_dialog(self, found: dict):
         dlg = QDialog(self)
         dlg.setWindowTitle("识别结果 · 应用到当前账号")
-        dlg.setStyleSheet(_DIALOG_QSS)
+        ui_style.set_qss(dlg, _DIALOG_QSS)
         dlg.resize(430, 480)
         lay = QVBoxLayout(dlg)
         lay.addWidget(QLabel(
@@ -1122,7 +1123,7 @@ class SkillsTab(QWidget):
         res = jingnai.compute(mine)
         dlg = QDialog(self)
         dlg.setWindowTitle(f"精耐详情 · {self.app.profile.name}")
-        dlg.setStyleSheet(_DIALOG_QSS)
+        ui_style.set_qss(dlg, _DIALOG_QSS)
         dlg.resize(660, 620)
         lay = QVBoxLayout(dlg)
         html_box = QTextBrowser()

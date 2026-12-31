@@ -7,6 +7,7 @@ from PySide6.QtGui import QAction, QActionGroup, QFont
 from PySide6.QtWidgets import QFrame, QLabel, QMenu, QVBoxLayout, QWidget
 
 from .recommender import COLOR_HEX
+from . import ui_style
 
 
 def _esc(s) -> str:
@@ -58,7 +59,7 @@ class Overlay(QWidget):
 
         root = QFrame(self)
         root.setObjectName("root")
-        root.setStyleSheet(
+        ui_style.set_qss(root, 
             "QFrame#root{background: rgba(16,18,24,240);"
             " border:1px solid rgba(255,255,255,36); border-radius:14px;}"
         )
@@ -72,7 +73,7 @@ class Overlay(QWidget):
         self.body.setTextFormat(Qt.TextFormat.RichText)
         self.body.setWordWrap(True)
         self.body.setFont(QFont("Microsoft YaHei", 10))
-        self.body.setStyleSheet(
+        ui_style.set_qss(self.body, 
             "color:#e8e8e8; padding:12px 14px; font-size:13px; background: transparent;"
         )
         self.body.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
@@ -160,7 +161,7 @@ class Overlay(QWidget):
 
     def contextMenuEvent(self, e):
         menu = QMenu(self)
-        menu.setStyleSheet(
+        ui_style.set_qss(menu, 
             "QMenu{background:#171b24;color:#e6e9ef;border:1px solid #2a3040;padding:4px;}"
             "QMenu::item{padding:4px 22px 4px 12px;}"
             "QMenu::item:selected{background:#243044;}"

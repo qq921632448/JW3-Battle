@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import yaml
@@ -113,7 +114,29 @@ TYPE_INFO = {
         "desc": "点名一名玩家后持续追击，被追上吃高额伤害。",
         "dodge": "被点名的人带着绕场跑，或跳到空中滞空躲避。",
     },
+    "quad_circle": {
+        "label": "四方向圈",
+        "desc": "场地按四个方向出现多个圈，BOSS 依次进入其中几个圈并召唤小怪/转阶段；需按正确顺序处理。",
+        "dodge": "先按蓝破顺序击杀小怪，再按提示踩正确白圈；看动图里高亮的方向，别站错圈。",
+    },
 }
+
+# 身后站位自动识别（除主T外站 BOSS 背后）
+_STANCE_RE = re.compile(
+    r"(?:一仇|主T)[^。；\n]{0,12}(?:拉背对|背对)|"
+    r"(?:都)?(?:要)?去(?:boss|BOSS)?背后(?:规避|抱团|输出)|"
+    r"(?:其他|另外|其余)[^。；\n]{0,12}(?:背后|身后)(?:抱团|规避|输出)|"
+    r"(?:站|站在|让boss面朝场外)[^。；\n]{0,10}背后|"
+    r"面朝场外[^。；\n]{0,10}背后"
+)
+
+
+def detect_stance(mech: dict) -> str:
+    """从机制/躲避文本识别『除主T外站 BOSS 身后』类站位要求。"""
+    blob = " ".join(str((mech or {}).get(k) or "") for k in ("text", "dodge", "extra"))
+    if _STANCE_RE.search(blob):
+        return "除主T外站 BOSS 身后（主T拉背对，其余人背后抱团/输出）"
+    return ""
 
 STD_PHASES = [("stand", "① 站位"), ("telegraph", "② 预警"), ("move", "③ 躲避"), ("safe", "④ 安全")]
 DURATION = {"cart": 16.0, "leap": 7.6, "chase": 7.6, "wolf": 11.0}
@@ -159,6 +182,7 @@ def normalize_mech(it: dict) -> dict:
         "dodge": it.get("dodge") or info["dodge"],
         "extra": it.get("extra") or "",
         "verify": bool(it.get("verify", False)),
+        "stance": it.get("stance") or detect_stance(it),
     }
 
 
@@ -255,6 +279,9 @@ def _safe_points(mtype: str, params: dict):
     if mtype == "stack":
         tx, ty = STARTS[0]
         return [(tx - 1.6, ty), (tx + 1.6, ty), (tx, ty + 2.4)]
+    if mtype == "quad_circle":
+        # 安全点落在四个圈之间的斜向空隙
+        return [(-14.0, -14.0), (14.0, -14.0), (0.0, -19.0)]
     return None
 
 
@@ -331,6 +358,21 @@ def _shapes(mtype: str, params: dict) -> list:
             })
     elif mtype == "heal":
         shapes.append({"kind": "heal", "center": (0.0, 0.0), "radius": 5.2})
+    elif mtype == "quad_circle":
+        n = int(params.get("count", 4))
+        R = float(params.get("radius", 6.5))
+        dist = float(params.get("distance", 13.0))
+        active = int(params.get("active", 0))
+        for k in range(n):
+            ang = math.radians(90.0 + k * 360.0 / n)
+            shapes.append({
+                "kind": "circle",
+                "center": (math.cos(ang) * dist, math.sin(ang) * dist),
+                "radius": R,
+                "color": "warn" if k == active else "info",
+                "dashed": k != active,
+                "label": str(k + 1),
+            })
     return shapes
 
 
@@ -347,6 +389,18 @@ def _scene_standard(mech: dict, t: float, names=None) -> dict:
     starts = list(STARTS)
     safes = _safe_points(mtype, params)
     shapes = _shapes(mtype, params)
+    # 需要「除主T外站 BOSS 身后」的机制，在俯视图里画出背后安全区
+    if mech.get("stance"):
+        shapes.append({"kind": "behind", "center": (0.0, 0.0), "radius": 11.0, "dir": 90.0})
+    # 四方向圈按时间依次高亮 BOSS 进入的圈
+    if mtype == "quad_circle":
+        n = int(params.get("count", 4))
+        active = int(frac * n) % n
+        for sh in shapes:
+            if "label" in sh:
+                k = int(sh["label"]) - 1
+                sh["color"] = "warn" if k == active else "info"
+                sh["dashed"] = k != active
 
     pulse = 0.5 + 0.5 * math.sin(tt * 13.0)
     if phase == "stand":

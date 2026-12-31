@@ -4,6 +4,7 @@ import os
 import sys
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
+os.environ["BAIZHAN_NO_HOTKEY"] = "1"
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from PySide6.QtCore import QEvent, QTimer
@@ -31,7 +32,8 @@ class Watcher(QWidget):
         return False
 
 
-app.installEventFilter(Watcher())
+_watcher = Watcher()  # 必须持有 Python 引用，防止事件过滤器悬空
+app.installEventFilter(_watcher)
 app.processEvents()
 
 # 阶数按 BOSS 分类：普通 BOSS 隐藏阶数；精英/异象给出 8~13 阶并强调技能变化
@@ -43,7 +45,7 @@ a.select_boss("提多罗吒")
 w.refresh()
 print("精英 BOSS:", a.boss_category(), "阶数栏可见:", w.tier_box.isVisible(),
       "阶数选项:", len(w.g_tier._btns), "变化条目:", len(a.boss_tier_changes(a._tier())))
-assert w.tier_box.isVisible() and len(w.g_tier._btns) == 6
+assert w.tier_box.isVisible() and len(w.g_tier._btns) == 3
 assert len(a.boss_tier_changes(a._tier())) > 0
 
 w.tabs.setCurrentIndex(w._idx_char)

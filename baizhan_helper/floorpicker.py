@@ -137,10 +137,10 @@ class BannerHeader(QWidget):
         col = QVBoxLayout()
         col.setSpacing(1)
         t = QLabel("本周百战地图")
-        t.setStyleSheet("color:#ffffff;font-size:19px;font-weight:800;background:transparent;")
+        ui_style.set_qss(t, "color:#ffffff;font-size:19px;font-weight:800;background:transparent;")
         col.addWidget(t)
         self.lbl_sub = QLabel("")
-        self.lbl_sub.setStyleSheet("color:#c7d6ea;font-size:12px;background:transparent;")
+        ui_style.set_qss(self.lbl_sub, "color:#c7d6ea;font-size:12px;background:transparent;")
         col.addWidget(self.lbl_sub)
         lay.addLayout(col)
         lay.addStretch(1)
@@ -417,7 +417,7 @@ class FloorPickerPanel(QWidget):
         self.app = app
         self.band = band
         self._thread = None
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -577,7 +577,7 @@ class FloorPickerDialog(QDialog):
         super().__init__(parent)
         self.app = app
         self.setWindowTitle("本周百战地图")
-        self.setStyleSheet(_CSS)
+        ui_style.set_qss(self, _CSS)
         self.setModal(True)
         scr = QApplication.primaryScreen()
         avail = scr.availableGeometry() if scr is not None else None

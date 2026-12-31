@@ -193,6 +193,26 @@ class MechanicCanvas(QWidget):
             p.setPen(QPen(_a(col, alpha), 2.4))
             p.drawEllipse(c, r, r)
             return
+        if kind == "behind":
+            # BOSS 默认面向 +y（屏幕下方主T），背后 = 屏幕上方半圆安全区
+            c = P(sh["center"])
+            r = sh["radius"] * scale
+            path = QPainterPath()
+            path.moveTo(c)
+            rect = QRectF(c.x() - r, c.y() - r, 2 * r, 2 * r)
+            path.arcTo(rect, 180.0, 180.0)
+            path.closeSubpath()
+            p.setBrush(_a(SAFE, 0.14 * alpha))
+            p.setPen(QPen(_a(SAFE, 0.9 * alpha), 1.8, Qt.PenStyle.DashLine))
+            p.drawPath(path)
+            # BOSS 面向箭头（指向主T）
+            p.setPen(QPen(_a(WARN, 0.9 * alpha), 1.8))
+            p.drawLine(c, QPointF(c.x(), c.y() + r * 0.75))
+            p.setFont(QFont("Microsoft YaHei", 8, QFont.Weight.Bold))
+            p.setPen(_a(SAFE, alpha))
+            p.drawText(QRectF(c.x() - 60, c.y() - r - 16, 120, 15),
+                       Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom, "除主T外·背后安全区")
+            return
         if kind == "sector":
             c = P(sh["center"])
             r = sh["radius"] * scale

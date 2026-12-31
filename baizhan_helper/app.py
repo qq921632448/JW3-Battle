@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -184,6 +185,7 @@ class App(QObject):
         # 外观与更新（从 config.yaml → ui 段恢复）
         uicfg = self.cfg.get("ui") or {}
         ui_style.THEME_MODE = str(uicfg.get("theme_mode") or "dark")
+        ui_style.LAST_DARK_THEME = str(uicfg.get("last_dark_theme") or "dark_blue")
         ui_style.CUSTOM_COLOR = str(uicfg.get("custom_color") or "#6ea8ff")
         ui_style.BG_IMAGE = str(uicfg.get("background") or "")
         ui_style.BG_BLUR = int(uicfg.get("bg_blur") or 0)
@@ -447,12 +449,16 @@ class App(QObject):
         return [e for e in cur if e.get("name") not in prev]
 
     def tier_options(self) -> list[tuple[int, str, list[dict]]]:
-        """普通 BOSS 只留一个只读阶数；精英/异象给出 8~13 阶，并标出有新增变化的阶。"""
+        """普通 BOSS 隐藏阶数；精英/异象默认只给 8~10，若 11~13 有新增技能才列出对应阶。"""
         cur = self._tier()
         if not self.tier_applicable():
             return [(cur, str(cur), [])]
+        tiers = {8, 9, 10, cur}
+        for t in (11, 12, 13):
+            if self.tier_extras(t):
+                tiers.add(t)
         out = []
-        for t in range(8, 14):
+        for t in sorted(tiers):
             ex = self.tier_extras(t)
             out.append((t, f"{t}阶" + (f" +{len(ex)}" if ex else ""), ex))
         return out
@@ -475,6 +481,21 @@ class App(QObject):
         return suggest_loadout(b, self.profile, self.skills, tier=self._tier(),
                                rules=self._prep_cfg().get("min_chong_by_tier"),
                                recommend=rec or None)
+
+    def boss_stance(self) -> str:
+        """BOSS 级站位要求：从攻略要点提取『主T拉背对 / 其余人背后输出』等。"""
+        b = self.boss()
+        if not b:
+            return ""
+        m = (self.boss_meta or {}).get(b["name"]) or {}
+        for tip in (m.get("tips") or []):
+            s = str(tip or "")
+            if "背后" in s or "身后" in s or "背对" in s:
+                import re as _re
+                seg = _re.search(r"[^。；\n]{0,40}(?:背后|身后|背对)[^。；\n]{0,40}", s)
+                if seg:
+                    return "除主T外站 BOSS 身后（" + seg.group(0).strip() + "）"
+        return ""
 
     def boss_phases(self) -> list:
         """当前 BOSS 的阶段划分（阶段名/进入条件/技能）。"""
@@ -1101,6 +1122,8 @@ class App(QObject):
     def _setup_hotkeys(self):
         """注册全部快捷键；返回错误信息（None=成功）。会先移除旧注册，避免重复/冲突。"""
         self._hotkey_handles = getattr(self, "_hotkey_handles", [])
+        if os.environ.get("BAIZHAN_NO_HOTKEY") == "1":
+            return "已通过环境变量 BAIZHAN_NO_HOTKEY=1 禁用全局热键"
         kb = getattr(self, "_keyboard", None)
         if kb is None:
             try:
@@ -1148,11 +1171,17 @@ class App(QObject):
         """外观面板：切换皮肤（可同时指定配色模式）并写回 config.yaml。"""
         if name not in ui_style.THEMES:
             return
-        if mode is not None:
-            ui_style.THEME_MODE = mode
-        eff = ui_style.resolve_theme(ui_style.THEME_MODE, name)
+        if ui_style.THEMES[name].get("light"):
+            # 显式选中浅色皮肤（素雪昼）时，配色模式同步为浅色
+            ui_style.THEME_MODE = "light"
+        else:
+            # 显式选中深色皮肤时，配色模式回到深色（不再停留在浅色/跟随系统浅色）
+            ui_style.THEME_MODE = mode or "dark"
+        eff = name if ui_style.THEMES[name].get("light") else ui_style.resolve_theme(ui_style.THEME_MODE, name)
         ui_style.apply_theme(QApplication.instance(), eff)
-        ui_style.save_ui_config(theme=name, theme_mode=ui_style.THEME_MODE)
+        ui_style.save_ui_config(theme=name, theme_mode=ui_style.THEME_MODE,
+                                last_dark_theme=ui_style.LAST_DARK_THEME)
+        self._refresh_rich_text()
 
     def set_theme_mode(self, mode: str):
         """外观面板：深色 / 浅色 / 跟随系统。"""
@@ -1161,7 +1190,9 @@ class App(QObject):
         ui_style.THEME_MODE = mode
         eff = ui_style.resolve_theme(mode, ui_style.current_theme())
         ui_style.apply_theme(QApplication.instance(), eff)
-        ui_style.save_ui_config(theme_mode=mode)
+        ui_style.save_ui_config(theme_mode=mode, theme=eff,
+                                last_dark_theme=ui_style.LAST_DARK_THEME)
+        self._refresh_rich_text()
 
     def set_custom_color(self, hex_color: str):
         """外观面板：按自选主色生成整套配色。"""
@@ -1169,7 +1200,9 @@ class App(QObject):
         eff = ui_style.resolve_theme(ui_style.THEME_MODE, key)
         ui_style.apply_theme(QApplication.instance(), eff)
         ui_style.save_ui_config(theme=key, custom_color=ui_style.CUSTOM_COLOR,
-                                theme_mode=ui_style.THEME_MODE)
+                                theme_mode=ui_style.THEME_MODE,
+                                last_dark_theme=ui_style.LAST_DARK_THEME)
+        self._refresh_rich_text()
 
     def set_background(self, path: str = None, blur: int = None, dim: int = None):
         """外观面板：设置/清除背景图片，即时生效并保存。"""
@@ -1178,6 +1211,15 @@ class App(QObject):
                                 bg_dim=ui_style.BG_DIM)
 
     # ---------- 检查更新 ----------
+    def _refresh_rich_text(self):
+        """主题切换后重绘富文本（阶段/机制/致谢/破绽轴内联颜色不经过 QSS 钩子）。"""
+        try:
+            p = getattr(self, "prep", None)
+            if p is not None and p.isVisible():
+                p.refresh()
+        except Exception as e:
+            print("[theme] refresh rich text:", e)
+
     def _cleanup(self):
         """退出时释放全局热键钩子，避免 keyboard 后台线程在解释器退出阶段崩溃。"""
         try:
@@ -1190,6 +1232,11 @@ class App(QObject):
             g = getattr(getattr(self, "prep", None), "gallery_tab", None)
             if g is not None:
                 g.shutdown()
+                for t in list(getattr(g, "_threads", []) or []):
+                    try:
+                        t.join(0.2)
+                    except Exception:
+                        pass
         except Exception:
             pass
 
@@ -1423,7 +1470,7 @@ def main(argv=None) -> int:
 
     app = QApplication(sys.argv)
     # 全局深色兜底样式：系统弹窗（QMessageBox / QInputDialog）不再白底浅字
-    app.setStyleSheet("""
+    ui_style.set_qss(app, """
 QMessageBox, QInputDialog { background:#121826; }
 QMessageBox QLabel, QInputDialog QLabel { color:#e8edf5; font-size:13px; }
 QInputDialog QComboBox, QInputDialog QLineEdit { background:#161d2b; color:#e8edf5;
@@ -1439,6 +1486,7 @@ QMessageBox QPushButton:hover, QInputDialog QPushButton:hover { background:#2a35
         uicfg = {}
     theme = str(uicfg.get("theme") or "dark_blue")
     ui_style.THEME_MODE = str(uicfg.get("theme_mode") or "dark")
+    ui_style.LAST_DARK_THEME = str(uicfg.get("last_dark_theme") or "dark_blue")
     ui_style.CUSTOM_COLOR = str(uicfg.get("custom_color") or "#6ea8ff")
     ui_style.BG_IMAGE = str(uicfg.get("background") or "")
     ui_style.BG_BLUR = int(uicfg.get("bg_blur") or 0)
