@@ -60,6 +60,7 @@ def build() -> dict:
     bosses_meta = meta.get("bosses") or {}
     bosses_mech = mech.get("bosses") or {}
 
+    season = parse_season_guides(set(bosses_meta.keys()))
     out: dict = {}
     for name, m in bosses_meta.items():
         cat = str(m.get("category") or "普通")
@@ -107,6 +108,11 @@ def build() -> dict:
                         "source": "攻略要点",
                     })
 
+        # 合并新赛季逐阶攻略中明确写出的 11~13 阶差异
+        for e in season.get(name) or []:
+            if not any(x["min_tier"] == e["min_tier"] and x["detail"][:30] == e["detail"][:30] for x in entries):
+                entries.append(e)
+
         if entries:
             # 按起始阶整理为 8~13 阶列表
             by_tier = {}
@@ -119,6 +125,67 @@ def build() -> dict:
                 ]
             out[name] = {"category": cat, "tiers": by_tier}
     return {"bosses": out}
+
+
+SEASON_GUIDES = [
+    "tools/jx3box_112436.md",   # 旧boss 11~13阶 + 新boss 8~13阶 区别
+    "tools/jx3box_112452.md",   # 高阶逐阶打法
+    "tools/jx3box_112317.md",   # 2026.12.28 130层版本
+    "tools/jx3box_49421.md",    # 新赛季 12/13阶说明
+]
+_TIER_HEAD = re.compile(r"^\s*(?:#+[\s*-]*)?(1[0-3]|8|9)\s*阶\b|^\s*(?:#+[\s*-]*)?(1[0-3]|8|9)\s*阶[:：]")
+
+
+def parse_season_guides(names: set[str]) -> dict:
+    """从新赛季（50级/130层）逐阶攻略提取 11~13 阶明确写出的机制/打法差异。"""
+    out: dict[str, list[dict]] = {}
+    for rel in SEASON_GUIDES:
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        cur = ""
+        cur_tier = None
+        for i, raw in enumerate(lines):
+            t = raw.strip().lstrip("#*- ").strip()
+            # 识别 BOSS 标题（独占一行且完全等于 BOSS 名）
+            if t in names and len(t) <= 8:
+                cur = t
+                cur_tier = None
+                continue
+            if not cur:
+                continue
+            m = _TIER_HEAD.match(raw.strip())
+            if m:
+                tier = int(m.group(1) or m.group(2))
+                if tier >= 11:
+                    cur_tier = tier
+                    body = re.sub(r"^\s*(?:#+[\s*-]*)?\d+\s*阶\s*[:：]?\s*", "", raw).strip()
+                    if not body and i + 1 < len(lines):
+                        body = lines[i + 1].strip()
+                    if body:
+                        out.setdefault(cur, []).append({
+                            "name": f"{tier}阶差异",
+                            "min_tier": tier,
+                            "kind": "exact",
+                            "detail": body[:160],
+                            "source": "新赛季逐阶攻略",
+                        })
+                else:
+                    cur_tier = None
+            elif cur_tier and raw.strip() and not raw.strip().startswith(("#", "---")):
+                # 同一阶内的下一条描述（最多补一条，避免整段刷屏）
+                s = raw.strip()
+                if len(s) >= 8 and not any(x.get("detail") == s[:160] for x in out.get(cur, [])):
+                    out.setdefault(cur, []).append({
+                        "name": f"{cur_tier}阶差异",
+                        "min_tier": cur_tier,
+                        "kind": "exact",
+                        "detail": s[:160],
+                        "source": "新赛季逐阶攻略",
+                    })
+                    cur_tier = None  # 每个阶标题只取一段，保证精炼
+    return out
 
 
 def main():

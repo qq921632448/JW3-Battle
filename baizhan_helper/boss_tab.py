@@ -57,8 +57,9 @@ class BossTab(QWidget):
         top = QLabel("BOSS 图鉴 · 普通 / 异象 / 精英")
         top.setObjectName("btitle")
         outer.addWidget(top)
-        hint = QLabel("点任意 BOSS 卡片 → 自动切到「备战」页查看它的机制图解、破绽轴与打法；"
-                      "卡片下方数值为基础精耐（精神/耐力属性，用于估算玩家精耐上限）。")
+        hint = QLabel("当前版本：130 级第一赛季（50~130 层）· 已移除旧赛季 BOSS 头像以免误导，"
+                      "BOSS 形象以游戏内为准。点卡片 → 切到「备战」页查看机制图解、破绽轴与打法；"
+                      "数值为基础精耐（用于估算玩家精耐上限）。")
         hint.setObjectName("bhint")
         hint.setWordWrap(True)
         outer.addWidget(hint)
@@ -105,6 +106,30 @@ class BossTab(QWidget):
                 if tips:
                     tip.append("打法要点：\n" + "\n".join(tips[:3]))
                 card.setToolTip("\n".join(tip))
+                card.clicked.connect(lambda _=False, n=name: self._on_click(n))
+                self._cards[name] = card
+                grid.addWidget(card, i // 4, i % 4)
+            for c in range(4):
+                grid.setColumnStretch(c, 1)
+            v.addLayout(grid)
+
+        # 当前赛季已退场的旧首领，单独列出，不混在正式 BOSS 里
+        cur_names = set((getattr(self.app, "weekly", None) or {}).get("bosses") or {})
+        retired = [n for n in bosses if cur_names and n not in cur_names and n != "无精耐提升技能"]
+        if retired:
+            head = QLabel(f"旧赛季已退场（仅作资料参考）　·　{len(retired)} 个")
+            head.setObjectName("secTitle")
+            ui_style.set_qss(head, "QLabel#secTitle{color:#8b95a5;background:#1b2029;}")
+            v.addWidget(head)
+            grid = QGridLayout()
+            grid.setHorizontalSpacing(8)
+            grid.setVerticalSpacing(8)
+            for i, name in enumerate(retired):
+                card = QPushButton(self._card_text(name, bosses[name], mech))
+                card.setObjectName("bossCard")
+                card.setCursor(Qt.CursorShape.PointingHandCursor)
+                card.setMinimumHeight(52)
+                card.setToolTip("旧赛季首领，当前版本已退场；仅提供历史机制资料参考")
                 card.clicked.connect(lambda _=False, n=name: self._on_click(n))
                 self._cards[name] = card
                 grid.addWidget(card, i // 4, i % 4)

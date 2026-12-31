@@ -423,8 +423,44 @@ class SettingsDialog(QDialog):
         btn_def = QPushButton("恢复默认快捷键")
         btn_def.clicked.connect(self._reset_defaults)
         v.addWidget(btn_def, alignment=Qt.AlignmentFlag.AlignLeft)
+
+        v.addWidget(self._sec("只读识别区域标定（框选后自动写入 config.yaml）"))
+        crow = QHBoxLayout()
+        c1 = QPushButton("标定枫影「百战信息」面板")
+        c1.setCursor(Qt.CursorShape.PointingHandCursor)
+        c1.clicked.connect(lambda: self._on_calibrate("team"))
+        crow.addWidget(c1)
+        c2 = QPushButton("标定 DBM 倒计时条")
+        c2.setCursor(Qt.CursorShape.PointingHandCursor)
+        c2.clicked.connect(lambda: self._on_calibrate("dbm"))
+        crow.addWidget(c2)
+        crow.addStretch(1)
+        v.addLayout(crow)
         v.addStretch(1)
         return page
+
+    def _on_calibrate(self, mode: str):
+        """内置标定：隐藏设置窗 → 全屏半透明框选 → 自动保存并恢复设置窗。"""
+        from . import calibrate
+        self._calib_mode = mode
+        self.hide()
+        self._calib = calibrate.CalibrationOverlay(mode=mode, on_result=self._on_calib_done)
+        self._calib.show()
+
+    def _on_calib_done(self, rect):
+        self._calib = None
+        if rect:
+            x, y, w, h = [int(v) for v in rect]
+            key = "team_region" if getattr(self, "_calib_mode", "team") == "team" else "dbm_region"
+            ui_style.save_config_section("detect", enabled=True, **{key: [x, y, w, h]})
+            try:
+                self.app.cfg.setdefault("detect", {})["enabled"] = True
+                self.app.cfg["detect"][key] = [x, y, w, h]
+            except Exception:
+                pass
+            QMessageBox.information(self, "标定完成",
+                                    f"已写入 config.yaml → detect.{key} = [{x}, {y}, {w}, {h}]\n并自动启用只读识别。")
+        self.show()
 
     # ---------------- 关于与检查更新 ----------------
     def _build_about(self):

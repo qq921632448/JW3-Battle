@@ -45,7 +45,7 @@ a.select_boss("提多罗吒")
 w.refresh()
 print("精英 BOSS:", a.boss_category(), "阶数栏可见:", w.tier_box.isVisible(),
       "阶数选项:", len(w.g_tier._btns), "变化条目:", len(a.boss_tier_changes(a._tier())))
-assert w.tier_box.isVisible() and len(w.g_tier._btns) == 3
+assert w.tier_box.isVisible() and len(w.g_tier._btns) == 6
 assert len(a.boss_tier_changes(a._tier())) > 0
 
 w.tabs.setCurrentIndex(w._idx_char)

@@ -404,6 +404,41 @@ def apply_background(qapp, path: str = None, blur: int = None, dim: int = None):
         print("[ui_style] background:", e)
 
 
+def save_config_section(section: str, **updates):
+    """就地更新 config.yaml 任意配置段（保留注释）。"""
+    import re
+    p = ROOT / "config.yaml"
+    try:
+        lines = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
+        start = -1
+        for i, ln in enumerate(lines):
+            if re.match(r"^" + re.escape(section) + r"\s*:\s*$", ln):
+                start = i
+                break
+        if start < 0:
+            lines += ["", f"{section}:"] + [f"  {k}: {v}" for k, v in updates.items()]
+        else:
+            end = len(lines)
+            for i in range(start + 1, len(lines)):
+                if lines[i] and not lines[i].startswith((" ", "#", "\t")):
+                    end = i
+                    break
+            seg = lines[start + 1:end]
+            for k, v in updates.items():
+                val = "''" if v in ("", None) else str(v)
+                pat = re.compile(r"^(\s*" + re.escape(k) + r"\s*:\s*).*$")
+                for j, ln in enumerate(seg):
+                    if pat.match(ln):
+                        seg[j] = pat.sub(lambda m: m.group(1) + val, ln)
+                        break
+                else:
+                    seg.append(f"  {k}: {val}")
+            lines = lines[:start + 1] + seg + lines[end:]
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    except Exception as e:
+        print("[ui_style] save config section:", e)
+
+
 def save_ui_config(**updates):
     """就地更新 config.yaml 的 ui 段（保留注释与其他配置）。"""
     import re

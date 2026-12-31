@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 from PySide6.QtCore import QObject, Signal
 
-APP_VERSION = "0.14.1"
+APP_VERSION = "0.15.0"
 REPO = "qq921632448/JW3-Battle"
 REPO_URL = f"https://github.com/{REPO}"
 VERSION_URL = f"https://raw.githubusercontent.com/{REPO}/main/version.json"

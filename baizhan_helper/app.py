@@ -66,6 +66,15 @@ def load_tier_deltas(path) -> dict[int, list[dict]]:
     return out
 
 
+def load_phase_flows(path) -> dict:
+    """读取 data/phase_flows.yaml -> {BOSS名: flow}。"""
+    try:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        return dict(data.get("bosses") or {})
+    except Exception:
+        return {}
+
+
 def load_boss_meta(path) -> dict:
     """读取 data/boss_meta.yaml -> {BOSS名: {category, ...}}。"""
     try:
@@ -154,6 +163,7 @@ class App(QObject):
         self.bosses = load_bosses(ROOT / "data" / "bosses.yaml")
         self.mechanics = load_mechanics(ROOT / "data" / "mechanics.yaml")
         self.phases = load_phases(ROOT / "data" / "phases.yaml")
+        self.phase_flows = load_phase_flows(ROOT / "data" / "phase_flows.yaml")
         self._credits = load_credits(ROOT / "data" / "credits.yaml")
         self.tier_deltas = load_tier_deltas(ROOT / "data" / "tier_deltas.yaml")
         self.boss_meta = load_boss_meta(ROOT / "data" / "boss_meta.yaml")
@@ -453,10 +463,12 @@ class App(QObject):
         cur = self._tier()
         if not self.tier_applicable():
             return [(cur, str(cur), [])]
-        tiers = {8, 9, 10, cur}
-        for t in (11, 12, 13):
-            if self.tier_extras(t):
-                tiers.add(t)
+        # 该 BOSS 有明确阶数技能变化 → 列全 8~13（当前版本最高 13 阶）；
+        # 完全无阶数变化 → 只给 8~10，不冗余列出每一阶
+        if any(self.tier_extras(t) for t in range(8, 14)):
+            tiers = set(range(8, 14)) | {cur}
+        else:
+            tiers = {8, 9, 10, cur}
         out = []
         for t in sorted(tiers):
             ex = self.tier_extras(t)
@@ -466,10 +478,10 @@ class App(QObject):
     def tier_delta_text(self, tier: int) -> str:
         """阶数差异提示：强调当前阶新增/变化的技能；普通 BOSS 明确说明无阶数变化。"""
         if not self.tier_applicable():
-            return "普通 BOSS · 8~13 阶技能一致，无需区分阶数"
+            return "普通 BOSS · 无阶数技能变化，无需区分阶数"
         ex = self.tier_extras(tier)
         if not ex:
-            return f"{self.boss_category()} BOSS · {tier} 阶无新增技能（沿用低阶）"
+            return f"{self.boss_category()} BOSS · 当前最高 13 阶；{tier} 阶无新增技能（沿用低阶）"
         names = "、".join(str(e.get("name") or "") for e in ex[:5])
         return f"{tier} 阶新增/变化 {len(ex)} 项：{names}" + ("…" if len(ex) > 5 else "")
 
@@ -496,6 +508,11 @@ class App(QObject):
                 if seg:
                     return "除主T外站 BOSS 身后（" + seg.group(0).strip() + "）"
         return ""
+
+    def boss_flow(self) -> dict:
+        """当前 BOSS 的结构化阶段循环（开局/随机池/循环/破绽/转阶段）。"""
+        b = self.boss()
+        return dict((self.phase_flows or {}).get(b["name"]) or {}) if b else {}
 
     def boss_phases(self) -> list:
         """当前 BOSS 的阶段划分（阶段名/进入条件/技能）。"""

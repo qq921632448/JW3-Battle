@@ -79,7 +79,7 @@ app.processEvents()
 a.select_boss("提多罗吒")
 opts = a.tier_options()
 print("精英阶数选项:", [t for t, _l, _e in opts])
-assert [t for t, _l, _e in opts] == [8, 9, 10]
+assert [t for t, _l, _e in opts] == [8, 9, 10, 11, 12, 13]
 
 # 6) 版本检查逻辑（离线不抛异常）
 print("版本:", updater.APP_VERSION, "远端仓库:", updater.REPO)

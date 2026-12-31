@@ -235,7 +235,7 @@ class PrepWindow(QWidget):
         title = QLabel("百战助手")
         title.setObjectName("title")
         tbox.addWidget(title)
-        sub = QLabel("v0.14.1 · 只读屏提示 · 不发送按键 · 开怪前检查与机制图解")
+        sub = QLabel("v0.15.0 · 只读屏提示 · 不发送按键 · 开怪前检查与机制图解")
         sub.setObjectName("subTitle")
         tbox.addWidget(sub)
         hl.addLayout(tbox)
@@ -438,12 +438,32 @@ class PrepWindow(QWidget):
         ml.addWidget(tier_card)
         self.tier_change_card = tier_card
 
-        # 阶段条（哪些技能属于哪个阶段、什么条件进下阶段）
+        # 阶段与技能循环：结构化分行展示（开局/随机池/循环/破绽/转阶段）
         phase_card = QFrame()
         phase_card.setObjectName("phaseBox")
         phl = QVBoxLayout(phase_card)
         phl.setContentsMargins(12, 6, 12, 6)
-        phl.setSpacing(2)
+        phl.setSpacing(3)
+        self._flow_rows = {}
+        for key, cap, col in [
+            ("opening", "开局必放", "#7fd1ff"),
+            ("pool", "随机技能池", "#c3cad6"),
+            ("cycle", "循环规则", "#ffd166"),
+            ("breaks", "技能→破绽", "#7ee787"),
+            ("transitions", "转阶段条件", "#ff9f6b"),
+        ]:
+            row = QHBoxLayout()
+            row.setSpacing(8)
+            lb = QLabel(cap)
+            ui_style.set_qss(lb, f"QLabel{{color:{col};font-weight:700;font-size:12px;min-width:74px;}}")
+            row.addWidget(lb)
+            val = QLabel("")
+            val.setWordWrap(True)
+            val.setTextFormat(Qt.TextFormat.RichText)
+            val.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            row.addWidget(val, 1)
+            self._flow_rows[key] = val
+            phl.addLayout(row)
         self.lbl_phases = QLabel("")
         self.lbl_phases.setWordWrap(True)
         self.lbl_phases.setTextFormat(Qt.TextFormat.RichText)
@@ -609,6 +629,7 @@ class PrepWindow(QWidget):
             self._render_members()
             self._render_mechanics()
             self._render_breaks()
+            self._render_flow()
             self._render_phases()
             self._render_credits()
             for tbl in (self.tbl_check, self.tbl_loadout, self.tbl_members):
@@ -895,6 +916,40 @@ class PrepWindow(QWidget):
                 f'<span style="color:#8b98ad;font-size:11px;">　{detail[:110]}</span></div>'
             )
         self.lbl_tier_changes.setText(ui_style.html_css("".join(rows)))
+
+    def _render_flow(self):
+        """结构化展示：开局必放 → 随机技能池 → 循环规则 → 技能对应破绽 → 转阶段条件。"""
+        flow = self.app.boss_flow() or {}
+        _BREAK_COL = {"白": "#f0f4ff", "黄": "#ffd166", "红": "#ff7b72",
+                      "蓝": "#6ea8ff", "绿": "#7ee787", "黑": "#a78bfa", "紫": "#c08cff"}
+
+        def chips(items, color="#c3cad6", sep=" → "):
+            return sep.join(
+                f'<span style="color:{color};font-weight:600;">{html.escape(str(x))}</span>'
+                for x in (items or []) if x
+            ) or '<span style="color:#8b98ad;">—</span>'
+
+        self._flow_rows["opening"].setText(ui_style.html_css(chips(flow.get("opening"), "#7fd1ff")))
+        self._flow_rows["pool"].setText(ui_style.html_css(chips(flow.get("pool"), "#c3cad6", " / ") + (
+            f' <span style="color:#8b98ad;font-size:11px;">（共 {len(flow.get("pool") or [])} 个）</span>' if flow.get("pool") else "")))
+        self._flow_rows["cycle"].setText(ui_style.html_css(chips(flow.get("cycle"), "#ffd166", "；")
+                                                          if flow.get("cycle") else '<span style="color:#8b98ad;">按破绽/技能循环处理</span>'))
+        br = []
+        for x in (flow.get("breaks") or [])[:12]:
+            marks = "".join(
+                f'<span style="color:{_BREAK_COL.get(str(m)[0], "#e8edf5")};font-weight:800;">{html.escape(str(m))}</span>'
+                for m in (x.get("marks") or [])
+            )
+            br.append(f'{html.escape(str(x.get("skill") or ""))} <b>→</b> {marks}')
+        self._flow_rows["breaks"].setText(ui_style.html_css(
+            "　|　".join(br) if br else '<span style="color:#8b98ad;">该 BOSS 无固定颜色等级破绽映射</span>'))
+        tr = []
+        for x in (flow.get("transitions") or [])[:5]:
+            to = html.escape(str(x.get("to") or ""))
+            cond = html.escape(str(x.get("cond") or ""))
+            tr.append(f'<div style="margin:1px 0;">[<span style="color:#ffd166;">{to}</span>] {cond}</div>')
+        self._flow_rows["transitions"].setText(ui_style.html_css(
+            "".join(tr) if tr else '<span style="color:#8b98ad;">无明显转阶段条件（全程循环）</span>'))
 
     def _render_phases(self):
         """BOSS 阶段：每个阶段有哪些技能、什么条件进入下阶段（点技能名可定位到机制卡片）。"""

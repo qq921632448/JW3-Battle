@@ -119,6 +119,16 @@ TYPE_INFO = {
         "desc": "场地按四个方向出现多个圈，BOSS 依次进入其中几个圈并召唤小怪/转阶段；需按正确顺序处理。",
         "dodge": "先按蓝破顺序击杀小怪，再按提示踩正确白圈；看动图里高亮的方向，别站错圈。",
     },
+    "disarm": {
+        "label": "巧蛛八手（隐身缴械·真身判断）",
+        "desc": "卫栖梧喊话后隐身再出现，依次点名最近玩家造成缴械并把武器打落到周围；需先停手看普攻伤害判断真身/假身，真身用蓝3破。",
+        "dodge": "第一时间停手，看伤害数字判定真身/假身；真身由指挥打蓝3破，被缴械者站到自己掉落的武器上拾回。",
+    },
+    "named_dash": {
+        "label": "返首刀（连续点名冲刺3/5次）",
+        "desc": "BOSS 依次点名玩家并冲刺到其位置，落地对7尺范围造成伤害并大量扣耐力，连续释放3/5次，每人都会被点到。",
+        "dodge": "被点名的人提前离开原位，冲刺落点 circle 出现后侧移躲开；耐力空时无需在意。",
+    },
 }
 
 # 身后站位自动识别（除主T外站 BOSS 背后）
@@ -139,7 +149,8 @@ def detect_stance(mech: dict) -> str:
     return ""
 
 STD_PHASES = [("stand", "① 站位"), ("telegraph", "② 预警"), ("move", "③ 躲避"), ("safe", "④ 安全")]
-DURATION = {"cart": 16.0, "leap": 7.6, "chase": 7.6, "wolf": 11.0}
+DURATION = {"cart": 16.0, "leap": 7.6, "chase": 7.6, "wolf": 11.0,
+            "disarm": 8.4, "named_dash": 9.0}
 
 
 def duration_of(mech) -> float:
@@ -389,9 +400,11 @@ def _scene_standard(mech: dict, t: float, names=None) -> dict:
     starts = list(STARTS)
     safes = _safe_points(mtype, params)
     shapes = _shapes(mtype, params)
-    # 需要「除主T外站 BOSS 身后」的机制，在俯视图里画出背后安全区
-    if mech.get("stance"):
+    stance = bool(mech.get("stance"))
+    # 需要「除主T外站 BOSS 身后」：主T留正面，另外两名玩家真实跑动到背后安全区
+    if stance:
         shapes.append({"kind": "behind", "center": (0.0, 0.0), "radius": 11.0, "dir": 90.0})
+        safes = [starts[0], (-6.2, -9.2), (6.2, -9.2)]
     # 四方向圈按时间依次高亮 BOSS 进入的圈
     if mtype == "quad_circle":
         n = int(params.get("count", 4))
@@ -414,7 +427,7 @@ def _scene_standard(mech: dict, t: float, names=None) -> dict:
             shape_alpha = max(0.0, 0.75 * (1.0 - frac))
     else:
         if mtype == "reflect":
-            shape_alpha = 0.4
+            shape_alpha = 0.0 if ("驱散" in str((mech or {}).get("dodge") or "")) else 0.4
         elif mtype == "adds":
             shape_alpha = 0.0
         elif mtype == "heal":
@@ -483,7 +496,9 @@ def _scene_standard(mech: dict, t: float, names=None) -> dict:
         if phase in ("telegraph", "move", "safe"):
             for i in range(3):
                 txt = MARK_TEXT.get(mtype, "安全")
-                if mtype == "circle" and params.get("target") == "player":
+                if stance:
+                    txt = "主T拉背对" if i == 0 else "站BOSS身后"
+                elif mtype == "circle" and params.get("target") == "player":
                     txt = "带出人群" if i == 0 else "远离点名"
                 marks.append({"pos": safes[i], "text": txt, "alpha": 0.5 if phase == "telegraph" else 1.0})
                 if phase == "move":
@@ -500,10 +515,27 @@ def _scene_standard(mech: dict, t: float, names=None) -> dict:
                 "text": text, "kind": kind,
             })
 
+    if stance:
+        badges.append({"pos": (players[0]["pos"][0], players[0]["pos"][1] - 2.6),
+                       "text": "主T", "kind": "warn"})
+        for pl in players[1:]:
+            badges.append({"pos": (pl["pos"][0], pl["pos"][1] - 2.6),
+                           "text": "背后", "kind": "ok"})
     if mtype == "raid" and phase in ("move", "safe"):
         _player_badges("减伤/无敌", "info")
-    elif mtype == "reflect" and phase in ("move", "safe"):
-        _player_badges("停手", "warn")
+    elif mtype == "reflect":
+        # 破剑八刀：可驱散，必须明确画出驱散动作而不是笼统「停手」
+        dispellable = "驱散" in str((mech or {}).get("dodge") or "")
+        if dispellable:
+            if phase == "telegraph":
+                badges.append({"pos": (0.0, -5.2), "text": "BOSS反伤盾 → 驱散", "kind": "warn"})
+            elif phase in ("move", "safe"):
+                shapes.append({"kind": "heal", "center": (0.0, 0.0), "radius": 5.6})
+                badges.append({"pos": (0.0, -5.2), "text": "阴阳术驱散 ✓", "kind": "ok"})
+                badges.append({"pos": (players[0]["pos"][0], players[0]["pos"][1] - 2.6),
+                               "text": "驱散", "kind": "ok"})
+        elif phase in ("move", "safe"):
+            _player_badges("停手", "warn")
     elif mtype == "jump" and phase == "move":
         _player_badges("扶摇/二段跳", "info")
     elif mtype == "interrupt":
@@ -1013,6 +1045,107 @@ def _scene_wolf(mech, t, names=None):
     return _scene_wrap("wolf", tt, dur, key, label, frac, phases, shapes, players, badges,
                        marks=marks, arrows=arrows, shape_alpha=sa, pulse=pulse, moved=True)
 
+def _scene_disarm(mech, t, names=None):
+    """卫栖梧·巧蛛八手：喊话隐身 → 现身依次缴械打落武器 → 停手判真假 → 真身蓝3破/捡武器。"""
+    params = (mech or {}).get("params") or {}
+    nm = _names3(names)
+    dur = float(params.get("duration", 8.4))
+    tt = float(t) % dur
+    phases = [("hide", "① 喊话隐身"), ("disarm", "② 现身·依次缴械"), ("judge", "③ 停手判真假·蓝3破")]
+    T1, T2 = dur * 0.22, dur * 0.66
+    if tt < T1:
+        key, label, frac = "hide", phases[0][1], tt / T1
+    elif tt < T2:
+        key, label, frac = "disarm", phases[1][1], (tt - T1) / (T2 - T1)
+    else:
+        key, label, frac = "judge", phases[2][1], (tt - T2) / (dur - T2)
+    pulse = 0.5 + 0.5 * math.sin(tt * 10.0)
+    shapes, badges, marks, arrows = [], [], [], []
+    players = []
+    boss = (0.0, -4.0)
+    for i, p in enumerate(STARTS):
+        players.append(_mk_player(nm[i], p, "idle", start=p, safe=p))
+
+    if key == "hide":
+        badges.append({"pos": (0.0, -6.5), "text": "喊话：移花接木 → 隐身", "kind": "warn"})
+        badges.append({"pos": (0.0, 5.2), "text": "所有人第一时间停手", "kind": "info"})
+    else:
+        boss = (-1.0, 6.0)
+        dropped = 3 if key == "judge" else max(1, int(frac * 3.2) + 1)
+        for i in range(dropped):
+            wx, wy = STARTS[i][0] + (-2.2 if i % 2 == 0 else 2.2), STARTS[i][1] + 2.4
+            shapes.append({"kind": "add", "center": (wx, wy), "radius": 1.4,
+                           "label": f"{nm[i]}武器", "pulse": pulse})
+            marks.append({"pos": (wx, wy), "text": "拾回武器", "alpha": 0.8})
+        if key == "disarm":
+            cur = min(2, dropped - 1)
+            shapes.append({"kind": "circle", "center": STARTS[cur], "radius": 5.5,
+                           "color": "warn", "dashed": True})
+            badges.append({"pos": (STARTS[cur][0], STARTS[cur][1] - 3.0),
+                           "text": f"缴械 {nm[cur]}", "kind": "warn"})
+            badges.append({"pos": (0.0, -6.5), "text": "停手看普攻伤害 · 判真身/假身", "kind": "info"})
+        else:
+            badges.append({"pos": (0.0, -6.5), "text": "真身 → 蓝3破；假身 → 全员停手", "kind": "ok"})
+            badges.append({"pos": (boss[0], boss[1] - 3.0), "text": "蓝3", "kind": "ok"})
+            players[0] = _mk_player(nm[0], (STARTS[0][0] - 2.2, STARTS[0][1] + 2.0), "moving",
+                                    start=STARTS[0], safe=STARTS[0])
+            arrows.append({"pts": [STARTS[0], (STARTS[0][0] - 2.2, STARTS[0][1] + 2.0)], "alpha": 0.8})
+    return _scene_wrap("disarm", tt, dur, key, label, frac, phases, shapes, players, badges,
+                       boss=boss, marks=marks, arrows=arrows, shape_alpha=1.0, pulse=pulse, moved=True)
+
+
+def _scene_named_dash(mech, t, names=None):
+    """卫栖梧·返首刀：依次点名每人，BOSS 冲刺落地 7 尺圈并大量扣耐力，连续 3/5 次。"""
+    params = (mech or {}).get("params") or {}
+    nm = _names3(names)
+    hits = int(params.get("hits", 5) or 5)
+    dur = float(params.get("duration", 9.0))
+    tt = float(t) % dur
+    phases = [("call", "① 点名"), ("dash", f"② 连续冲刺{hits}次"), ("end", "③ 耐力打击结束")]
+    T1, T2 = 1.0, dur - 1.2
+    if tt < T1:
+        key, label, frac = "call", phases[0][1], tt / T1
+    elif tt < T2:
+        key, label, frac = "dash", phases[1][1], (tt - T1) / (T2 - T1)
+    else:
+        key, label, frac = "end", phases[2][1], (tt - T2) / (dur - T2)
+    pulse = 0.5 + 0.5 * math.sin(tt * 11.0)
+    shapes, badges, marks, arrows = [], [], [], []
+    idx = min(hits - 1, int(frac * hits)) if key == "dash" else 0
+    target = nm[idx % 3]
+    tp = STARTS[idx % 3]
+    boss = (0.0, 0.0)
+    players = []
+    for i, p in enumerate(STARTS):
+        state = "danger" if (key == "dash" and i == idx % 3) else "idle"
+        players.append(_mk_player(nm[i], p, state, start=p, safe=p))
+
+    if key == "call":
+        shapes.append({"kind": "circle", "center": tp, "radius": 7.0, "color": "warn", "dashed": True})
+        badges.append({"pos": (tp[0], tp[1] - 3.4), "text": f"点名 ① {target}", "kind": "warn"})
+        badges.append({"pos": (0.0, -5.5), "text": f"连续 {hits} 次 · 每人都会被点到", "kind": "info"})
+    elif key == "dash":
+        local = (frac * hits) - idx
+        # BOSS 从场地中心冲向目标，落地 7 尺圈
+        if local < 0.45:
+            boss = _lerp((0.0, 0.0), tp, _ease(local / 0.45))
+            shapes.append({"kind": "rect", "origin": (0.0, 0.0),
+                           "dir": math.degrees(math.atan2(tp[0], tp[1])),
+                           "width": 3.2, "length": min(18.0, math.hypot(*tp))})
+        else:
+            boss = tp
+            shapes.append({"kind": "circle", "center": tp, "radius": 7.0, "color": "warn"})
+        badges.append({"pos": (tp[0], tp[1] - 3.4),
+                       "text": f"第{idx + 1}/{hits}次 · 点名 {target}", "kind": "warn"})
+        marks.append({"pos": tp, "text": "离开落点", "alpha": 0.9})
+        arrows.append({"pts": [(0.0, 0.0), tp], "alpha": 0.55})
+        badges.append({"pos": (0.0, -5.5), "text": "被点名者提前侧移躲落点", "kind": "info"})
+    else:
+        badges.append({"pos": (0.0, -5.5), "text": "连续点名结束 · 耐力空则无需在意", "kind": "ok"})
+    return _scene_wrap("named_dash", tt, dur, key, label, frac, phases, shapes, players, badges,
+                       boss=boss, marks=marks, arrows=arrows, shape_alpha=1.0, pulse=pulse, moved=True)
+
+
 def build_scene(mech: dict, t: float, names=None) -> dict:
     """按时间 t 生成一帧场景（按 type 分派）。"""
     mtype = (mech or {}).get("type", "circle")
@@ -1026,4 +1159,8 @@ def build_scene(mech: dict, t: float, names=None) -> dict:
         return _scene_solo_jump(mech, t, names)
     if mtype == "wolf":
         return _scene_wolf(mech, t, names)
+    if mtype == "disarm":
+        return _scene_disarm(mech, t, names)
+    if mtype == "named_dash":
+        return _scene_named_dash(mech, t, names)
     return _scene_standard(mech, t, names)
